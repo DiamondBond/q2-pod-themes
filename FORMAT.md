@@ -6,7 +6,7 @@ A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the ca
 
 ## The id
 
-The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It names the theme's folder on the card and its zip, `<id>.zip`.
+The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It is none of the firmware's own card folders: `coverflow`, `downpic`, `photos`, `q2`, `sldp`, `tidal`. It names the theme's folder on the card and its zip, `<id>.zip`.
 
 ## The folder
 
@@ -42,7 +42,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 
 | Line | What it does |
 |---|---|
-| `name NAME` | The theme's row in Settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
+| `name NAME` | The theme's row in System settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
 | `version N` | A whole number, in digits with no leading zero, at most 7 bytes. It is the same, byte for byte, as the version column of `themes.list`: the App Store shows UPDATE when the installed theme's version differs from the list's. The line, with its line end, lies in the first 510 bytes of the file, as the App Store reads no more of it to tell INSTALLED from UPDATE. |
 | `author NAME` | Who made it, for people and the website. The firmware doesn't read it. |
 | `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. A theme keeps its base for life: the Q2 loses a picked theme whose update changes it, so `tools/check.py` fails a `version` that differs from the last commit's with another `base`. |
@@ -156,15 +156,15 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 
 ```
 # id  version  level  Name
-paper  1  1  Paper
+paper  1  4  Paper
 ```
 
 Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour and rules; 2, any `color` line of level 2; 3, a `.ttf` file; 4, a `.png` file. An id is listed once. The list holds at most 32 themes.
 
-A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware builds the zip's address from the list line, and `themes.list` is fetched from `raw.githubusercontent.com`. The repo's public address is not fixed yet, so neither is the URL.
+A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
 A rule that changes nothing fails the check: a `font` at the widget's own size.
 
 ## The zip
 
-`tools/pack.py` packs a theme as `<id>.zip`: every file of its folder, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.
+`tools/pack.py` packs a theme as `<id>.zip`: every file of its folder, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card, and refuses a zip that unpacks to more than 1 MB (1,048,576 bytes): the files' caps come to 835,584 at most. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.

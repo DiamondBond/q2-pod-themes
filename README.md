@@ -5,7 +5,7 @@ Themes for [Q2 Pod](https://github.com/DiamondBond/q2-pod), the firmware for the
 ## Putting a theme on a Q2
 
 1. **Library → App Store → Themes**: install the theme.
-2. **Settings → Display → Appearance → Theme**: pick it by its name. The Q2 restarts in it.
+2. **System settings → Display → Appearance → Theme**: pick it by its name. The Q2 restarts in it.
 
 The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2Pod/themes/<id>/` on the card is installed too.
 
@@ -13,7 +13,18 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 | Theme | Level | From |
 |---|---|---|
-| Paper | 1 | Y2 Reborn's Paper |
+| Paper | 4 | Y2 Reborn's Paper |
+| Neon Night | 4 | Y2 Reborn's Neon |
+| Walkman | 4 | Y2 Reborn's Walkman |
+| Zune | 3 | Y2 Reborn's Zune |
+| Big Type | 4 | Y2 Reborn's Big Type |
+| Terminal | 4 | Y2 Reborn's Terminal |
+| Cassette | 4 | Y2 Reborn's Cassette |
+| Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
+| Winamp | 4 | Y2 Reborn's Winamp |
+| Pixel Quest | 4 | Y2 Reborn's Pixel Quest |
+| Gilded Grove | 4 | Y2 Reborn's Gilded Grove |
+| Luna XP | 3 | Y2 Reborn's Luna XP, by eNKay |
 
 ## Credit
 
