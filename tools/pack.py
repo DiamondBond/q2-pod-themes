@@ -3,8 +3,8 @@
 
 python3 tools/pack.py [ID ...]    (no ID: every theme)
 
-Every file of the folder but screenshot.png, in name order, with a fixed date and mode, deflated at level 9: the same
-files give the same zip with the same zlib."""
+Every file of the folder (theme.txt and the fixed-name fonts, pictures and LICENSE.txt FORMAT.md lists), in name order,
+with a fixed date and mode, deflated at level 9: the same files give the same zip with the same zlib."""
 import pathlib
 import sys
 import zipfile
@@ -20,7 +20,7 @@ def pack(tid):
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, 'w') as z:
         for f in sorted(folder.iterdir()):
-            if not f.is_file() or f.name == 'screenshot.png':  # the screenshot is the repo's and the gallery's
+            if not f.is_file():
                 continue
             info = zipfile.ZipInfo(f'Q2Pod/themes/{tid}/{f.name}', (1980, 1, 1, 0, 0, 0))
             info.create_system, info.external_attr, info.compress_type = 3, 0o644 << 16, zipfile.ZIP_DEFLATED
