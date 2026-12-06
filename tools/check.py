@@ -397,11 +397,11 @@ def check_theme(tid, files, reader, before=None):
     elif got != want:
         bad.append(f"the firmware's reader takes accent, page and battery as {got}, not {want}")
     warn = []  # what the Q2 draws badly but takes: it does not change the exit status
-    if 'color text' in values and 'color select' in values:
-        ink, row = values['color text'], values['color select']
+    if 'color select-text' in values and 'color select' in values:
+        ink, row = values['color select-text'], values['color select']
         if (ratio := contrast(ink, row)) < 3:
-            warn.append(f"color text {ink} on color select {row} reads {ratio:.2f}:1, under 3:1: the row's glyphs take "
-                        'the text colour and vanish on the selected row')
+            warn.append(f'color select-text {ink} on color select {row} reads {ratio:.2f}:1, under 3:1: the selected '
+                        "row's text and marks are hard to read")
     return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level, 'warn': warn}
 
 
@@ -530,11 +530,11 @@ def selftest(reader):
                              ({'theme.txt': paper.replace(b'compact', b'modern')}, listing, paper),  # no new version
                              ({'theme.txt': bumped.replace(b'compact', b'modern')}, two, None)):  # a new theme
         assert problems(files, text, 'paper', old) == [], problems(files, text, 'paper', old)
-    for lines, warns in ((b'color text #161513\ncolor select #161513', 1),  # the same colour
-                         (b'color text #ffffff\ncolor select #959595', 1),  # 2.99:1
-                         (b'color text #ffffff\ncolor select #949494', 0),  # 3.03:1
-                         (b'color text #161513\ncolor select #f3efe6', 0),
-                         (b'color text #161513', 0), (b'color select #161513', 0)):  # one of the two
+    for lines, warns in ((b'color select-text #161513\ncolor select #161513', 1),  # the same colour
+                         (b'color select-text #ffffff\ncolor select #959595', 1),  # 2.99:1
+                         (b'color select-text #ffffff\ncolor select #949494', 0),  # 3.03:1
+                         (b'color select-text #161513\ncolor select #f3efe6', 0),
+                         (b'color select-text #161513', 0), (b'color select #161513', 0)):  # one of the two
         files = {'theme.txt': adding(lines)}  # a warning is no failure: problems() is empty
         got = [w for _, _, info in check_all({'paper': files}, level(2), reader) for w in info.get('warn', [])]
         assert problems(files, level(2)) == [] and len(got) == warns, (lines, got)
