@@ -40,6 +40,8 @@ LINES = [
     (1, rf'accent {HEX}'),
     (1, rf'color bg {HEX}'),
     (1, rf'battery (?:{"|".join(STYLES)})'),
+    (1, r'home (?:split|full)'),
+    (1, r'clock (?:off|on)'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
     (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
@@ -513,6 +515,7 @@ def selftest(reader):
     passes = [({'theme.txt': paper}, listing),
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
+              ({'theme.txt': adding(b'home full\nclock on')}, listing),
               ({'theme.txt': adding(b'color text #000000')}, level(2)),
               ({'theme.txt': paper.replace(b'base compact', b'base Compact')}, listing),  # matched without case
               (with_font, level(3)),
@@ -563,6 +566,8 @@ def selftest(reader):
         ({'theme.txt': paper.replace(b'compact', b'classic')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
         ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
+        ({'theme.txt': adding(b'home carousel')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'clock on\nclock off')}, listing, 'paper', 'clock again'),
         ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'artNN.jpg'),
         ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
         ({'theme.txt': adding(b'font bold bold.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),

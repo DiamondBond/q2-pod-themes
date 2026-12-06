@@ -51,11 +51,15 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `accent #rrggbb` | The accent: the selection and the theme's marks. |
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
+| `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
+| `clock on`, `clock off` | Time in Title, chosen with the theme: on, the status bar shows the time; off, it names the page in front. |
 | `page`, `hide`, `move`, `size`, `font`, `text` | The rules: [below](#rules). |
 
 A theme has no `homeart` line, and none naming a font or a picture (`font regular FILE`, `font bold FILE`, `image ...`): Home's pictures are the Studio's own files on the card, not the theme's, and the fonts and pictures are the folder's fixed names. `tools/check.py` refuses these lines.
 
 The accent, the page colour and the rules apply under a base that takes a card theme's colours: Minimal, Modern and the 32 px base.
+
+**Home and the clock** are chosen when the theme is picked, as a built-in theme chooses its own settings: the Q2 saves its base's choices, then the theme's lines over them, and the owner can change either afterwards in Appearance. A theme without the line keeps what its base's choice left. From a theme that shares the base's settings, the same base or Modern to `compact`, the base changes nothing, so the setting stays as it was, even as an earlier theme's line set it: a theme whose look needs Split, or the clock off, says so. The lines are read only at the pick: not in Q2 Theme Studio's file, and not when the App Store updates the picked theme.
 
 **The accent** is darkened, 1/16 a step toward black, until white text on it reads at 3:1. Its lighter tones are 12% toward white.
 
@@ -176,7 +180,7 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  4  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour and rules; 2, any `color` line of level 2; 3, a `.ttf` file; 4, a `.png` file. An id is listed once. The list holds at most 32 themes.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2; 3, a `.ttf` file; 4, a `.png` file. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
