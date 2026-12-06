@@ -83,6 +83,7 @@ class Reader:
             self.parse = lib.card_theme__card_theme_parse
             self.used = lib.card_rules_used
             self._valid, self._listed, self._head = lib.valid_id, lib.shelf_themes_read, lib.card_theme_head
+            self._sfnt = lib.sfnt_whole
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
             self.ct = [kind.from_address(base + ct[name])
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
@@ -95,6 +96,7 @@ class Reader:
         self._valid.restype, self._valid.argtypes = ctypes.c_int, [ctypes.c_char_p]
         self._head.restype, self._head.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint, ctypes.c_char_p]
         self._listed.restype, self._listed.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_int]
+        self._sfnt.restype, self._sfnt.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint]
 
     def read(self, data):
         """The accent, page colour and battery the reader takes from data (1 << 24 | 0xRRGGBB, 1 + a style; 0 for
@@ -122,6 +124,10 @@ class Reader:
     def lists(self, line):
         """Whether the firmware's shelf_themes_read (patch/netupdate.c) takes this themes.list line as a theme."""
         return self._listed(line.encode(), ctypes.create_string_buffer(256), 1) == 1
+
+    def font(self, data):
+        """Whether the firmware's sfnt_whole (patch/script.c), its check before it opens a font, takes data."""
+        return bool(self._sfnt(ctypes.create_string_buffer(data), len(data)))
 
 
 _HELPER = ROOT/'build/stbcheck'
@@ -193,7 +199,7 @@ def outside_glyf(data, tables):
                  if offsets[g] > offsets[g + 1] or offsets[g + 1] > glyf_len), None)
 
 
-def check_font(name, data):
+def check_font(name, data, reader):
     if len(data) > FILE_MAX:
         return [f'{name} is {len(data)} bytes, over {FILE_MAX:,}']
     if data[:4] == b'OTTO':
@@ -218,6 +224,10 @@ def check_font(name, data):
     if not 0.74 <= ratio <= 0.80:
         return [f'{name}: hhea ascent {ascent} over ascent - descent {ascent - descent} is {ratio:.3f}, '
                 'FORMAT.md wants 0.74 to 0.80 (stock is 0.769)']
+    if not reader.font(data):
+        short = ascent - descent < 256
+        return [f"{name}: the firmware's sfnt_whole refuses it: the Q2 draws in its own face instead"
+                + (f' (hhea ascent - descent is {ascent - descent} units, under 256)' if short else '')]
     return []
 
 
@@ -366,7 +376,7 @@ def check_theme(tid, files, reader, before=None):
     pictures = [fn for fn in ('bar.png', 'select.png', 'playing.png', 'backdrop.png') if files.get(fn) is not None]
     level = max(level, 3 if fonts else 0, 4 if pictures else 0)
     for fn in fonts:
-        bad += check_font(fn, files[fn])
+        bad += check_font(fn, files[fn], reader)
     for fn in pictures:
         bad += check_picture(fn, files[fn], base)
     licence = files.get('LICENSE.txt')
@@ -580,6 +590,7 @@ def selftest(reader):
         ({**with_font, 'regular.ttf': font[:200]}, level(3), 'paper', 'runs past the end'),
         ({**with_font, 'regular.ttf': make_font(ascent=900, descent=-100)}, level(3), 'paper', 'is 0.900'),
         ({**with_font, 'regular.ttf': make_font(ascent=600, descent=-400)}, level(3), 'paper', 'is 0.600'),
+        ({**with_font, 'regular.ttf': make_font(ascent=77, descent=-23)}, level(3), 'paper', 'sfnt_whole refuses'),
         ({**with_font, 'regular.ttf': patched(font, 'maxp', 4, b'\x00\x01')}, level(3), 'paper', 'past its 1 glyphs'),
         ({**with_font, 'bold.ttf': patched(font, 'loca', 2 if short else 4, b'\x7f\xff')}, level(3), 'paper',
          'lies outside the glyf'),
