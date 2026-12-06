@@ -86,6 +86,8 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | | `btn_rockbox` (the Shortcut row) | hide, font |
 | | `btn_settings` | font, text |
 
+A row with `move` also takes `size`, which centres the widget in its box.
+
 `regular` and `bold` are never widget names: `font regular FILE` and `font bold FILE` are level 3's.
 
 #### Home's pictures
@@ -126,7 +128,7 @@ FILE is a TrueType font (`.ttf`) in the theme's folder.
 
 FILE is a PNG (`.png`) or a JPEG (`.jpg`) in the theme's folder.
 
-A FILE is a file's name with no `/` and no space. `tools/check.py` checks that it is in the folder and that its first bytes are a TrueType font's, a PNG's or a JPEG's.
+A FILE is a file's name with no `/` and no space. `tools/check.py` checks that it is in the folder and that its first bytes are a TrueType font's, a PNG's or a JPEG's. It reads no more of a file, and does not check the four edges of `image select` against the picture's size.
 
 ## themes.list
 
@@ -137,7 +139,11 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  1  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder; the version, the level and the name are its `version`, its level and its `name`. An id is listed once.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder; the version, the level and the name are its `version`, its level and its `name`. An id is listed once. The list holds at most 32 themes. An id's length has no cap yet: the firmware fixes it.
+
+A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware builds the zip's address from the list line, and `themes.list` is fetched from `raw.githubusercontent.com`. The repo's public address is not fixed yet, so neither is the URL.
+
+A rule that changes nothing fails the check: a `homeart` with no `j`, or a `font` at the widget's own size.
 
 ## The zip
 

@@ -3,7 +3,7 @@
 
 python3 tools/check.py [--firmware PATH] [--selftest]
 
-PATH is a Q2 Pod checkout, by default ../wt-theme-store beside this repo. Its C is built for this machine into build/fw
+PATH is a Q2 Pod checkout, by default ../q2-pod beside this repo. Its C is built for this machine into build/fw
 the way its host tests build it (test/fw/host.py), so this needs what they need: cc, nm, objcopy, readelf and fontTools.
 One line a theme and one for the list; the exit status is 0 only when all of them pass."""
 import argparse
@@ -154,6 +154,8 @@ def check_all(themes, listing, reader):
             list_bad.append(f'line {n}: {fields[0]} again')
         else:
             rows[fields[0]] = fields[1:]
+    if len(rows) > 32:
+        list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
         bad, info = check_theme(tid, files, reader)
         row, has = rows.get(tid), info and [info['version'], str(info['level']), info['name']]
@@ -213,7 +215,7 @@ def selftest(reader):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--firmware', type=pathlib.Path, default=ROOT.parent/'wt-theme-store', help='a Q2 Pod checkout')
+    ap.add_argument('--firmware', type=pathlib.Path, default=ROOT.parent/'q2-pod', help='a Q2 Pod checkout')
     ap.add_argument('--selftest', action='store_true', help='check the checker')
     args = ap.parse_args()
     reader = Reader(args.firmware)
