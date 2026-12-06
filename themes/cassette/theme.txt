@@ -22,16 +22,17 @@ font btn_stream 20
 font btn_settings 20
 page playing_page
 size img_cover 75 75
-move img_cover 26 41
-move scrlabel_title 112 35
+move img_cover 26 11
+move scrlabel_title 112 5
 size scrlabel_title 225 24
 font scrlabel_title 19
-move scrlabel_artist 112 58
+move scrlabel_artist 112 28
 size scrlabel_artist 225 22
-font scrlabel_artist 15
-move label_ipod_album 112 79
+font scrlabel_artist 16
+move label_ipod_album 112 49
 size label_ipod_album 225 20
-move img_fav 300 94
+font label_ipod_album 16
+move img_fav 300 61
 hide label_ipod_pos
 hide img_playmode
 hide slide_indicator1
