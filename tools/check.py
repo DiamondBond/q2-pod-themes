@@ -46,8 +46,8 @@ LINES = [
 # Lines a store theme doesn't have, each with the reason. They are taken before LINES: `font regular FILE` would
 # otherwise read as a rule on a widget.
 GONE = [
-    (r'homeart(?: |$)', "Home's pictures are the Studio's own files on the card, not a store theme's "
-                        '(FORMAT.md, Level 1)'),
+    (r'homeart(?: |$)', "homeart shows the Studio's pictures, /Q2Pod/images/artNN.jpg on the card, which a store theme "
+                        "can't bring (FORMAT.md, Level 1)"),
     (r'font (?:regular|bold)(?: |$)', 'a font is regular.ttf or bold.ttf in the folder, not a line '
                                       '(FORMAT.md, Level 3)'),
     (r'image(?: |$)', 'a picture is bar.png, select.png, playing.png or backdrop.png in the folder, not a line '
@@ -80,7 +80,7 @@ class Reader:
             ct = host.offsets(out/'card_theme.o', 'ct')
             self.parse = lib.card_theme__card_theme_parse
             self.used = lib.card_rules_used
-            self._valid, self._listed = lib.valid_id, lib.shelf_themes_read
+            self._valid, self._listed, self._head = lib.valid_id, lib.shelf_themes_read, lib.card_theme_head
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
             self.ct = [kind.from_address(base + ct[name])
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
@@ -91,6 +91,7 @@ class Reader:
         self.parse.restype, self.parse.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint]
         self.used.restype = ctypes.c_int
         self._valid.restype, self._valid.argtypes = ctypes.c_int, [ctypes.c_char_p]
+        self._head.restype, self._head.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint, ctypes.c_char_p]
         self._listed.restype, self._listed.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_int]
 
     def read(self, data):
@@ -110,6 +111,11 @@ class Reader:
         """Whether the firmware's valid_id (patch/addon.c) takes tid as a folder's name: lower-case letters, digits and
         hyphens, 15 bytes at most, none of its own card folders (CARD_RESERVED, patch/peq.h)."""
         return bool(self._valid(tid.encode()))
+
+    def picks(self, data):
+        """Whether the firmware's card_theme_head (patch/card_theme.c) takes data as an installed theme: a whole file
+        with a name line card_words accepts and a base that names a built-in theme taking a card theme's colours."""
+        return self._head(ctypes.create_string_buffer(data), len(data), ctypes.create_string_buffer(64)) >= 0
 
     def lists(self, line):
         """Whether the firmware's shelf_themes_read (patch/netupdate.c) takes this themes.list line as a theme."""
@@ -300,6 +306,9 @@ def check_theme(tid, files, reader):
     name = values.get('name', '')
     if len(name) > 24 or len(name.encode()) > 27:
         bad.append(f'name {name!r} is {len(name)} characters and {len(name.encode())} bytes: at most 24 and 27')
+    if 'name' in values and 'base' in values and not reader.picks(data):
+        bad.append(f"the firmware's card_theme_head takes no theme from theme.txt (name {name!r}, base "
+                   f"{values['base']!r}): the Q2 picks no theme without a name line it accepts and a built-in base")
     if len(values.get('version', '').encode()) > 7:
         bad.append(f'version {values["version"]!r} is over 7 bytes')
     start = 0
@@ -470,6 +479,9 @@ def selftest(reader):
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'hide img_cover')}, listing, 'paper', 'takes no rule'),  # before any page line
         ({'theme.txt': paper.replace(b'name Paper', b'name ' + b'N'*25)}, listing, 'paper', 'at most 24 and 27'),
+        ({'theme.txt': paper.replace(b'name Paper', b'name Pa\x7fper')}, listing, 'paper', 'takes no theme from'),
+        ({'theme.txt': paper.replace(b'name Paper', b'name Pa\xef\xbb\xbfper')}, listing, 'paper',
+         'takes no theme from'),  # U+FEFF
         ({'theme.txt': paper.replace(b'name Paper', b'name ' + '紙'.encode()*10)}, listing, 'paper',
          'at most 24 and 27'),
         ({'theme.txt': paper.replace(b'version 1\n', b'')}, listing, 'paper', 'no version line'),
@@ -477,11 +489,12 @@ def selftest(reader):
         ({'theme.txt': paper.replace(b'version 1\n', b'').replace(b'Y2 Reborn', b'x'*500 + b'\nversion 1')},
          listing, 'paper', 'ends at byte'),
         ({'theme.txt': paper.replace(b'version 1', b'version 2')}, listing, 'paper', 'themes.list has version'),
+        ({'theme.txt': paper.replace(b'version 1', b'version 01')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': paper.replace(b'base compact\n', b'')}, listing, 'paper', 'no base line'),
         ({'theme.txt': paper.replace(b'compact', b'classic')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
         ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
-        ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'homeart'),
+        ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'artNN.jpg'),
         ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
         ({'theme.txt': adding(b'font bold bold.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
         ({'theme.txt': adding(b'image bar bar.png')}, listing, 'paper', 'a picture is bar.png'),
