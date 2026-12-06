@@ -259,8 +259,24 @@ def check_picture(name, data, base):
     return []
 
 
-def check_theme(tid, files, reader):
-    """files: the folder's names, each its bytes (None for a folder). Its problems, and its name, version and level."""
+def setting(data, key):
+    """The words of the last `key WORDS` line of a theme.txt's bytes, or None."""
+    found = re.findall(rf'^{key} (.*?)\r?$', data.decode('utf-8', 'replace'), re.M)
+    return found[-1] if found else None
+
+
+def committed(tid):
+    """themes/<tid>/theme.txt as the last commit has it, or None: a new theme, or no git."""
+    try:
+        run = subprocess.run(['git', '-C', str(ROOT), 'show', f'HEAD:themes/{tid}/theme.txt'], capture_output=True)
+    except OSError:
+        return None
+    return run.stdout if run.returncode == 0 else None
+
+
+def check_theme(tid, files, reader, before=None):
+    """files: the folder's names, each its bytes (None for a folder); before: its theme.txt in the last commit, if any.
+    Its problems, and its name, version and level."""
     bad = [] if ID.fullmatch(tid) else [f'{tid!r} is no id: lower-case letters and digits, words joined by hyphens']
     if len(tid.encode()) > 15:
         bad.append(f'{tid!r} is {len(tid.encode())} bytes, over 15')
@@ -320,6 +336,10 @@ def check_theme(tid, files, reader):
                 bad.append(f'the version line ends at byte {start}, past the first {VERSION_WINDOW} the store reads')
             break
     base = values.get('base', '').lower()
+    was = before and (setting(before, 'version'), (setting(before, 'base') or '').lower())
+    if was and was[0] != values.get('version') and was[1] and base and was[1] != base:
+        bad.append(f"version {was[0]} to {values.get('version')} changes base {was[1]} to {base}: a theme keeps its base "
+                   'for life, as the Q2 loses a picked theme whose update changes it')
     for fn, body in sorted(files.items()):
         if body is None:
             bad.append(f'{fn}/: a theme holds no folders')
@@ -356,9 +376,9 @@ def check_theme(tid, files, reader):
     return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level}
 
 
-def check_all(themes, listing, reader):
-    """themes: each folder's id and files (check_theme's); listing: themes.list's text. [(what, problems, info)]: each
-    theme's, then the list's."""
+def check_all(themes, listing, reader, before=None):
+    """themes: each folder's id and files (check_theme's); listing: themes.list's text; before: each id's theme.txt
+    in the last commit. [(what, problems, info)]: each theme's, then the list's."""
     rows, out, list_bad = {}, [], []
     for n, line in enumerate(listing.split('\n'), 1):
         if not line or line.startswith('#'):
@@ -382,7 +402,7 @@ def check_all(themes, listing, reader):
     if len(rows) > 32:
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
-        bad, info = check_theme(tid, files, reader)
+        bad, info = check_theme(tid, files, reader, (before or {}).get(tid))
         row = rows.get(tid)
         if row is None:
             bad.append('no line in themes.list')
@@ -441,8 +461,8 @@ def selftest(reader):
     listing = '# id  version  level  Name\npaper  1  1  Paper\n'
     font, licence = make_font(), b'The SIL Open Font License, Version 1.1\n'
 
-    def problems(files, text=listing, tid='paper'):
-        return [p for _, bad, _ in check_all({tid: files}, text, reader) for p in bad]
+    def problems(files, text=listing, tid='paper', before=None):
+        return [p for _, bad, _ in check_all({tid: files}, text, reader, {tid: before}) for p in bad]
 
     def adding(lines):
         return paper.replace(b'\nend\n', b'\n' + lines + b'\nend\n')
@@ -474,6 +494,13 @@ def selftest(reader):
                 'select.png': make_png(30, 64)}, level(4))]  # modern's tile may be as high as 64
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
+    two, bumped = listing.replace('paper  1', 'paper  2'), paper.replace(b'version 1', b'version 2')
+    for files, text, old in (({'theme.txt': bumped}, two, paper),  # a new version, the same base
+                             ({'theme.txt': bumped.replace(b'compact', b'Compact')}, two, paper),  # without case
+                             ({'theme.txt': bumped}, two, paper.replace(b'compact', b'Compact')),
+                             ({'theme.txt': paper.replace(b'compact', b'modern')}, listing, paper),  # no new version
+                             ({'theme.txt': bumped.replace(b'compact', b'modern')}, two, None)):  # a new theme
+        assert problems(files, text, 'paper', old) == [], problems(files, text, 'paper', old)
     refused = [
         # theme.txt and its lines
         ({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
@@ -495,6 +522,7 @@ def selftest(reader):
         ({'theme.txt': paper.replace(b'version 1', b'version 2')}, listing, 'paper', 'themes.list has version'),
         ({'theme.txt': paper.replace(b'version 1', b'version 01')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': paper.replace(b'base compact\n', b'')}, listing, 'paper', 'no base line'),
+        ({'theme.txt': bumped.replace(b'compact', b'modern')}, two, 'paper', 'keeps its base for life', paper),
         ({'theme.txt': paper.replace(b'compact', b'classic')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
         ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
@@ -561,8 +589,8 @@ def selftest(reader):
     faulty = {**with_font, 'regular.ttf': patched(font, 'glyf', 0, b'\x70\x00')}  # 28672 contours in the first glyph
     if sanitized():  # the fault is a read past the font's end: the sanitizer finds it
         refused.append((faulty, level(3), 'paper', 'faults on it'))
-    for files, text, tid, reason in refused:
-        found = problems(files, text, tid)
+    for files, text, tid, reason, *old in refused:
+        found = problems(files, text, tid, *old)
         assert any(reason in p for p in found), (reason, found)
     print(f'selftest: ok, {len(passes)} passed and {len(refused)} refused as they should be'
           + ('' if sanitized() else '; the glyph fault case needs cc with -fsanitize=address, not run'))
@@ -581,7 +609,8 @@ def main():
         return selftest(reader)
     themes = {p.name: {f.name: f.read_bytes() if f.is_file() else None for f in p.iterdir()} if p.is_dir() else {}
               for p in (ROOT/'themes').iterdir()}
-    results = check_all(themes, (ROOT/'themes.list').read_text(encoding='utf-8'), reader)
+    results = check_all(themes, (ROOT/'themes.list').read_text(encoding='utf-8'), reader,
+                        {tid: committed(tid) for tid in themes})
     for what, bad, info in results:
         print(f'{what}: ' + (f'FAIL: {"; ".join(bad)}' if bad else f'ok, level {info["level"]}' if info else 'ok'))
     return 1 if any(bad for _, bad, _ in results) else 0

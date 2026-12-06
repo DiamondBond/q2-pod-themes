@@ -45,7 +45,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `name NAME` | The theme's row in Settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
 | `version N` | A whole number, in digits with no leading zero, at most 7 bytes. It is the same, byte for byte, as the version column of `themes.list`: the App Store shows UPDATE when the installed theme's version differs from the list's. The line, with its line end, lies in the first 510 bytes of the file, as the App Store reads no more of it to tell INSTALLED from UPDATE. |
 | `author NAME` | Who made it, for people and the website. The firmware doesn't read it. |
-| `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. |
+| `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. A theme keeps its base for life: the Q2 loses a picked theme whose update changes it, so `tools/check.py` fails a `version` that differs from the last commit's with another `base`. |
 | `caps bar` | Capitals for the status bar's title. |
 | `caps home` | Capitals for Home's rows. Each of the two is a line of its own; a theme gives either, both or neither. |
 | `accent #rrggbb` | The accent: the selection and the theme's marks. |
