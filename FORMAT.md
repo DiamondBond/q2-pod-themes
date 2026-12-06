@@ -1,12 +1,23 @@
 # The theme format
 
-A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and the files its lines name. It may also hold licence files (`.txt`) and `screenshot.png`, and nothing else: no other file, no folder inside it.
+A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and four pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
 
-The file is Q2 Pod's card theme format, `q2theme 1`, the format of Q2 Theme Studio's `/Q2Pod/theme.txt`. A theme from this repo works as that file too, for the lines the firmware reads there.
+`theme.txt` is Q2 Pod's card theme format, `q2theme 1`, the format of Q2 Theme Studio's `/Q2Pod/theme.txt`, with the lines below. A theme from this repo works as that file too, for the lines the firmware reads there.
 
 ## The id
 
-The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens: `paper`, `neon-night`, `big-type`. It names the theme's folder on the card and its zip, `<id>.zip`.
+The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It names the theme's folder on the card and its zip, `<id>.zip`.
+
+## The folder
+
+| File | Level | What it is |
+|---|---|---|
+| `theme.txt` | 1 | The lines [below](#themetxt). Required. |
+| `regular.ttf`, `bold.ttf` | 3 | The fonts: [Level 3](#level-3). |
+| `bar.png`, `select.png`, `playing.png`, `backdrop.png` | 4 | The pictures: [Level 4](#level-4). |
+| `LICENSE.txt` | | The licences of what the theme copies: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font; a theme that copies pictures from another project says so in it too. |
+
+Every file but `theme.txt` is optional. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
 
 ## theme.txt
 
@@ -21,28 +32,30 @@ The firmware refuses a file whole when it is longer, holds a NUL, or doesn't sta
 
 It skips a line it doesn't know, and a line it knows written another way (a tab, two spaces, a space at either end, a value out of shape). So a firmware reads the lines it knows from a newer theme and skips the rest. Where a setting is given twice, the last line wins.
 
-`tools/check.py` is stricter: it fails a theme with a line it doesn't know, a known line written another way, a setting given twice, or a rule the firmware's reader doesn't take.
+`tools/check.py` is stricter: it fails a theme with a line it doesn't know, a known line written another way, a setting given twice, a rule the firmware's reader doesn't take, and a file that breaks the rules of its level.
 
 ## Levels
 
-Each line has a level: 1 colours and rules, 2 text and selection colours, 3 a font, 4 pictures. A theme's level is the highest level of any line it uses. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
+A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
 
 ### Level 1
 
 | Line | What it does |
 |---|---|
-| `name NAME` | The theme's row in Settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces. |
-| `version N` | A whole number, in digits with no leading zero. The App Store shows UPDATE when the installed theme's version differs from `themes.list`'s. |
-| `author NAME` | Who made it. |
-| `base minimal`, `base modern`, `base compact` | The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. `compact` is not offered in the picker by itself. |
-| `caps on` | Capitals for the bar title and Home. |
+| `name NAME` | The theme's row in Settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
+| `version N` | A whole number, in digits with no leading zero, at most 7 bytes. It is the same, byte for byte, as the version column of `themes.list`: the App Store shows UPDATE when the installed theme's version differs from the list's. The line, with its line end, lies in the first 510 bytes of the file, as the App Store reads no more of it to tell INSTALLED from UPDATE. |
+| `author NAME` | Who made it, for people and the website. The firmware doesn't read it. |
+| `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. |
+| `caps bar` | Capitals for the status bar's title. |
+| `caps home` | Capitals for Home's rows. Each of the two is a line of its own; a theme gives either, both or neither. |
 | `accent #rrggbb` | The accent: the selection and the theme's marks. |
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
 | `page`, `hide`, `move`, `size`, `font`, `text` | The rules: [below](#rules). |
-| `homeart SECONDS KINDS` | Home's pictures: [below](#homes-pictures). |
 
-The accent, the page colour, the rules and Home's pictures apply under a base that takes a card theme's colours: Minimal, Modern and the 32 px base.
+A theme has no `homeart` line, and none naming a font or a picture (`font regular FILE`, `font bold FILE`, `image ...`): Home's pictures are the Studio's own files on the card, not the theme's, and the fonts and pictures are the folder's fixed names. `tools/check.py` refuses these lines.
+
+The accent, the page colour and the rules apply under a base that takes a card theme's colours: Minimal, Modern and the 32 px base.
 
 **The accent** is darkened, 1/16 a step toward black, until white text on it reads at 3:1. Its lighter tones are 12% toward white.
 
@@ -88,11 +101,7 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 
 A row with `move` also takes `size`, which centres the widget in its box.
 
-`regular` and `bold` are never widget names: `font regular FILE` and `font bold FILE` are level 3's.
-
-#### Home's pictures
-
-`homeart SECONDS KINDS`, on any page, turns Home's picture in Split. SECONDS is a turn, held to 3 to 600. KINDS is 1 to 24 letters, each `j` (a JPEG) or `g` (a GIF): picture _i_ is the card's `/Q2Pod/images/artNN.jpg`, NN being _i_ in two digits. The turns go over the `j` letters; a GIF is never shown. A picture is shown only when it is a JPEG at most 1024 px a side and 1 MB. The pictures are the card's, not the theme's folder's.
+`regular` and `bold` are never widget names.
 
 ### Level 2
 
@@ -110,25 +119,36 @@ A colour a theme states is clamped until its text reads at 3:1, as the page colo
 
 ### Level 3
 
-| Line | What it does |
+| File | What it draws |
 |---|---|
-| `font regular FILE` | The regular face. |
-| `font bold FILE` | The bold face. |
+| `regular.ttf` | Every text stock draws in its default face. |
+| `bold.ttf` | Titles and the status bar. |
 
-FILE is a TrueType font (`.ttf`) in the theme's folder.
+A theme with only `regular.ttf` draws all its text in it.
+
+Each font is a TrueType font with TrueType outlines (a `glyf` table: CFF and OpenType-CFF fonts are refused), at most 131,072 bytes, whose `hhea` ascent over its ascent minus its descent is from 0.74 to 0.80. Stock's face is 0.769: the text of a theme sits on stock's baseline. A font collection (`.ttc`) is refused.
+
+The firmware draws text with stb_truetype, which checks little of a font. `tools/check.py` draws every glyph of each font with stb_truetype at three sizes, so a glyph that makes the library fault is found before a Q2 meets it.
 
 ### Level 4
 
-| Line | What it does |
-|---|---|
-| `image backdrop FILE` | A picture under the lists. |
-| `image bar FILE` | The status bar's picture. |
-| `image select FILE L T R B` | The selected row's picture, in nine slices: L, T, R and B are its left, top, right and bottom edges in px, drawn at their size; the middle stretches. |
-| `image playing FILE` | Now Playing's picture. |
+| File | Size | What it is |
+|---|---|---|
+| `bar.png` | 375 wide, 26 high on `compact`, 30 on `minimal` and `modern` | The status bar's picture. |
+| `select.png` | 3 to 128 wide, 3 to 64 high | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
+| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets. It may have alpha. |
+| `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 
-FILE is a PNG (`.png`) or a JPEG (`.jpg`) in the theme's folder.
+Each picture is a PNG of at most 131,072 bytes, 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it.
 
-A FILE is a file's name with no `/` and no space. `tools/check.py` checks that it is in the folder and that its first bytes are a TrueType font's, a PNG's or a JPEG's. It reads no more of a file, and does not check the four edges of `image select` against the picture's size.
+#### The selection tile
+
+The firmware draws `select.png` with stock's nine-patch: the tile is cut in thirds across and down, and each corner is one third of the smaller of the tile and the row, in that direction. No margins can be given. The corners keep their size, and the edges and the middle stretch to fill the row.
+
+- Put art that must keep its size in the outer thirds, and what may stretch in the middle third. A tile 12 x 32 with a 4 px tab in its left third and the rest flat draws that tab at the left of every row.
+- Make the tile as wide as three of its widest corner, so each outer third holds what its corner needs.
+- Make the tile no taller than the shortest row it is drawn on, 32 px on `compact`: its corners are then the same on every row. On a row shorter than the tile, the corners shrink to a third of the row.
+- A mark in the middle third, such as a pointer or a `>`, grows with the row: the middle of a tile 32 px high is stretched 2.7 times on a Songs row of 52 px.
 
 ## themes.list
 
@@ -139,12 +159,12 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  1  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder; the version, the level and the name are its `version`, its level and its `name`. An id is listed once. The list holds at most 32 themes. An id's length has no cap yet: the firmware fixes it.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour and rules; 2, any `color` line of level 2; 3, a `.ttf` file; 4, a `.png` file. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware builds the zip's address from the list line, and `themes.list` is fetched from `raw.githubusercontent.com`. The repo's public address is not fixed yet, so neither is the URL.
 
-A rule that changes nothing fails the check: a `homeart` with no `j`, or a `font` at the widget's own size.
+A rule that changes nothing fails the check: a `font` at the widget's own size.
 
 ## The zip
 
-`tools/pack.py` packs a theme as `<id>.zip`: its folder's files, but `screenshot.png`, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.
+`tools/pack.py` packs a theme as `<id>.zip`: every file of its folder, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.
