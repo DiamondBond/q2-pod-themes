@@ -21,15 +21,15 @@ font label_playtime 16
 font label_ipod_remain 16
 hide slide_indicator1
 size img_cover 108 108
-move img_cover 255 4
-move scrlabel_title 10 3
+move img_cover 255 0
+move scrlabel_title 10 0
 size scrlabel_title 237 20
-move scrlabel_artist 10 24
+move scrlabel_artist 10 21
 size scrlabel_artist 237 20
-move label_ipod_album 10 46
+move label_ipod_album 10 42
 size label_ipod_album 237 20
-move label_ipod_pos 10 68
+move label_ipod_pos 10 20
 size label_ipod_pos 237 20
-move img_playmode 0 90
-move img_fav 50 90
+move img_playmode 0 82
+move img_fav 50 82
 end
