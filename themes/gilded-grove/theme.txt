@@ -23,6 +23,12 @@ font btn_rockbox 17
 font btn_settings 17
 page playing_page
 size img_cover 150 150
+move img_cover 19 0
+move scrlabel_title 208 12
+move scrlabel_artist 208 50
+move label_ipod_album 208 78
+size label_ipod_pos 92 40
+move label_ipod_pos 208 0
 font scrlabel_title 19
 hide slide_indicator1
 end
