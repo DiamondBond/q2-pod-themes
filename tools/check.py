@@ -167,9 +167,9 @@ def check_all(themes, listing, reader):
 
 
 def selftest(reader):
-    """Paper passes; a broken theme, a broken list line and a theme the list misstates are each refused, for their own
-    reason."""
-    paper = (ROOT/'themes/paper/theme.txt').read_bytes()
+    """A level 1 theme passes; a broken theme, a broken list line and a theme the list misstates are each refused, for
+    their own reason."""
+    paper = b'q2theme 1\nname Paper\nversion 1\nauthor Y2 Reborn\nbase compact\naccent #161513\ncolor bg #f3efe6\nend\n'
     listing = '# id  version  level  Name\npaper  1  1  Paper\n'
 
     def problems(files, listing=listing, tid='paper'):
@@ -186,6 +186,7 @@ def selftest(reader):
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
     refused = [({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
+               ({'theme.txt': paper.replace(b'name Paper', b'name Pa\0per')}, listing, 'paper', 'reader refuses'),
                ({'theme.txt': paper.replace(b'accent #', b'accent  #')}, listing, 'paper', 'no line FORMAT.md knows'),
                ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
                ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
