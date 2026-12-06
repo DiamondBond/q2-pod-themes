@@ -34,6 +34,8 @@ The first themes are rebuilt from the skins of [Y2 Reborn](https://github.com/Sc
 
 [LICENSES/](LICENSES) holds Y2 Reborn's MIT notice, which covers the themes rebuilt from its skins, and the licences of the fonts they use: Noto and Pixelify Sans under the SIL Open Font License, DejaVu under its own. A theme's folder carries the licences of what it copies, as its `LICENSE.txt`.
 
+Walkman, Zune, Winamp and Windows XP are trademarks of their owners. These themes are not made or endorsed by them.
+
 ## Sending a theme
 
 Send a pull request to this repo with:
