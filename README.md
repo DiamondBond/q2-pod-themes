@@ -21,7 +21,7 @@ The first themes are rebuilt from the skins of [Y2 Reborn](https://github.com/Sc
 
 ## Licences
 
-[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice, which covers the themes rebuilt from its skins, and each font's licence, added with the theme that brings the font. Any other theme's licence file is in its folder.
+[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice, which covers the themes rebuilt from its skins, and the licences of the fonts they use: Noto and Pixelify Sans under the SIL Open Font License, DejaVu under its own. A theme's folder carries the licences of what it copies, as its `LICENSE.txt`.
 
 ## Sending a theme
 
@@ -29,12 +29,12 @@ Send a pull request to this repo with:
 
 - the theme's folder, `themes/<id>/`, as [FORMAT.md](FORMAT.md) says;
 - its line in `themes.list`;
-- its licence file, in its folder, if it copies files from another project (Y2 Reborn's files, a font);
-- a screenshot, `themes/<id>/screenshot.png`, which the review looks at and `tools/check.py` does not.
+- its `LICENSE.txt`, in its folder, if it copies files from another project (Y2 Reborn's files, a font);
+- a screenshot, `screenshots/<id>.png`, which the review looks at and `tools/check.py` does not.
 
 `python3 tools/check.py` must pass. Themes in other people's own repositories are not listed: a theme here is reviewed, and it can't change after the review.
 
 ## Tools
 
-- `python3 tools/check.py [--firmware PATH]` checks every theme and `themes.list`, and runs the firmware's own reader on each `theme.txt`. PATH is a Q2 Pod checkout, by default `../q2-pod`. The reader is built for this machine as the firmware's host tests build it, so it needs a C compiler, binutils and fontTools. `--selftest` checks the checker.
+- `python3 tools/check.py [--firmware PATH]` checks every theme and `themes.list`: it runs the firmware's own reader on each `theme.txt`, draws every glyph of each font with stb_truetype and decodes each picture with stb_image. PATH is a Q2 Pod checkout, by default `../q2-pod`. The reader is built for this machine as the firmware's host tests build it, and `tools/stbcheck.c` with the headers in `tools/stb`, so it needs a C compiler, binutils and fontTools. `--selftest` checks the checker.
 - `python3 tools/pack.py [ID ...]` writes `dist/<id>.zip` for each theme named, or for every theme.

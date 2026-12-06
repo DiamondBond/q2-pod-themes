@@ -15,7 +15,7 @@ The id is the folder's name. It is lower-case ASCII letters and digits, in words
 | `theme.txt` | 1 | The lines [below](#themetxt). Required. |
 | `regular.ttf`, `bold.ttf` | 3 | The fonts: [Level 3](#level-3). |
 | `bar.png`, `select.png`, `playing.png`, `backdrop.png` | 4 | The pictures: [Level 4](#level-4). |
-| `LICENSE.txt` | | The licences of what the theme copies: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font; a theme that copies pictures from another project says so in it too. |
+| `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
 Every file but `theme.txt` is optional. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
 
