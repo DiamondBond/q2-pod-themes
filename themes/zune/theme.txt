@@ -1,0 +1,25 @@
+q2theme 1
+name Zune
+version 1
+author Y2 Reborn skin Zune, ported by Q2 Pod
+base compact
+color bg #000000
+accent #ec008c
+color text #8a8a8a
+color muted #6e6e6e
+color select #000000
+color select-text #ffffff
+color bar #000000
+color bar-text #a6a6a6
+color line #000000
+page playing_page
+move scrlabel_artist 0 0
+size scrlabel_artist 375 60
+font scrlabel_artist 60
+size img_cover 132 132
+move img_cover 16 54
+move scrlabel_title 158 58
+move label_ipod_album 158 92
+move label_ipod_pos 158 120
+hide slide_indicator1
+end

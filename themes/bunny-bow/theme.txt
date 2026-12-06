@@ -1,0 +1,15 @@
+q2theme 1
+name Bunny Bow
+version 1
+author Y2 Reborn skin Bunny Bow, ported by Q2 Pod
+base compact
+accent #FF5C9A
+color bg #FFE4EF
+color text #6B2450
+color muted #8E3D6B
+color select #FFB8D2
+color select-text #6B2450
+color bar #FFE4EF
+color bar-text #6B2450
+color line #FFE4EF
+end

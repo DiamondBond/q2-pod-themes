@@ -1,0 +1,17 @@
+q2theme 1
+name Walkman
+version 1
+author Y2 Reborn skin Walkman, ported by Q2 Pod
+base compact
+accent #ff7a1a
+color bg #0b0b0b
+color text #f2f2f2
+color muted #b5b5b5
+color select #171717
+color select-text #ff7a1a
+color bar #0b0b0b
+color bar-text #ff7a1a
+color line #0b0b0b
+page playing_page
+hide slide_indicator1
+end

@@ -1,0 +1,16 @@
+q2theme 1
+name Luna XP
+version 1
+author Y2 Reborn skin Luna XP by eNKay, ported by Q2 Pod
+base compact
+accent #316AC5
+color bg #ffffff
+color text #000000
+color muted #6b6b6b
+color select #316ac5
+color select-text #ffffff
+color bar #0b5ae3
+color bar-text #ffffff
+color line #ffffff
+battery percent
+end

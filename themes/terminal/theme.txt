@@ -1,0 +1,35 @@
+q2theme 1
+name Terminal
+version 1
+author Y2 Reborn skin Terminal, ported by Q2 Pod
+base compact
+accent #3DFF6E
+color bg #050805
+color text #3DFF6E
+color muted #2BC456
+color select #3DFF6E
+color select-text #050805
+color bar #050805
+color bar-text #3DFF6E
+color line #050805
+battery percent
+page playing_page
+font scrlabel_title 16
+font scrlabel_artist 16
+font label_ipod_album 16
+font label_playtime 16
+font label_ipod_remain 16
+hide slide_indicator1
+size img_cover 108 108
+move img_cover 255 4
+move scrlabel_title 10 3
+size scrlabel_title 237 20
+move scrlabel_artist 10 24
+size scrlabel_artist 237 20
+move label_ipod_album 10 46
+size label_ipod_album 237 20
+move label_ipod_pos 10 68
+size label_ipod_pos 237 20
+move img_playmode 0 90
+move img_fav 50 90
+end

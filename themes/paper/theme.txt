@@ -1,8 +1,27 @@
 q2theme 1
 name Paper
 version 1
-author Y2 Reborn
+author Y2 Reborn skin Paper, ported by Q2 Pod
 base compact
 accent #161513
 color bg #f3efe6
+color text #161513
+color muted #47443e
+color select #161513
+color select-text #f3efe6
+color bar #f3efe6
+color bar-text #161513
+color line #cfc8b9
+page home_page
+font btn_playing 21
+font btn_localmusic 21
+font btn_coverflow 21
+font btn_folder 21
+font btn_rockbox 21
+font btn_stream 21
+font btn_settings 21
+page playing_page
+font scrlabel_title 24
+font label_playtime 16
+font label_ipod_remain 16
 end

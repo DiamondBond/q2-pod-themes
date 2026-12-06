@@ -1,0 +1,28 @@
+q2theme 1
+name Gilded Grove
+version 1
+author Y2 Reborn skin Gilded Grove, ported by Q2 Pod
+base compact
+caps bar
+accent #2AB075
+color bg #0E1F1A
+color text #F4E9C8
+color muted #D6C9A0
+color select #554F25
+color select-text #FFF6DA
+color bar #0A1813
+color bar-text #F4E9C8
+color line #0A1813
+page home_page
+font btn_playing 17
+font btn_localmusic 17
+font btn_coverflow 17
+font btn_folder 17
+font btn_stream 17
+font btn_rockbox 17
+font btn_settings 17
+page playing_page
+size img_cover 150 150
+font scrlabel_title 19
+hide slide_indicator1
+end

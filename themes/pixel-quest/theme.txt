@@ -1,0 +1,15 @@
+q2theme 1
+name Pixel Quest
+version 1
+author Y2 Reborn skin Pixel Quest, ported by Q2 Pod
+base compact
+accent #E8A317
+color bg #0B0A1A
+color text #FFFFFF
+color muted #C9C3E6
+color select #FFD45A
+color select-text #FFD45A
+color bar #15133A
+color bar-text #FFFFFF
+color line #1B1846
+end
