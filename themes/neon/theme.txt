@@ -3,6 +3,7 @@ name Neon Night
 version 1
 author Y2 Reborn skin Neon, ported by Q2 Pod
 base compact
+caps bar
 accent #ff3ea5
 color bg #12081f
 color text #f7eeff
