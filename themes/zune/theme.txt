@@ -20,6 +20,5 @@ size img_cover 132 132
 move img_cover 16 54
 move scrlabel_title 158 58
 move label_ipod_album 158 92
-move label_ipod_pos 158 120
 hide slide_indicator1
 end
