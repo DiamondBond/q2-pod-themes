@@ -13,4 +13,12 @@ color bar #0b5ae3
 color bar-text #ffffff
 color line #ffffff
 battery percent
+page home_page
+font btn_playing 22
+font btn_localmusic 22
+font btn_coverflow 22
+font btn_folder 22
+font btn_stream 22
+font btn_rockbox 22
+font btn_settings 22
 end
