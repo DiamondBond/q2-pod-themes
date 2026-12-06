@@ -6,7 +6,7 @@ A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the ca
 
 ## The id
 
-The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It is none of the firmware's own card folders: `coverflow`, `downpic`, `photos`, `q2`, `sldp`, `tidal`. It names the theme's folder on the card and its zip, `<id>.zip`.
+The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It is none of the firmware's own card folders (`CARD_RESERVED` in its `patch/peq.h`): `coverflow`, `downpic`, `photos`, `q2`, `sldp`, `tidal`. It names the theme's folder on the card and its zip, `<id>.zip`.
 
 ## The folder
 
@@ -167,4 +167,4 @@ A rule that changes nothing fails the check: a `font` at the widget's own size.
 
 ## The zip
 
-`tools/pack.py` packs a theme as `<id>.zip`: every file of its folder, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card, and refuses a zip that unpacks to more than 1 MB (1,048,576 bytes): the files' caps come to 835,584 at most. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.
+`tools/pack.py` packs a theme as `<id>.zip`: every file of its folder, under `Q2Pod/themes/<id>/`. The App Store unpacks that folder to the card. A theme is installed when `Q2Pod/themes/<id>/theme.txt` is on the card, by the App Store or copied by hand.
