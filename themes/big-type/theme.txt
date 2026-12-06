@@ -14,7 +14,7 @@ color bar #000000
 color bar-text #FFD600
 color line #000000
 page home_page
-font btn_playing 22
+font btn_playing 21
 font btn_localmusic 22
 font btn_coverflow 22
 font btn_folder 22
@@ -22,6 +22,7 @@ font btn_rockbox 22
 font btn_stream 22
 font btn_settings 22
 page playing_page
+hide img_cover
 hide slide_indicator1
 hide img_playmode
 move scrlabel_title 16 14
