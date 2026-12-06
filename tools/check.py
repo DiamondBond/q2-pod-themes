@@ -9,7 +9,8 @@ PATH is a Q2 Pod checkout, by default ../q2-pod beside this repo. Its C is built
 the way its host tests build it (test/fw/host.py), so this needs what they need: cc, nm, objcopy, readelf and fontTools.
 Fonts and pictures go through tools/stbcheck.c, built into build/stbcheck from the stb_truetype.h and stb_image.h in
 tools/stb, with the address sanitizer where cc has it. One line a theme and one for the list; the exit status is 0 only
-when all of them pass."""
+when all of them pass. A WARNING line after a theme's names what the Q2 takes but draws badly: it leaves the status as
+it is."""
 import argparse
 import ctypes
 import io
@@ -259,6 +260,18 @@ def check_picture(name, data, base):
     return []
 
 
+def contrast(a, b):
+    """WCAG's contrast of two #rrggbb colours (FORMAT.md, Level 1): each one's relative luminance plus 0.05, the lighter
+    over the darker."""
+    def luminance(colour):
+        def linear(at):
+            v = int(colour[at:at + 2], 16)/255
+            return v/12.92 if v <= 0.04045 else ((v + 0.055)/1.055)**2.4
+        return 0.2126*linear(1) + 0.7152*linear(3) + 0.0722*linear(5)
+    light, dark = sorted((luminance(a), luminance(b)), reverse=True)
+    return (light + 0.05)/(dark + 0.05)
+
+
 def setting(data, key):
     """The words of the last `key WORDS` line of a theme.txt's bytes, or None."""
     found = re.findall(rf'^{key} (.*?)\r?$', data.decode('utf-8', 'replace'), re.M)
@@ -338,8 +351,8 @@ def check_theme(tid, files, reader, before=None):
     base = values.get('base', '').lower()
     was = before and (setting(before, 'version'), (setting(before, 'base') or '').lower())
     if was and was[0] != values.get('version') and was[1] and base and was[1] != base:
-        bad.append(f"version {was[0]} to {values.get('version')} changes base {was[1]} to {base}: a theme keeps its base "
-                   'for life, as the Q2 loses a picked theme whose update changes it')
+        bad.append(f"version {was[0]} to {values.get('version')} changes base {was[1]} to {base}: a theme keeps its "
+                   'base for life, as the Q2 loses a picked theme whose update changes it')
     for fn, body in sorted(files.items()):
         if body is None:
             bad.append(f'{fn}/: a theme holds no folders')
@@ -373,7 +386,13 @@ def check_theme(tid, files, reader, before=None):
         bad.append("the firmware's reader refuses theme.txt")
     elif got != want:
         bad.append(f"the firmware's reader takes accent, page and battery as {got}, not {want}")
-    return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level}
+    warn = []  # what the Q2 draws badly but takes: it does not change the exit status
+    if 'color text' in values and 'color select' in values:
+        ink, row = values['color text'], values['color select']
+        if (ratio := contrast(ink, row)) < 3:
+            warn.append(f"color text {ink} on color select {row} reads {ratio:.2f}:1, under 3:1: the row's glyphs take "
+                        'the text colour and vanish on the selected row')
+    return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level, 'warn': warn}
 
 
 def check_all(themes, listing, reader, before=None):
@@ -501,6 +520,14 @@ def selftest(reader):
                              ({'theme.txt': paper.replace(b'compact', b'modern')}, listing, paper),  # no new version
                              ({'theme.txt': bumped.replace(b'compact', b'modern')}, two, None)):  # a new theme
         assert problems(files, text, 'paper', old) == [], problems(files, text, 'paper', old)
+    for lines, warns in ((b'color text #161513\ncolor select #161513', 1),  # the same colour
+                         (b'color text #ffffff\ncolor select #959595', 1),  # 2.99:1
+                         (b'color text #ffffff\ncolor select #949494', 0),  # 3.03:1
+                         (b'color text #161513\ncolor select #f3efe6', 0),
+                         (b'color text #161513', 0), (b'color select #161513', 0)):  # one of the two
+        files = {'theme.txt': adding(lines)}  # a warning is no failure: problems() is empty
+        got = [w for _, _, info in check_all({'paper': files}, level(2), reader) for w in info.get('warn', [])]
+        assert problems(files, level(2)) == [] and len(got) == warns, (lines, got)
     refused = [
         # theme.txt and its lines
         ({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
@@ -613,6 +640,8 @@ def main():
                         {tid: committed(tid) for tid in themes})
     for what, bad, info in results:
         print(f'{what}: ' + (f'FAIL: {"; ".join(bad)}' if bad else f'ok, level {info["level"]}' if info else 'ok'))
+        for line in info.get('warn', []):
+            print(f'{what}: WARNING: {line}')
     return 1 if any(bad for _, bad, _ in results) else 0
 
 
