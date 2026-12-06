@@ -58,6 +58,7 @@ FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'bar.png', 'select.png', 'playi
 BAR = {'minimal': 30, 'modern': 30, 'compact': 26}  # the status bar's height (assets/themes/*/theme.xml, tools/ipod.py)
 FILE_MAX = 131072  # a font, a picture
 LICENSE_MAX = 32768
+UNPACK_MAX = 1 << 20  # the most a theme's zip unpacks to: TH_UNPACK_MAX, patch/netupdate.c
 VERSION_WINDOW = 510  # what the store reads of an installed theme.txt, to tell INSTALLED from UPDATE
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
@@ -325,6 +326,9 @@ def check_theme(tid, files, reader):
         elif fn not in FILES:
             bad.append(f'{fn} is no file FORMAT.md names' + (' (a screenshot goes in screenshots/<id>.png)'
                                                             if fn.endswith('.png') else ''))
+    total = sum(len(body) for body in files.values() if body)
+    if total > UNPACK_MAX:
+        bad.append(f'the folder is {total:,} bytes, over the {UNPACK_MAX:,} the Q2 unpacks (TH_UNPACK_MAX)')
     fonts = [fn for fn in ('regular.ttf', 'bold.ttf') if files.get(fn) is not None]
     pictures = [fn for fn in ('bar.png', 'select.png', 'playing.png', 'backdrop.png') if files.get(fn) is not None]
     level = max(level, 3 if fonts else 0, 4 if pictures else 0)
@@ -507,6 +511,7 @@ def selftest(reader):
         ({'theme.txt': paper, 'notes.md': b''}, listing, 'paper', 'notes.md is no file'),
         ({'theme.txt': paper, 'screenshot.png': pictures['bar.png']}, listing, 'paper', 'screenshots/<id>.png'),
         ({'theme.txt': paper, 'art': None}, listing, 'paper', 'holds no folders'),
+        ({'theme.txt': paper, 'notes.md': b'x' * UNPACK_MAX}, listing, 'paper', 'the Q2 unpacks'),
         ({'theme.txt': paper, 'select.png': pictures['select.png']}, listing, 'paper', 'themes.list has level'),
         ({'theme.txt': paper, 'regular.ttf': font, 'LICENSE.txt': licence}, listing, 'paper', 'themes.list has level'),
         ({k: v for k, v in with_font.items() if k != 'LICENSE.txt'}, level(3), 'paper', 'no LICENSE.txt'),
