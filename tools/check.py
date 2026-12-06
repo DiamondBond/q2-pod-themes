@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Check every theme in themes/ and themes.list as FORMAT.md says, running the firmware's own reader on each theme.txt.
+"""Check every theme in themes/ and themes.list as FORMAT.md says: the lines of each theme.txt, run through the
+firmware's own reader; the files of each folder; and, with the libraries the Q2 draws with, every glyph of each font and
+every pixel of each picture.
 
 python3 tools/check.py [--firmware PATH] [--selftest]
 
 PATH is a Q2 Pod checkout, by default ../q2-pod beside this repo. Its C is built for this machine into build/fw
 the way its host tests build it (test/fw/host.py), so this needs what they need: cc, nm, objcopy, readelf and fontTools.
-One line a theme and one for the list; the exit status is 0 only when all of them pass."""
+Fonts and pictures go through tools/stbcheck.c, built into build/stbcheck from the stb_truetype.h and stb_image.h in
+tools/stb, with the address sanitizer where cc has it. One line a theme and one for the list; the exit status is 0 only
+when all of them pass."""
 import argparse
 import ctypes
+import io
 import logging
+import os
 import pathlib
 import re
+import struct
 import subprocess
 import sys
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -20,25 +28,38 @@ NUMBER = r'(?:0|[1-9][0-9]*)'
 WORDS = r'\S+(?: \S+)*'
 HEX = r'#[0-9A-Fa-f]{6}'
 STYLES = ('icon', 'percent', 'both', 'inside')
-# The lines FORMAT.md knows, each with its level. The first match wins, so `font regular|bold FILE` is taken before the
-# rules' `font W PX`. A rule's widget and numbers are left to the firmware's reader (Reader.rules).
+# The lines FORMAT.md knows, each with its level. A rule's widget and numbers are left to the firmware's reader
+# (Reader.rules).
 LINES = [
     (1, rf'name {WORDS}'),
     (1, rf'version {NUMBER}'),
     (1, rf'author {WORDS}'),
-    (1, r'base (?:minimal|modern|compact)'),
-    (1, r'caps on'),
+    (1, r'(?i:base (?:minimal|modern|compact))'),
+    (1, r'caps (?:bar|home)'),
     (1, rf'accent {HEX}'),
     (1, rf'color bg {HEX}'),
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
-    (3, r'font (?:regular|bold) (?P<file>[^\s/]+\.ttf)'),
-    (4, r'image (?:backdrop|bar|playing) (?P<file>[^\s/]+\.(?:png|jpg))'),
-    (4, rf'image select (?P<file>[^\s/]+\.(?:png|jpg))(?: {NUMBER}){{4}}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
-    (1, rf'(?P<rule>(?:hide|move|size|font|text|homeart) {WORDS})'),
+    (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
 ]
-MAGIC = {'.ttf': (b'\0\1\0\0', b'true'), '.png': (b'\x89PNG\r\n\x1a\n',), '.jpg': (b'\xff\xd8\xff',)}
+# Lines a store theme doesn't have, each with the reason. They are taken before LINES: `font regular FILE` would
+# otherwise read as a rule on a widget.
+GONE = [
+    (r'homeart(?: |$)', "Home's pictures are the Studio's own files on the card, not a store theme's "
+                        '(FORMAT.md, Level 1)'),
+    (r'font (?:regular|bold)(?: |$)', 'a font is regular.ttf or bold.ttf in the folder, not a line '
+                                      '(FORMAT.md, Level 3)'),
+    (r'image(?: |$)', 'a picture is bar.png, select.png, playing.png or backdrop.png in the folder, not a line '
+                      '(FORMAT.md, Level 4)'),
+    (r'caps(?: |$)(?!(?:bar|home)$)', 'caps is `caps bar` or `caps home`, a line each (FORMAT.md, Level 1)'),
+]
+FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'bar.png', 'select.png', 'playing.png', 'backdrop.png', 'LICENSE.txt')
+BAR = {'minimal': 30, 'modern': 30, 'compact': 26}  # the status bar's height (assets/themes/*/theme.xml, tools/ipod.py)
+FILE_MAX = 131072  # a font, a picture
+LICENSE_MAX = 32768
+VERSION_WINDOW = 510  # what the store reads of an installed theme.txt, to tell INSTALLED from UPDATE
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
 
 class Reader:
@@ -61,7 +82,8 @@ class Reader:
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
             self.ct = [kind.from_address(base + ct[name])
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
-            self.max = int(re.search(r'#define CT_MAX (\d+)', (firmware/'patch/card_theme.c').read_text())[1])
+            sources = ''.join(f.read_text() for f in (firmware/'patch').glob('*.[ch]'))  # CT_MAX is in a header
+            self.max = int(re.search(r'#define CT_MAX (\d+)', sources)[1])
         except (ImportError, OSError, ValueError, AttributeError, KeyError, TypeError, subprocess.CalledProcessError) as e:
             sys.exit(f"Can't build the theme reader of {firmware} as its host tests do (cc, binutils, fontTools): {e!r}")
         self.parse.restype, self.parse.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint]
@@ -81,9 +103,146 @@ class Reader:
         return self.used()
 
 
+_HELPER = ROOT/'build/stbcheck'
+
+
+def helper():
+    """build/stbcheck, built from tools/stbcheck.c when it is missing or older than its source or the stb headers."""
+    sources = [ROOT/'tools/stbcheck.c', *(ROOT/'tools/stb').glob('*.h')]
+    if not _HELPER.exists() or _HELPER.stat().st_mtime < max(p.stat().st_mtime for p in sources):
+        _HELPER.parent.mkdir(exist_ok=True)
+        tmp = _HELPER.with_name('stbcheck.new')
+        for sanitizer in (['-fsanitize=address'], []):  # the sanitizer reads past a file's end as a fault; plain cc too
+            built = subprocess.run(['cc', '-O1', '-g', *sanitizer, '-o', str(tmp), str(sources[0]), '-lm'],
+                                   capture_output=True, text=True)
+            if built.returncode == 0:
+                break
+        else:
+            sys.exit(f"Can't build tools/stbcheck.c with cc: {built.stderr.strip()[-400:]}")
+        os.replace(tmp, _HELPER)
+    return _HELPER
+
+
+def sanitized():
+    return b'__asan_init' in helper().read_bytes()
+
+
+def stb(mode, data):
+    """Run stbcheck font or png on data: (the words of its answer, None), or (None, why the library refused it, or
+    faulted on it)."""
+    try:
+        run = subprocess.run([str(helper()), mode], input=data, capture_output=True, timeout=60,
+                             env={**os.environ, 'ASAN_OPTIONS': 'detect_leaks=0'})
+    except subprocess.TimeoutExpired:
+        return None, 'does not finish in 60 s'
+    out = run.stdout.decode(errors='replace').strip()
+    if run.returncode == 0:
+        return out.split(), None
+    if run.returncode == 3:
+        return None, 'refuses it: ' + out.removeprefix('refused ')
+    fault = [line.strip() for line in run.stderr.decode(errors='replace').splitlines() if 'ERROR' in line]
+    return None, f'faults on it ({fault[0] if fault else f"exit status {run.returncode}"})'
+
+
+def sfnt(data):
+    """A TrueType file's tables {tag: (offset, length)}, and what is wrong with its directory, or None."""
+    n = struct.unpack('>H', data[4:6])[0] if len(data) >= 12 else 0
+    if len(data) < 12 + 16*n:
+        return {}, 'its table directory runs past the end of the file'
+    tables = {}
+    for i in range(n):
+        tag, _, offset, length = struct.unpack('>4sIII', data[12 + 16*i:28 + 16*i])
+        tables[tag.decode('latin-1')] = offset, length
+        if offset + length > len(data):
+            return tables, f'its {tag.decode("latin-1")!r} table runs past the end of the file'
+    return tables, None
+
+
+def outside_glyf(data, tables):
+    """The first glyph whose outline loca puts outside glyf, which stb_truetype reads without a check, or None."""
+    (head, _), (maxp, _), (loca, loca_len), (_, glyf_len) = (tables[t] for t in ('head', 'maxp', 'loca', 'glyf'))
+    wide = struct.unpack('>h', data[head + 50:head + 52])[0]  # indexToLocFormat
+    count = struct.unpack('>H', data[maxp + 4:maxp + 6])[0] + 1
+    size = 4 if wide else 2
+    if wide not in (0, 1) or loca_len < count*size:
+        return f'its loca table does not hold an offset for each of its {count - 1} glyphs'
+    offsets = struct.unpack(f'>{count}{"I" if wide else "H"}', data[loca:loca + count*size])
+    offsets = [o * (1 if wide else 2) for o in offsets]
+    return next((f'glyph {g} lies outside the glyf table' for g in range(count - 1)
+                 if offsets[g] > offsets[g + 1] or offsets[g + 1] > glyf_len), None)
+
+
+def check_font(name, data):
+    if len(data) > FILE_MAX:
+        return [f'{name} is {len(data)} bytes, over {FILE_MAX:,}']
+    if data[:4] == b'OTTO':
+        return [f'{name} has CFF outlines (OpenType "OTTO"): FORMAT.md takes TrueType outlines only']
+    if data[:4] not in (b'\0\1\0\0', b'true'):
+        return [f'{name} is not a TrueType font']
+    tables, why = sfnt(data)
+    if why:
+        return [f'{name}: {why}']
+    missing = [tag for tag in ('cmap', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp') if tag not in tables]
+    if missing:
+        return [f'{name} has no {", ".join(missing)} table' + (' (CFF outlines are refused)'
+                                                               if 'glyf' in missing else '')]
+    why = outside_glyf(data, tables)
+    if why:
+        return [f'{name}: {why}']
+    got, why = stb('font', data)
+    if why:
+        return [f'{name}: stb_truetype {why}']
+    ascent, descent = int(got[1]), int(got[2])
+    ratio = ascent / (ascent - descent)
+    if not 0.74 <= ratio <= 0.80:
+        return [f'{name}: hhea ascent {ascent} over ascent - descent {ascent - descent} is {ratio:.3f}, '
+                'FORMAT.md wants 0.74 to 0.80 (stock is 0.769)']
+    return []
+
+
+def check_picture(name, data, base):
+    if len(data) > FILE_MAX:
+        return [f'{name} is {len(data)} bytes, over {FILE_MAX:,}']
+    if data[:8] != PNG_SIGNATURE or data[12:16] != b'IHDR' or len(data) < 33:
+        return [f'{name} is not a PNG']
+    w, h, depth, colour, _, _, interlace = struct.unpack('>IIBBBBB', data[16:29])
+    bad = []
+    if colour == 3:
+        bad.append('is a palette PNG: FORMAT.md takes RGB or RGBA')
+    elif colour not in (2, 6):
+        bad.append(f'has colour type {colour}: FORMAT.md takes RGB or RGBA')
+    if depth != 8:
+        bad.append(f'has {depth} bits a channel, not 8')
+    if interlace:
+        bad.append('is interlaced')
+    if name == 'bar.png':
+        want = f'375 x {BAR.get(base, "the bar height")} on {base or "its base"}'
+        ok = w == 375 and h == BAR.get(base, h)
+    elif name == 'select.png':
+        want, ok = '3 to 128 wide and 3 to 64 high', 3 <= w <= 128 and 3 <= h <= 64
+    elif name == 'playing.png':
+        want, ok = 'at most 375 x 294', 0 < w <= 375 and 0 < h <= 294
+    else:
+        want, ok = '375 x 320', (w, h) == (375, 320)
+    if not ok:
+        bad.append(f'is {w} x {h}, not {want}')
+    if bad:  # a picture the header refuses is not decoded: its size could be anything
+        return [f'{name} {b}' for b in bad]
+    got, why = stb('png', data)
+    if why:
+        return [f'{name}: stb_image {why}']
+    if (int(got[1]), int(got[2])) != (w, h):
+        return [f'{name}: stb_image reads {got[1]} x {got[2]}, its header says {w} x {h}']
+    if name == 'backdrop.png' and got[3] != '1':
+        return [f'{name} has an alpha below 255: a backdrop is opaque']
+    return []
+
+
 def check_theme(tid, files, reader):
     """files: the folder's names, each its bytes (None for a folder). Its problems, and its name, version and level."""
     bad = [] if ID.fullmatch(tid) else [f'{tid!r} is no id: lower-case letters and digits, words joined by hyphens']
+    if len(tid.encode()) > 15:
+        bad.append(f'{tid!r} is {len(tid.encode())} bytes, over 15')
     data = files.get('theme.txt')
     if data is None:
         return bad + ['no theme.txt'], {}
@@ -98,13 +257,15 @@ def check_theme(tid, files, reader):
         lines.pop()
     if lines[:1] != ['q2theme 1'] or lines[-1:] != ['end']:
         bad.append('theme.txt does not start with "q2theme 1" and end with "end"')
-    level, page, values, seen, named = 1, '', {}, {}, {}
+    level, page, values, seen = 1, '', {}, {}
     for n, line in enumerate(lines[1:-1], 2):
         if not line:
             continue
+        gone = next((why for pattern, why in GONE if re.match(pattern, line)), None)
         lv, m = next(((lv, m) for lv, p in LINES if (m := re.fullmatch(p, line))), (0, None))
-        if not m:
-            bad.append(f'line {n}: {line!r} is no line FORMAT.md knows')
+        if gone or not m:
+            bad.append(f'line {n}: {line!r} is refused: {gone}' if gone else
+                       f'line {n}: {line!r} is no line FORMAT.md knows')
             continue
         level, words = max(level, lv), line.split(' ')
         if words[0] == 'page':
@@ -113,23 +274,49 @@ def check_theme(tid, files, reader):
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
         else:
-            key = ' '.join(words[:2]) if words[0] in ('color', 'font', 'image') else words[0]
+            key = ' '.join(words[:2]) if words[0] in ('color', 'caps') else words[0]
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
-            if 'file' in m.re.groupindex:
-                named[m['file']] = n
-    bad += [f'no {key} line' for key in ('name', 'version') if key not in values]
-    for name, n in named.items():
-        if name not in files:
-            bad.append(f'line {n}: no {name} in the folder')
-        elif not (files[name] or b'').startswith(MAGIC[pathlib.PurePath(name).suffix]):
-            bad.append(f'{name} is not a {pathlib.PurePath(name).suffix} file')
-    for name, body in sorted(files.items()):
+    for key in ('name', 'version', 'base'):
+        if key not in values:
+            bad.append(f'no {key} line')
+    name = values.get('name', '')
+    if len(name) > 24 or len(name.encode()) > 27:
+        bad.append(f'name {name!r} is {len(name)} characters and {len(name.encode())} bytes: at most 24 and 27')
+    if len(values.get('version', '').encode()) > 7:
+        bad.append(f'version {values["version"]!r} is over 7 bytes')
+    start = 0
+    for raw in data.split(b'\n'):  # the version line, with its line end, is inside what the store reads
+        start += len(raw) + 1
+        if raw.removeprefix(b'\xef\xbb\xbf').startswith(b'version '):
+            if start > VERSION_WINDOW:
+                bad.append(f'the version line ends at byte {start}, past the first {VERSION_WINDOW} the store reads')
+            break
+    base = values.get('base', '').lower()
+    for fn, body in sorted(files.items()):
         if body is None:
-            bad.append(f'{name}/: a theme holds no folders')
-        elif name not in ('theme.txt', 'screenshot.png', *named) and not name.endswith('.txt'):
-            bad.append(f'{name} is no file a line names, licence (.txt) or screenshot.png')
+            bad.append(f'{fn}/: a theme holds no folders')
+        elif fn not in FILES:
+            bad.append(f'{fn} is no file FORMAT.md names' + (' (a screenshot goes in screenshots/<id>.png)'
+                                                            if fn.endswith('.png') else ''))
+    fonts = [fn for fn in ('regular.ttf', 'bold.ttf') if files.get(fn) is not None]
+    pictures = [fn for fn in ('bar.png', 'select.png', 'playing.png', 'backdrop.png') if files.get(fn) is not None]
+    level = max(level, 3 if fonts else 0, 4 if pictures else 0)
+    for fn in fonts:
+        bad += check_font(fn, files[fn])
+    for fn in pictures:
+        bad += check_picture(fn, files[fn], base)
+    licence = files.get('LICENSE.txt')
+    if fonts and licence is None:
+        bad.append('a theme with a font carries its licence: no LICENSE.txt')
+    if licence is not None and (len(licence) > LICENSE_MAX or b'\0' in licence):
+        bad.append(f'LICENSE.txt is over {LICENSE_MAX:,} bytes or holds a NUL')
+    if licence is not None:
+        try:
+            licence.decode('utf-8')
+        except UnicodeDecodeError:
+            bad.append('LICENSE.txt is not UTF-8')
     got = reader.read(data)
     colour = lambda key: 1 << 24 | int(values[key][1:], 16) if key in values else 0  # noqa: E731
     want = (colour('accent'), colour('color bg'), STYLES.index(values['battery']) + 1 if 'battery' in values else 0)
@@ -152,64 +339,188 @@ def check_all(themes, listing, reader):
             list_bad.append(f'line {n}: {line!r} is not "id  version  level  Name", two or more spaces apart')
         elif fields[0] in rows:
             list_bad.append(f'line {n}: {fields[0]} again')
+        elif (len(fields[0].encode()) > 15 or not re.fullmatch(NUMBER, fields[1]) or len(fields[1]) > 7
+              or fields[2] not in ('1', '2', '3', '4') or len(fields[3].encode()) > 27):
+            list_bad.append(f'line {n}: {line!r}: an id is at most 15 bytes, a version a number of at most 7, a level '
+                            '1 to 4 and a name at most 27 bytes')
         else:
             rows[fields[0]] = fields[1:]
     if len(rows) > 32:
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
         bad, info = check_theme(tid, files, reader)
-        row, has = rows.get(tid), info and [info['version'], str(info['level']), info['name']]
+        row = rows.get(tid)
         if row is None:
             bad.append('no line in themes.list')
-        elif has and row != has:
-            bad.append(f'themes.list has {"  ".join(row)!r}, the theme {"  ".join(map(str, has))!r}')
+        elif info:
+            has = (info['version'], str(info['level']), info['name'])
+            for what, got, want in zip(('version', 'level', 'name'), row, has):
+                if got != want:
+                    bad.append(f'themes.list has {what} {got!r}, the theme {want!r}')
         out.append((tid, bad, info))
     list_bad += [f'{tid}: no folder themes/{tid}' for tid in rows if tid not in themes]
     return out + [('themes.list', list_bad, {})]
 
 
+def make_font(ascent=769, descent=-231, glyphs=3):
+    """A TrueType font of `glyphs` squares, for the selftest: hhea ascent and descent as given."""
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    order = ['.notdef', 'A', 'B', 'C'][:glyphs]
+    builder = FontBuilder(1000, isTTF=True)
+    builder.setupGlyphOrder(order)
+    builder.setupCharacterMap({65: 'A', 66: 'B'})
+    pen = TTGlyphPen(None)
+    pen.moveTo((100, 0))
+    pen.lineTo((100, 700))
+    pen.lineTo((500, 700))
+    pen.lineTo((500, 0))
+    pen.closePath()
+    builder.setupGlyf({name: pen.glyph() for name in order})
+    builder.setupHorizontalMetrics({name: (600, 100) for name in order})
+    builder.setupHorizontalHeader(ascent=ascent, descent=descent)
+    builder.setupNameTable({'familyName': 'Test', 'styleName': 'Regular'})
+    builder.setupOS2(sTypoAscender=ascent, sTypoDescender=descent, usWinAscent=ascent, usWinDescent=-descent)
+    builder.setupPost()
+    out = io.BytesIO()
+    builder.save(out)
+    return out.getvalue()
+
+
+def make_png(w, h, colour=6, depth=8, interlace=0, alpha=255, short=0):
+    """A PNG for the selftest: a flat colour with the given alpha, and short rows fewer than its header says."""
+    def chunk(kind, body):
+        return struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body))
+    channels = {2: 3, 3: 1, 6: 4}.get(colour, 1)
+    pixel = bytes([40, 80, 120, alpha][:channels]) if colour != 3 else b'\0'
+    pixel = b''.join(bytes([b, b]) for b in pixel) if depth == 16 else pixel
+    pixels = zlib.compress((b'\0' + pixel*w)*(h - short))
+    palette = chunk(b'PLTE', bytes(3)) if colour == 3 else b''
+    return (PNG_SIGNATURE + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, depth, colour, 0, 0, interlace)) + palette
+            + chunk(b'IDAT', pixels) + chunk(b'IEND', b''))
+
+
 def selftest(reader):
-    """A level 1 theme passes; a broken theme, a broken list line and a theme the list misstates are each refused, for
-    their own reason."""
+    """A theme of each level passes; each rule of FORMAT.md, broken, is refused for its own reason: the lines of
+    theme.txt, the folder, a font, a picture, the list."""
     paper = b'q2theme 1\nname Paper\nversion 1\nauthor Y2 Reborn\nbase compact\naccent #161513\ncolor bg #f3efe6\nend\n'
     listing = '# id  version  level  Name\npaper  1  1  Paper\n'
+    font, licence = make_font(), b'The SIL Open Font License, Version 1.1\n'
 
-    def problems(files, listing=listing, tid='paper'):
-        return [p for _, bad, _ in check_all({tid: files}, listing, reader) for p in bad]
+    def problems(files, text=listing, tid='paper'):
+        return [p for _, bad, _ in check_all({tid: files}, text, reader) for p in bad]
 
     def adding(lines):
         return paper.replace(b'\nend\n', b'\n' + lines + b'\nend\n')
 
+    def level(n):
+        return listing.replace('1  1', f'1  {n}')
+
+    def patched(data, tag, at, new):  # data with `new` over the bytes at offset `at` of table `tag`
+        offset = sfnt(data)[0][tag][0] + at
+        return data[:offset] + new + data[offset + len(new):]
+
+    short = struct.unpack('>h', font[sfnt(font)[0]['head'][0] + 50:][:2])[0] == 0  # loca: half offsets, 16 bits
+    pictures = {'bar.png': make_png(375, 26), 'select.png': make_png(12, 32), 'playing.png': make_png(375, 294),
+                'backdrop.png': make_png(375, 320, colour=2)}
+    with_font = {'theme.txt': paper, 'regular.ttf': font, 'bold.ttf': make_font(ascent=780, descent=-220),
+                 'LICENSE.txt': licence}
     assert reader.read(b'q2theme 1\naccent #161513\n') is None  # cut short: refused whole
     assert reader.read(paper) == (1 << 24 | 0x161513, 1 << 24 | 0xf3efe6, 0)
     passes = [({'theme.txt': paper}, listing),
-              ({'theme.txt': adding(b'page playing_page\nhide img_cover\nhomeart 10 jgj')}, listing),
-              ({'theme.txt': adding(b'color text #000000')}, listing.replace('1  1', '1  2'))]
+              ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
+                                    b'font scrlabel_title 20')}, listing),
+              ({'theme.txt': adding(b'color text #000000')}, level(2)),
+              ({'theme.txt': paper.replace(b'base compact', b'base Compact')}, listing),  # matched without case
+              (with_font, level(3)),
+              ({'theme.txt': paper, **pictures}, level(4)),
+              ({'theme.txt': paper, 'backdrop.png': make_png(375, 320, alpha=255)}, level(4)),  # RGBA, every alpha 255
+              ({'theme.txt': paper, 'playing.png': make_png(375, 294, alpha=100)}, level(4)),  # playing may have alpha
+              ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30)}, level(4))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
-    refused = [({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
-               ({'theme.txt': paper.replace(b'name Paper', b'name Pa\0per')}, listing, 'paper', 'reader refuses'),
-               ({'theme.txt': paper.replace(b'accent #', b'accent  #')}, listing, 'paper', 'no line FORMAT.md knows'),
-               ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
-               ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
-               ({'theme.txt': adding(b'hide img_cover')}, listing, 'paper', 'takes no rule'),  # before any page line
-               ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'no serif.ttf in the folder'),
-               ({'theme.txt': adding(b'font regular serif.ttf'), 'serif.ttf': b'<html>'}, listing, 'paper',
-                'not a .ttf file'),
-               ({'theme.txt': paper, 'notes.md': b''}, listing, 'paper', 'notes.md is no file'),
-               ({'theme.txt': paper, 'art': None}, listing, 'paper', 'holds no folders'),
-               ({'theme.txt': paper.replace(b'version 1', b'version 2')}, listing, 'paper', 'themes.list has'),
-               ({'theme.txt': adding(b'color text #000000')}, listing, 'paper', 'themes.list has'),  # level 2
-               ({'theme.txt': paper}, listing, 'Paper', 'is no id'),
-               ({'theme.txt': paper}, listing + 'paper  1  1  Paper\n', 'paper', 'paper again'),
-               ({'theme.txt': paper}, 'paper\t1\t1\tPaper\n', 'paper', 'two or more spaces apart'),
-               ({'theme.txt': paper}, 'paper 1 1 Paper\n', 'paper', 'two or more spaces apart'),
-               ({'theme.txt': paper}, listing + 'neon  1  1  Neon Night\n', 'paper', 'no folder themes/neon'),
-               ({'theme.txt': paper}, '', 'paper', 'no line in themes.list')]
+    refused = [
+        # theme.txt and its lines
+        ({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
+        ({'theme.txt': paper.replace(b'name Paper', b'name Pa\0per')}, listing, 'paper', 'reader refuses'),
+        ({'theme.txt': paper.replace(b'accent #', b'accent  #')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
+        ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'hide img_cover')}, listing, 'paper', 'takes no rule'),  # before any page line
+        ({'theme.txt': paper.replace(b'name Paper', b'name ' + b'N'*25)}, listing, 'paper', 'at most 24 and 27'),
+        ({'theme.txt': paper.replace(b'name Paper', b'name ' + '紙'.encode()*10)}, listing, 'paper',
+         'at most 24 and 27'),
+        ({'theme.txt': paper.replace(b'version 1\n', b'')}, listing, 'paper', 'no version line'),
+        ({'theme.txt': paper.replace(b'version 1', b'version 12345678')}, listing, 'paper', 'over 7 bytes'),
+        ({'theme.txt': paper.replace(b'version 1\n', b'').replace(b'Y2 Reborn', b'x'*500 + b'\nversion 1')},
+         listing, 'paper', 'ends at byte'),
+        ({'theme.txt': paper.replace(b'version 1', b'version 2')}, listing, 'paper', 'themes.list has version'),
+        ({'theme.txt': paper.replace(b'base compact\n', b'')}, listing, 'paper', 'no base line'),
+        ({'theme.txt': paper.replace(b'compact', b'classic')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
+        ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
+        ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'homeart'),
+        ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
+        ({'theme.txt': adding(b'font bold bold.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
+        ({'theme.txt': adding(b'image bar bar.png')}, listing, 'paper', 'a picture is bar.png'),
+        ({'theme.txt': adding(b'color text #000000')}, listing, 'paper', 'themes.list has level'),
+        # the id
+        ({'theme.txt': paper}, listing, 'Paper', 'is no id'),
+        ({'theme.txt': paper}, listing.replace('paper', 'a' * 16), 'a' * 16, 'over 15'),
+        # the folder
+        ({'theme.txt': paper, 'notes.md': b''}, listing, 'paper', 'notes.md is no file'),
+        ({'theme.txt': paper, 'screenshot.png': pictures['bar.png']}, listing, 'paper', 'screenshots/<id>.png'),
+        ({'theme.txt': paper, 'art': None}, listing, 'paper', 'holds no folders'),
+        ({'theme.txt': paper, 'select.png': pictures['select.png']}, listing, 'paper', 'themes.list has level'),
+        ({'theme.txt': paper, 'regular.ttf': font, 'LICENSE.txt': licence}, listing, 'paper', 'themes.list has level'),
+        ({k: v for k, v in with_font.items() if k != 'LICENSE.txt'}, level(3), 'paper', 'no LICENSE.txt'),
+        ({**with_font, 'LICENSE.txt': b'x' * 32769}, level(3), 'paper', 'LICENSE.txt is over'),
+        ({**with_font, 'LICENSE.txt': b'\xff\xfe'}, level(3), 'paper', 'LICENSE.txt is not UTF-8'),
+        # a font
+        ({**with_font, 'regular.ttf': b'<html>'}, level(3), 'paper', 'is not a TrueType font'),
+        ({**with_font, 'regular.ttf': b'OTTO' + font[4:]}, level(3), 'paper', 'CFF outlines'),
+        ({**with_font, 'regular.ttf': font.replace(b'glyf', b'gly2', 1)}, level(3), 'paper', 'no glyf table'),
+        ({**with_font, 'regular.ttf': font + b'\0' * FILE_MAX}, level(3), 'paper', 'over 131,072'),
+        ({**with_font, 'regular.ttf': font[:200]}, level(3), 'paper', 'runs past the end'),
+        ({**with_font, 'regular.ttf': make_font(ascent=900, descent=-100)}, level(3), 'paper', 'is 0.900'),
+        ({**with_font, 'regular.ttf': make_font(ascent=600, descent=-400)}, level(3), 'paper', 'is 0.600'),
+        ({**with_font, 'bold.ttf': patched(font, 'loca', 2 if short else 4, b'\x7f\xff')}, level(3), 'paper',
+         'lies outside the glyf'),
+        # a picture
+        ({'theme.txt': paper, 'bar.png': b'GIF89a'}, level(4), 'paper', 'is not a PNG'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26, colour=3)}, level(4), 'paper', 'palette PNG'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26, colour=0)}, level(4), 'paper', 'colour type 0'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26, depth=16)}, level(4), 'paper', '16 bits a channel'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26, interlace=1)}, level(4), 'paper', 'is interlaced'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26) + b'\0' * FILE_MAX}, level(4), 'paper', 'over 131,072'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 30)}, level(4), 'paper', 'not 375 x 26 on compact'),
+        ({'theme.txt': paper, 'bar.png': make_png(374, 26)}, level(4), 'paper', 'not 375 x 26 on compact'),
+        ({'theme.txt': paper, 'select.png': make_png(129, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
+        ({'theme.txt': paper, 'select.png': make_png(2, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
+        ({'theme.txt': paper, 'select.png': make_png(12, 65)}, level(4), 'paper', 'not 3 to 128 wide'),
+        ({'theme.txt': paper, 'playing.png': make_png(376, 294)}, level(4), 'paper', 'not at most 375 x 294'),
+        ({'theme.txt': paper, 'playing.png': make_png(375, 295)}, level(4), 'paper', 'not at most 375 x 294'),
+        ({'theme.txt': paper, 'backdrop.png': make_png(375, 319)}, level(4), 'paper', 'not 375 x 320'),
+        ({'theme.txt': paper, 'backdrop.png': make_png(375, 320, alpha=254)}, level(4), 'paper', 'alpha below 255'),
+        ({'theme.txt': paper, 'bar.png': make_png(375, 26, short=2)}, level(4), 'paper', 'stb_image refuses'),
+        # the list
+        ({'theme.txt': paper}, listing + 'paper  1  1  Paper\n', 'paper', 'paper again'),
+        ({'theme.txt': paper}, 'paper\t1\t1\tPaper\n', 'paper', 'two or more spaces apart'),
+        ({'theme.txt': paper}, 'paper 1 1 Paper\n', 'paper', 'two or more spaces apart'),
+        ({'theme.txt': paper}, listing + 'neon  1  1  Neon Night\n', 'paper', 'no folder themes/neon'),
+        ({'theme.txt': paper}, '', 'paper', 'no line in themes.list'),
+        ({'theme.txt': paper}, listing.replace('Paper', 'N' * 28), 'paper', 'a name at most 27 bytes'),
+        ({'theme.txt': paper}, listing.replace('1  1', '1  5'), 'paper', 'a level 1 to 4'),
+        ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
+    ]
+    faulty = {**with_font, 'regular.ttf': patched(font, 'glyf', 0, b'\x70\x00')}  # 28672 contours in the first glyph
+    if sanitized():  # the fault is a read past the font's end: the sanitizer finds it
+        refused.append((faulty, level(3), 'paper', 'faults on it'))
     for files, text, tid, reason in refused:
         found = problems(files, text, tid)
         assert any(reason in p for p in found), (reason, found)
-    print(f'selftest: ok, {len(passes)} passed and {len(refused)} refused as they should be')
+    print(f'selftest: ok, {len(passes)} passed and {len(refused)} refused as they should be'
+          + ('' if sanitized() else '; the glyph fault case needs cc with -fsanitize=address, not run'))
     return 0
 
 
