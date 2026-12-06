@@ -3,6 +3,7 @@ name Winamp
 version 1
 author Y2 Reborn skin Winamp, ported by Q2 Pod
 base compact
+caps bar
 color bg #000000
 accent #BEAB50
 color text #00E000
@@ -14,7 +15,20 @@ color bar-text #F0E6A0
 color line #14141C
 page playing_page
 hide slide_indicator1
+size img_cover 158 158
+move img_cover 26 2
+size scrlabel_title 154 28
+move scrlabel_title 207 0
 font scrlabel_title 18
+size scrlabel_artist 154 22
+move scrlabel_artist 207 34
 font scrlabel_artist 15
-font label_ipod_pos 14
+size label_ipod_album 154 22
+move label_ipod_album 207 62
+size label_ipod_pos 158 20
+move label_ipod_pos 25 19
+move img_playmode 244 120
+move img_fav 300 120
+font label_playtime 16
+font label_ipod_remain 16
 end
