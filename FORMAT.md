@@ -76,8 +76,8 @@ A `page` line naming another page names none, and the rules under it are skipped
 | Rule | What it does |
 |---|---|
 | `hide W` | Hides widget W and its taps. |
-| `move W X Y` | Moves W to X, Y, held inside its box. |
-| `size W WIDTH HEIGHT` | Sizes W, held to its box: the cover a square from 40 px, text from 12 px. On a widget that moves but keeps its own size, the box it is centred in. |
+| `move W X Y` | Moves W's top left to X, Y, counted from the top left of W's box ([below](#the-boxes)), not the screen's, and held so W stays inside the box: X from 0 to the box's width less W's, Y from 0 to its height less W's. |
+| `size W WIDTH HEIGHT` | Sizes W from its top left, held to its box: the cover a square of the smaller of WIDTH and HEIGHT, from 40 px; text from 12 px. W is then held inside the box as a move is. On a widget that moves but keeps its own size, the WIDTH x HEIGHT area at its top left that it is centred in. |
 | `font W PX` | W's text size, held to 8 to 120 px and to W's height. 0, or W's own size, clears it. |
 | `text W WORDS` | A Home row's words in place of its name. At most 24 characters and 40 bytes, with single ASCII spaces, no other space and no control character; other words give the row none. |
 
@@ -99,9 +99,26 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | | `btn_rockbox` (the Shortcut row) | hide, font |
 | | `btn_settings` | font, text |
 
-A row with `move` also takes `size`, which centres the widget in its box.
+A row with `move` also takes `size`, which centres the widget in the WIDTH x HEIGHT area at its top left.
 
 `regular` and `bold` are never widget names.
+
+##### The boxes
+
+A widget's box is the part of its page a rule keeps it in. Each box on the screen (x, y, width x height), and each widget's own place in its box, where it is with no rule:
+
+| Widget | Box on `minimal` and `modern` | Box on `compact` | Its own place in the box |
+|---|---|---|---|
+| `img_cover` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 16, 2, 166 x 166 |
+| `scrlabel_title` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 18, 165 x 28 |
+| `scrlabel_artist` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 52, 165 x 22 |
+| `label_ipod_album` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 80, 165 x 22 |
+| `img_playmode` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 247, 133, 50 x 50; 244, 133 on `compact` |
+| `img_fav` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 303, 133, 50 x 50; 300, 133 on `compact` |
+| `label_ipod_pos` | 0, 30, 303 x 40 | 0, 26, 300 x 40 | 22, 0, 281 x 40; 278 wide on `compact` |
+| `view_timeinfo`, `view_playinfo`, `img_slide` | 0, 0, 375 x 320 | 0, 0, 375 x 320 | stock's |
+
+So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 10` puts the cover at 16, 80 on `minimal` and 16, 76 on `compact`. Now Playing's box is the page under its 40 px top row, which starts under the status bar: nothing in it goes higher. `label_ipod_pos` stays in the top row, and ends where More begins. The lock screen's box is the screen.
 
 ### Level 2
 
