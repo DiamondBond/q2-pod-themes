@@ -12,5 +12,5 @@ color select #94670D
 color select-text #FFD45A
 color bar #15133A
 color bar-text #FFFFFF
-color line #1B1846
+color line #2A2760
 end
