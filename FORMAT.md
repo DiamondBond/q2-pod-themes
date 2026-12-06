@@ -135,20 +135,20 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 | File | Size | What it is |
 |---|---|---|
 | `bar.png` | 375 wide, 26 high on `compact`, 30 on `minimal` and `modern` | The status bar's picture. |
-| `select.png` | 3 to 128 wide, 3 to 64 high | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
+| `select.png` | 3 to 128 wide; 3 to 32 high on `compact`, 3 to 64 on `minimal` and `modern` | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
 | `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets. It may have alpha. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 
-Each picture is a PNG of at most 131,072 bytes, 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it.
+Each picture is a PNG of at most 131,072 bytes, 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
 
 #### The selection tile
 
 The firmware draws `select.png` with stock's nine-patch: the tile is cut in thirds across and down, and each corner is one third of the smaller of the tile and the row, in that direction. No margins can be given. The corners keep their size, and the edges and the middle stretch to fill the row.
 
 - Put art that must keep its size in the outer thirds, and what may stretch in the middle third. A tile 12 x 32 with a 4 px tab in its left third and the rest flat draws that tab at the left of every row.
-- Make the tile as wide as three of its widest corner, so each outer third holds what its corner needs.
-- Make the tile no taller than the shortest row it is drawn on, 32 px on `compact`: its corners are then the same on every row. On a row shorter than the tile, the corners shrink to a third of the row.
-- A mark in the middle third, such as a pointer or a `>`, grows with the row: the middle of a tile 32 px high is stretched 2.7 times on a Songs row of 52 px.
+- Make the tile as wide as three of its widest corner, so each outer third holds what its corner needs, and fill the rest of a third with the colour the middle has beside it.
+- Make the tile no taller than the shortest row it is drawn on, which is why a `compact` tile is at most 32 px high: its corners are then the same on every row. On a row shorter than the tile, the corners shrink to a third of the row.
+- A mark in the middle third, such as a pointer or a `>`, grows with the row: the middle of a tile 32 px high is stretched 2.7 times on a Songs row of 52 px. A mark that must keep its size on rows of every height can't be drawn.
 
 ## themes.list
 
