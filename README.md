@@ -14,16 +14,12 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | Theme | Level | From |
 |---|---|---|
 | Paper | 4 | Y2 Reborn's Paper |
-| Neon Night | 4 | Y2 Reborn's Neon |
 | Walkman | 4 | Y2 Reborn's Walkman |
 | Zune | 3 | Y2 Reborn's Zune |
-| Big Type | 4 | Y2 Reborn's Big Type |
 | Terminal | 4 | Y2 Reborn's Terminal |
 | Cassette | 4 | Y2 Reborn's Cassette |
 | Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
 | Winamp | 4 | Y2 Reborn's Winamp |
-| Pixel Quest | 4 | Y2 Reborn's Pixel Quest |
-| Gilded Grove | 4 | Y2 Reborn's Gilded Grove |
 | Luna XP | 3 | Y2 Reborn's Luna XP, by eNKay |
 
 ## Credit

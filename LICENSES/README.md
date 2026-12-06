@@ -5,7 +5,7 @@ A theme's folder carries the licences of what it copies, as one `LICENSE.txt` ([
 | File | Covers | Source |
 |---|---|---|
 | `Y2Reborn-MIT.txt` | The themes rebuilt from the skins of [Y2 Reborn](https://github.com/SchulzCode/Y2Reborn), and the pictures copied from them | Y2 Reborn's MIT notice, copied unchanged |
-| `Noto-OFL-1.1.txt` | Noto Serif, Noto Serif Display, Noto Sans (Light, Medium, Bold, Black), Noto Sans Mono (Regular, Bold) | SIL Open Font License 1.1, under the copyright line of these fonts' name tables: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)" |
+| `Noto-OFL-1.1.txt` | Noto Serif, Noto Sans (Light, Regular, Bold), Noto Sans Mono (Regular, Bold) | SIL Open Font License 1.1, under the copyright line of these fonts' name tables: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)" |
 | `PixelifySans-OFL-1.1.txt` | Pixelify Sans (Regular, Medium) | SIL Open Font License 1.1, under "Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)" |
 | `DejaVu-LICENSE.txt` | DejaVu Sans Condensed | The DejaVu project's own licence: the Bitstream Vera and Arev terms, with DejaVu's changes in the public domain |
 

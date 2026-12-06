@@ -616,7 +616,7 @@ def selftest(reader):
         ({'theme.txt': paper}, listing + 'paper  1  1  Paper\n', 'paper', 'paper again'),
         ({'theme.txt': paper}, 'paper\t1\t1\tPaper\n', 'paper', 'two or more spaces apart'),
         ({'theme.txt': paper}, 'paper 1 1 Paper\n', 'paper', 'two or more spaces apart'),
-        ({'theme.txt': paper}, listing + 'neon  1  1  Neon Night\n', 'paper', 'no folder themes/neon'),
+        ({'theme.txt': paper}, listing + 'ghost  1  1  Ghost\n', 'paper', 'no folder themes/ghost'),
         ({'theme.txt': paper}, '', 'paper', 'no line in themes.list'),
         ({'theme.txt': paper}, listing.replace('Paper', 'N' * 28), 'paper', 'a name at most 27 bytes'),
         ({'theme.txt': paper}, listing.replace('1  1', '1  5'), 'paper', 'a level 1 to 4'),
