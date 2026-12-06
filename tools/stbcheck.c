@@ -1,6 +1,7 @@
 /* stbcheck: what tools/check.py asks of the libraries the Q2 draws a theme with. The data comes on stdin.
 
-   stbcheck font   rasterises EVERY glyph of a TrueType font with stb_truetype, at three sizes, and prints
+   stbcheck font   looks up every code point in the cmap and rasterises EVERY glyph of a TrueType font with
+                   stb_truetype, at three sizes, and prints
                    "font ASCENT DESCENT GLYPHS": the hhea numbers stb_truetype gives the face (stbtt_GetFontVMetrics)
    stbcheck png    decodes a PNG with stb_image and prints "png WIDTH HEIGHT OPAQUE" (OPAQUE 1 when every alpha is 255)
 
@@ -39,6 +40,13 @@ static int font(const unsigned char *data)
     stbtt_GetFontVMetrics(&f, &asc, &desc, &gap);
     if (asc - desc <= 0)
         return refuse("hhea ascent is not above descent");
+    for (int cp = 0; cp <= 0x10FFFF; cp++) { /* the text reaches a glyph through the cmap: each must be one of the font's */
+        int g = stbtt_FindGlyphIndex(&f, cp);
+        if (g < 0 || g >= f.numGlyphs) {
+            printf("refused cmap maps U+%04X to glyph %d, past its %d glyphs\n", cp, g, f.numGlyphs);
+            return 3;
+        }
+    }
     for (size_t s = 0; s < sizeof sizes / sizeof *sizes; s++) {
         float scale = (float)sizes[s] / (float)(asc - desc); /* the face is scaled so that ascent - descent is the px */
         for (int g = 0; g < f.numGlyphs; g++) {
@@ -95,5 +103,7 @@ int main(int argc, char **argv)
     if (!data)
         return refuse("out of memory");
     memcpy(data, in, n);
-    return argv[1][0] == 'f' ? font(data) : png(data, (int)n);
+    int status = argv[1][0] == 'f' ? font(data) : png(data, (int)n);
+    free(data);
+    return status;
 }

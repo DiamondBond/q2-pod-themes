@@ -69,7 +69,8 @@ class Reader:
     def __init__(self, firmware):
         if not (firmware/'test/fw/host.py').is_file():
             sys.exit(f'No Q2 Pod checkout at {firmware}: give one with --firmware PATH, to run its theme reader')
-        sys.dont_write_bytecode = True  # the checkout stays as it is
+        # the checkout stays as it is: the Python of its host tests, and what they run, is compiled into build/pyc
+        sys.pycache_prefix = os.environ['PYTHONPYCACHEPREFIX'] = str(ROOT/'build/pyc')
         sys.path.insert(0, str(firmware/'test/fw'))
         logging.getLogger('fontTools').setLevel(logging.ERROR)  # its subsetter's notes on the built-in faces
         try:
@@ -219,7 +220,8 @@ def check_picture(name, data, base):
         want = f'375 x {BAR.get(base, "the bar height")} on {base or "its base"}'
         ok = w == 375 and h == BAR.get(base, h)
     elif name == 'select.png':
-        want, ok = '3 to 128 wide and 3 to 64 high', 3 <= w <= 128 and 3 <= h <= 64
+        high = 32 if base == 'compact' else 64  # a compact row is 32 px: a taller tile's corners shrink to a third of it
+        want, ok = f'3 to 128 wide and 3 to {high} high on {base or "its base"}', 3 <= w <= 128 and 3 <= h <= high
     elif name == 'playing.png':
         want, ok = 'at most 375 x 294', 0 < w <= 375 and 0 < h <= 294
     else:
@@ -436,7 +438,8 @@ def selftest(reader):
               ({'theme.txt': paper, **pictures}, level(4)),
               ({'theme.txt': paper, 'backdrop.png': make_png(375, 320, alpha=255)}, level(4)),  # RGBA, every alpha 255
               ({'theme.txt': paper, 'playing.png': make_png(375, 294, alpha=100)}, level(4)),  # playing may have alpha
-              ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30)}, level(4))]
+              ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30),
+                'select.png': make_png(30, 64)}, level(4))]  # modern's tile may be as high as 64
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
     refused = [
@@ -484,6 +487,7 @@ def selftest(reader):
         ({**with_font, 'regular.ttf': font[:200]}, level(3), 'paper', 'runs past the end'),
         ({**with_font, 'regular.ttf': make_font(ascent=900, descent=-100)}, level(3), 'paper', 'is 0.900'),
         ({**with_font, 'regular.ttf': make_font(ascent=600, descent=-400)}, level(3), 'paper', 'is 0.600'),
+        ({**with_font, 'regular.ttf': patched(font, 'maxp', 4, b'\x00\x01')}, level(3), 'paper', 'past its 1 glyphs'),
         ({**with_font, 'bold.ttf': patched(font, 'loca', 2 if short else 4, b'\x7f\xff')}, level(3), 'paper',
          'lies outside the glyf'),
         # a picture
@@ -498,6 +502,7 @@ def selftest(reader):
         ({'theme.txt': paper, 'select.png': make_png(129, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
         ({'theme.txt': paper, 'select.png': make_png(2, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
         ({'theme.txt': paper, 'select.png': make_png(12, 65)}, level(4), 'paper', 'not 3 to 128 wide'),
+        ({'theme.txt': paper, 'select.png': make_png(12, 33)}, level(4), 'paper', 'to 32 high on compact'),
         ({'theme.txt': paper, 'playing.png': make_png(376, 294)}, level(4), 'paper', 'not at most 375 x 294'),
         ({'theme.txt': paper, 'playing.png': make_png(375, 295)}, level(4), 'paper', 'not at most 375 x 294'),
         ({'theme.txt': paper, 'backdrop.png': make_png(375, 319)}, level(4), 'paper', 'not 375 x 320'),
@@ -529,6 +534,8 @@ def main():
     ap.add_argument('--firmware', type=pathlib.Path, default=ROOT.parent/'q2-pod', help='a Q2 Pod checkout')
     ap.add_argument('--selftest', action='store_true', help='check the checker')
     args = ap.parse_args()
+    os.environ['TMPDIR'] = str(ROOT/'build/tmp')  # cc's files and every other scratch file stay under build/
+    (ROOT/'build/tmp').mkdir(parents=True, exist_ok=True)
     reader = Reader(args.firmware)
     if args.selftest:
         return selftest(reader)
