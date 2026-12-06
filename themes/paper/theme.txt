@@ -1,0 +1,8 @@
+q2theme 1
+name Paper
+version 1
+author Y2 Reborn
+base compact
+accent #161513
+color bg #f3efe6
+end
