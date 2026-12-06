@@ -23,7 +23,7 @@ SOFTWARE.
 
 ----
 
-Noto Serif (regular.ttf)
+Noto Serif (regular.ttf, bold.ttf)
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
