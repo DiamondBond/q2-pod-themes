@@ -1,4 +1,18 @@
 # Licences
 
-- `Y2Reborn-MIT.txt`: Y2 Reborn's MIT notice, copied unchanged from [Y2 Reborn](https://github.com/SchulzCode/Y2Reborn). It covers the themes rebuilt from Y2 Reborn's skins and the files copied from it.
-- A font's licence goes here, added with the theme that brings the font. A copy goes in that theme's folder too, so the theme's zip carries it.
+A theme's folder carries the licences of what it copies, as one `LICENSE.txt` ([FORMAT.md](../FORMAT.md#the-folder)). It is made from the files here, each unchanged:
+
+| File | Covers | Source |
+|---|---|---|
+| `Y2Reborn-MIT.txt` | The themes rebuilt from the skins of [Y2 Reborn](https://github.com/SchulzCode/Y2Reborn), and the pictures copied from them | Y2 Reborn's MIT notice, copied unchanged |
+| `Noto-OFL-1.1.txt` | Noto Serif, Noto Serif Display, Noto Sans (Light, Medium, Bold, Black), Noto Sans Mono (Regular, Bold) | SIL Open Font License 1.1, under the copyright line of these fonts' name tables: "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)" |
+| `PixelifySans-OFL-1.1.txt` | Pixelify Sans (Regular, Medium) | SIL Open Font License 1.1, under "Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)" |
+| `DejaVu-LICENSE.txt` | DejaVu Sans Condensed | The DejaVu project's own licence: the Bitstream Vera and Arev terms, with DejaVu's changes in the public domain |
+
+The licence of each font is the one its own name table states. The Noto and Pixelify Sans tables hold the copyright line (name ID 0), "licensed under the SIL Open Font License, Version 1.1" (ID 13) and its address (ID 14). The DejaVu table holds the Bitstream and Tavmjong Bah copyright lines and "DejaVu changes are in public domain" (ID 0), and the full font's ID 13 is the DejaVu licence.
+
+The OFL text is the official one from [openfontlicense.org](https://openfontlicense.org), with the font's copyright line in place of the template's. The DejaVu text is the `LICENSE` file of the DejaVu project's repository.
+
+Y2 Reborn ships a file `Noto-OFL.txt` with its Noto fonts. That file is the Apache 2.0 text, not the OFL, so it is not these fonts' licence and is not copied here.
+
+A font file is not kept here: a theme brings its own copy, with its `LICENSE.txt`.
