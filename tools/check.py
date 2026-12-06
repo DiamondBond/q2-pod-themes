@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every theme in themes/ and themes.list as FORMAT.md says: the lines of each theme.txt, run through the
-firmware's own reader; the files of each folder; and, with the libraries the Q2 draws with, every glyph of each font and
-every pixel of each picture.
+"""Check every theme in themes/ and themes.list as FORMAT.md says: the lines of each theme.txt and of themes.list, run
+through the firmware's own readers; the files of each folder; and, with the libraries the Q2 draws with, every glyph of
+each font and every pixel of each picture.
 
 python3 tools/check.py [--firmware PATH] [--selftest]
 
@@ -80,6 +80,7 @@ class Reader:
             ct = host.offsets(out/'card_theme.o', 'ct')
             self.parse = lib.card_theme__card_theme_parse
             self.used = lib.card_rules_used
+            self._valid, self._listed = lib.valid_id, lib.shelf_themes_read
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
             self.ct = [kind.from_address(base + ct[name])
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
@@ -89,6 +90,8 @@ class Reader:
             sys.exit(f"Can't build the theme reader of {firmware} as its host tests do (cc, binutils, fontTools): {e!r}")
         self.parse.restype, self.parse.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint]
         self.used.restype = ctypes.c_int
+        self._valid.restype, self._valid.argtypes = ctypes.c_int, [ctypes.c_char_p]
+        self._listed.restype, self._listed.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_int]
 
     def read(self, data):
         """The accent, page colour and battery the reader takes from data (1 << 24 | 0xRRGGBB, 1 + a style; 0 for
@@ -102,6 +105,15 @@ class Reader:
         none."""
         self.parse(ctypes.create_string_buffer(data), len(data))
         return self.used()
+
+    def valid(self, tid):
+        """Whether the firmware's valid_id (patch/addon.c) takes tid as a folder's name: lower-case letters, digits and
+        hyphens, 15 bytes at most, none of its own card folders (CARD_RESERVED, patch/peq.h)."""
+        return bool(self._valid(tid.encode()))
+
+    def lists(self, line):
+        """Whether the firmware's shelf_themes_read (patch/netupdate.c) takes this themes.list line as a theme."""
+        return self._listed(line.encode(), ctypes.create_string_buffer(256), 1) == 1
 
 
 _HELPER = ROOT/'build/stbcheck'
@@ -245,6 +257,8 @@ def check_theme(tid, files, reader):
     bad = [] if ID.fullmatch(tid) else [f'{tid!r} is no id: lower-case letters and digits, words joined by hyphens']
     if len(tid.encode()) > 15:
         bad.append(f'{tid!r} is {len(tid.encode())} bytes, over 15')
+    if not bad and not reader.valid(tid):
+        bad.append(f"the firmware's valid_id refuses {tid!r}: one of its own card folders (CARD_RESERVED, patch/peq.h)")
     data = files.get('theme.txt')
     if data is None:
         return bad + ['no theme.txt'], {}
@@ -347,6 +361,11 @@ def check_all(themes, listing, reader):
                             '1 to 4 and a name at most 27 bytes')
         else:
             rows[fields[0]] = fields[1:]
+            # the level read as 1: the Q2 hides a theme above its THEME_LEVEL by design, and the level is checked
+            # against the theme's folder below
+            if not reader.lists('  '.join((fields[0], fields[1], '1', fields[3]))):
+                list_bad.append(f'line {n}: {line!r} is a line the Q2 skips: shelf_themes_read refuses its id '
+                                "(valid_id: none of the firmware's own card folders) or its name (no control byte)")
     if len(rows) > 32:
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
@@ -470,6 +489,7 @@ def selftest(reader):
         # the id
         ({'theme.txt': paper}, listing, 'Paper', 'is no id'),
         ({'theme.txt': paper}, listing.replace('paper', 'a' * 16), 'a' * 16, 'over 15'),
+        ({'theme.txt': paper}, listing.replace('paper', 'q2'), 'q2', 'valid_id refuses'),  # one of CARD_RESERVED
         # the folder
         ({'theme.txt': paper, 'notes.md': b''}, listing, 'paper', 'notes.md is no file'),
         ({'theme.txt': paper, 'screenshot.png': pictures['bar.png']}, listing, 'paper', 'screenshots/<id>.png'),
@@ -517,6 +537,8 @@ def selftest(reader):
         ({'theme.txt': paper}, listing.replace('Paper', 'N' * 28), 'paper', 'a name at most 27 bytes'),
         ({'theme.txt': paper}, listing.replace('1  1', '1  5'), 'paper', 'a level 1 to 4'),
         ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
+        ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
+        ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
     ]
     faulty = {**with_font, 'regular.ttf': patched(font, 'glyf', 0, b'\x70\x00')}  # 28672 contours in the first glyph
     if sanitized():  # the fault is a read past the font's end: the sanitizer finds it
