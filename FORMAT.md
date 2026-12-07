@@ -157,7 +157,7 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 |---|---|---|
 | `bar.png` | 375 wide, 26 high on `compact`, 30 on `minimal` and `modern` | The status bar's picture. |
 | `select.png` | 3 to 128 wide; 3 to 32 high on `compact`, 3 to 64 on `minimal` and `modern` | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
-| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets. It may have alpha. |
+| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets on its first page (the art), not under the lyrics or the other pages. It may have alpha. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 
 Each picture is a PNG of at most 131,072 bytes, 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
