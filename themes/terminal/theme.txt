@@ -19,6 +19,7 @@ page playing_page
 font scrlabel_title 17
 font scrlabel_artist 17
 font label_ipod_album 17
+font label_ipod_quality 17
 font label_ipod_pos 17
 font label_playtime 16
 font label_ipod_remain 16
@@ -31,6 +32,8 @@ move scrlabel_artist 83 22
 size scrlabel_artist 175 22
 move label_ipod_album 83 44
 size label_ipod_album 175 22
+move label_ipod_quality 83 88
+size label_ipod_quality 175 22
 move label_ipod_pos 83 18
 size label_ipod_pos 200 22
 move img_playmode 72 52

@@ -516,6 +516,7 @@ def selftest(reader):
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
               ({'theme.txt': adding(b'home full\nclock on')}, listing),
+              ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
               ({'theme.txt': adding(b'color text #000000')}, level(2)),
               ({'theme.txt': paper.replace(b'base compact', b'base Compact')}, listing),  # matched without case
               (with_font, level(3)),
@@ -549,6 +550,7 @@ def selftest(reader):
         ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'hide img_cover')}, listing, 'paper', 'takes no rule'),  # before any page line
+        ({'theme.txt': adding(b'page playing_page\nhide label_ipod_quality')}, listing, 'paper', 'takes no rule'),  # hidden already
         ({'theme.txt': paper.replace(b'name Paper', b'name ' + b'N'*25)}, listing, 'paper', 'at most 24 and 27'),
         ({'theme.txt': paper.replace(b'name Paper', b'name Pa\x7fper')}, listing, 'paper', 'takes no theme from'),
         ({'theme.txt': paper.replace(b'name Paper', b'name Pa\xef\xbb\xbfper')}, listing, 'paper',

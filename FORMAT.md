@@ -95,6 +95,7 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | | `scrlabel_title`, `scrlabel_artist`, `label_ipod_album`, `label_ipod_pos` | hide, move, size, font |
 | | `img_playmode` | hide, move |
 | | `img_fav` | move |
+| | `label_ipod_quality` | move, size, font |
 | | `label_playtime`, `label_ipod_remain` | hide, font |
 | | `slider_play`, `slide_indicator1` | hide |
 | Lock screen | `view_timeinfo`, `view_playinfo`, `img_slide` | hide, move |
@@ -104,6 +105,8 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | | `btn_settings` | font, text |
 
 A row with `move` also takes `size`, which centres the widget in the WIDTH x HEIGHT area at its top left.
+
+`label_ipod_quality` is Q2 Pod's own, not one of Q2 Theme Studio's: the song's quality in one line, its format, then its bit depth for a lossless PCM format (FLAC, ALAC, APE, WAV, AIFF, TAK) or else its bitrate, then its sample rate, such as `FLAC · 24-bit · 96 kHz` or `MP3 · 320 kbps · 44.1 kHz`, leaving out what the Q2 doesn't know. It is 18 px, in the album's colour, and hidden until a `move` or `size` places it; it takes no `hide`.
 
 `regular` and `bold` are never widget names.
 
@@ -117,6 +120,7 @@ A widget's box is the part of its page a rule keeps it in. Each box on the scree
 | `scrlabel_title` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 18, 165 x 28 |
 | `scrlabel_artist` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 52, 165 x 22 |
 | `label_ipod_album` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 80, 165 x 22 |
+| `label_ipod_quality` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 194, 108, 165 x 22, hidden until a move or size |
 | `img_playmode` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 247, 133, 50 x 50; 244, 133 on `compact` |
 | `img_fav` | 0, 70, 375 x 186 | 0, 66, 375 x 186 | 303, 133, 50 x 50; 300, 133 on `compact` |
 | `label_ipod_pos` | 0, 30, 303 x 40 | 0, 26, 300 x 40 | 22, 0, 281 x 40; 278 wide on `compact` |
