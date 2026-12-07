@@ -23,7 +23,7 @@ SOFTWARE.
 
 ----
 
-regular.ttf and bold.ttf (Noto Sans Regular and Bold):
+regular.ttf and bold.ttf (Noto Sans SemiBold, and Noto Sans Bold with its glyphs drawn at 80% of their size):
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 

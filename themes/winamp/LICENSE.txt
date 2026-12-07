@@ -23,7 +23,7 @@ SOFTWARE.
 
 ----
 
-regular.ttf and bold.ttf are Noto Sans Mono Regular and Bold.
+regular.ttf is Noto Sans Mono Bold.
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 

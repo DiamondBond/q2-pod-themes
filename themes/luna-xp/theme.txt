@@ -13,6 +13,8 @@ color bar #0b5ae3
 color bar-text #ffffff
 color line #ffffff
 battery percent
+home split
+clock off
 page home_page
 font btn_playing 22
 font btn_localmusic 22

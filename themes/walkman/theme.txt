@@ -4,6 +4,9 @@ version 1
 author Y2 Reborn skin Walkman, ported by Q2 Pod
 base compact
 caps bar
+battery both
+home split
+clock on
 accent #ff7a1a
 color bg #0b0b0b
 color text #f2f2f2
@@ -13,6 +16,28 @@ color select-text #ff7a1a
 color bar #0b0b0b
 color bar-text #ff7a1a
 color line #0b0b0b
+page home_page
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_rockbox 24
+font btn_stream 24
+font btn_settings 24
 page playing_page
+hide label_ipod_pos
+size img_cover 168 168
+move img_cover 16 0
+move scrlabel_title 200 5
+size scrlabel_title 160 34
+font scrlabel_title 32
+move scrlabel_artist 200 52
+size scrlabel_artist 160 22
+move label_ipod_album 200 71
+size label_ipod_album 160 22
+move img_playmode 189 128
+move img_fav 321 128
+font label_playtime 16
+font label_ipod_remain 16
 hide slide_indicator1
 end

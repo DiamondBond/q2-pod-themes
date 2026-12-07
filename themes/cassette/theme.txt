@@ -3,6 +3,8 @@ name Cassette
 version 1
 author Y2 Reborn skin Cassette, ported by Q2 Pod
 base compact
+home split
+clock off
 accent #B8471F
 color bg #E9DFC9
 color text #2B1D12

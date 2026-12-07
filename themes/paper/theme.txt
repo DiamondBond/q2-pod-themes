@@ -3,6 +3,8 @@ name Paper
 version 1
 author Y2 Reborn skin Paper, ported by Q2 Pod
 base compact
+home split
+clock off
 accent #161513
 color bg #f3efe6
 color text #161513

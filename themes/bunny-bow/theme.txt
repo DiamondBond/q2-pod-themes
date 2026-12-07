@@ -3,6 +3,8 @@ name Bunny Bow
 version 1
 author Y2 Reborn skin Bunny Bow, ported by Q2 Pod
 base compact
+home full
+clock on
 accent #FF5C9A
 color bg #FFE4EF
 color text #6B2450
@@ -12,4 +14,21 @@ color select-text #6B2450
 color bar #FFE4EF
 color bar-text #6B2450
 color line #FFE4EF
+page playing_page
+size img_cover 100 100
+move img_cover 122 4
+move scrlabel_title 232 4
+size scrlabel_title 134 26
+font scrlabel_title 20
+move scrlabel_artist 232 34
+size scrlabel_artist 134 20
+font scrlabel_artist 16
+move label_ipod_album 232 56
+size label_ipod_album 134 20
+font label_ipod_album 16
+size label_ipod_pos 100 20
+move label_ipod_pos 122 10
+move img_playmode 111 115
+move img_fav 310 115
+hide slide_indicator1
 end
