@@ -17,13 +17,13 @@ color line #E9DFC9
 motion cell 22
 motion 0 loop 6 118 161 233 161
 page home_page
-font btn_playing 20
-font btn_localmusic 20
-font btn_coverflow 20
-font btn_folder 20
-font btn_rockbox 20
-font btn_stream 20
-font btn_settings 20
+font btn_playing 22
+font btn_localmusic 22
+font btn_coverflow 22
+font btn_folder 22
+font btn_rockbox 22
+font btn_stream 22
+font btn_settings 22
 page playing_page
 size img_cover 75 75
 move img_cover 26 11
