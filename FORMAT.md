@@ -106,6 +106,8 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 
 A row with `move` also takes `size`, which centres the widget in the WIDTH x HEIGHT area at its top left.
 
+`font btn_settings N` also sizes the Settings page's two rows, Playback and System, which an older firmware leaves at 20 px.
+
 `label_ipod_quality` is Q2 Pod's own, not one of Q2 Theme Studio's: the song's quality in one line, its format, then its bit depth for a lossless PCM format (FLAC, ALAC, APE, WAV, AIFF, TAK) or else its bitrate, then its sample rate, such as `FLAC · 24-bit · 96 kHz` or `MP3 · 320 kbps · 44.1 kHz`, leaving out what the Q2 doesn't know. It is 18 px, in the album's colour, and hidden until a `move` or `size` places it; it takes no `hide`.
 
 `regular` and `bold` are never widget names.
