@@ -1,0 +1,28 @@
+q2theme 1
+name Pitch Black
+version 1
+author wansimon91-eng
+base minimal
+home split
+clock on
+caps bar
+caps home
+accent #ffffff
+color bg #070708
+color text #f5f5f7
+color muted #808088
+color select #070708
+color select-text #ffffff
+color bar-text #bdbdc4
+battery inside
+page playing_page
+move img_cover 22 0
+size img_cover 170 170
+move scrlabel_title 210 24
+size scrlabel_title 140 32
+font scrlabel_title 26
+move scrlabel_artist 210 64
+size scrlabel_artist 140 23
+move label_ipod_album 210 91
+size label_ipod_album 140 22
+end

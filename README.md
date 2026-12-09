@@ -21,6 +21,12 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/bunny-bow.png" width="380" alt="Bunny Bow: Home and Now Playing"> | Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
 | <img src="screenshots/winamp.png" width="380" alt="Winamp: Home and Now Playing"> | Winamp | 4 | Y2 Reborn's Winamp |
 | <img src="screenshots/luna-xp.png" width="380" alt="Luna XP: Home and Now Playing"> | Luna XP | 3 | Y2 Reborn's Luna XP, by eNKay |
+| <img src="screenshots/rose-noir.png" width="380" alt="Rose Noir: Home and Now Playing"> | Rose Noir | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/pitch-black.png" width="380" alt="Pitch Black: Home and Now Playing"> | Pitch Black | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/noir-mono.png" width="380" alt="Noir Mono: Home and Now Playing"> | Noir Mono | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/porcelain-white.png" width="380" alt="Porcelain White: Home and Now Playing"> | Porcelain White | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/sunlit-gold.png" width="380" alt="Sunlit Gold: Home and Now Playing"> | Sunlit Gold | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/signal-orange.png" width="380" alt="Signal Orange: Home and Now Playing"> | Signal Orange | 4 | Original, by wansimon91-eng |
 
 ## Credit
 

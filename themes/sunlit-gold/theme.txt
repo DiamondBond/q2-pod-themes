@@ -1,0 +1,28 @@
+q2theme 1
+name Sunlit Gold
+version 1
+author wansimon91-eng
+base minimal
+home split
+clock on
+caps bar
+caps home
+accent #8f6814
+color bg #f4e8ce
+color text #241b07
+color muted #6e592b
+color select #f4e8ce
+color select-text #1a1204
+color bar-text #3b2d0e
+battery inside
+page playing_page
+move img_cover 22 0
+size img_cover 170 170
+move scrlabel_title 210 24
+size scrlabel_title 140 32
+font scrlabel_title 26
+move scrlabel_artist 210 64
+size scrlabel_artist 140 23
+move label_ipod_album 210 91
+size label_ipod_album 140 22
+end
