@@ -1,6 +1,6 @@
 q2theme 1
 name Winamp
-version 1
+version 2
 author Y2 Reborn skin Winamp, ported by Q2 Pod
 base compact
 home full
@@ -16,6 +16,14 @@ color select-text #FFFFFF
 color bar #25253F
 color bar-text #F0E6A0
 color line #14141C
+page home_page
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_rockbox 24
+font btn_stream 24
+font btn_settings 24
 page playing_page
 hide slide_indicator1
 size label_ipod_pos 284 40
