@@ -1,6 +1,6 @@
 q2theme 1
 name Luna XP
-version 1
+version 2
 author Y2 Reborn skin Luna XP by eNKay, ported by Q2 Pod
 base compact
 accent #316AC5
@@ -16,11 +16,11 @@ battery percent
 home split
 clock off
 page home_page
-font btn_playing 22
-font btn_localmusic 22
-font btn_coverflow 22
-font btn_folder 22
-font btn_stream 22
-font btn_rockbox 22
-font btn_settings 22
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_stream 24
+font btn_rockbox 24
+font btn_settings 24
 end
