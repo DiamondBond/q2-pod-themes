@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-The font regular.ttf (Noto Sans Light, modified: each capital letter draws its small letter's glyph):
+The font regular.ttf (Noto Sans Regular, modified: each capital letter draws its small letter's glyph):
 
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
