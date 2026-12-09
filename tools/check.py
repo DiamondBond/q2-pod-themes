@@ -43,6 +43,10 @@ LINES = [
     (1, r'home (?:split|full)'),
     (1, r'clock (?:off|on)'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
+    (4, rf'motion cell {NUMBER}'),
+    (4, rf'motion [0-3] (?:loop|once) {NUMBER}(?: {NUMBER} {NUMBER}){{1,2}}'),
+    (4, rf'blink {NUMBER}'),
+    (2, rf'fade {NUMBER}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
     (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
 ]
@@ -57,9 +61,13 @@ GONE = [
                       '(FORMAT.md, Level 4)'),
     (r'caps(?: |$)(?!(?:bar|home)$)', 'caps is `caps bar` or `caps home`, a line each (FORMAT.md, Level 1)'),
 ]
-FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'bar.png', 'select.png', 'playing.png', 'backdrop.png', 'LICENSE.txt')
+FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'bar.png', 'select.png', 'select2.png', 'playing.png', 'motion.png',
+         'backdrop.png', 'LICENSE.txt')
+PICTURES = ('bar.png', 'select.png', 'select2.png', 'playing.png', 'motion.png', 'backdrop.png')
 BAR = {'minimal': 30, 'modern': 30, 'compact': 26}  # the status bar's height (assets/themes/*/theme.xml, tools/ipod.py)
 FILE_MAX = 131072  # a font, a picture
+SMALL_MAX = 65536  # motion.png, select2.png: CT_SMALL_MAX, patch/navigation.h
+FOLDER_MAX = 8  # TH_FILES, patch/netupdate.c
 LICENSE_MAX = 32768
 UNPACK_MAX = 1 << 20  # the most a theme's zip unpacks to: TH_UNPACK_MAX, patch/netupdate.c
 VERSION_WINDOW = 510  # what the store reads of an installed theme.txt, to tell INSTALLED from UPDATE
@@ -234,8 +242,9 @@ def check_font(name, data, reader):
 
 
 def check_picture(name, data, base):
-    if len(data) > FILE_MAX:
-        return [f'{name} is {len(data)} bytes, over {FILE_MAX:,}']
+    cap = SMALL_MAX if name in ('motion.png', 'select2.png') else FILE_MAX
+    if len(data) > cap:
+        return [f'{name} is {len(data)} bytes, over {cap:,}']
     if data[:8] != PNG_SIGNATURE or data[12:16] != b'IHDR' or len(data) < 33:
         return [f'{name} is not a PNG']
     w, h, depth, colour, _, _, interlace = struct.unpack('>IIBBBBB', data[16:29])
@@ -251,11 +260,13 @@ def check_picture(name, data, base):
     if name == 'bar.png':
         want = f'375 x {BAR.get(base, "the bar height")} on {base or "its base"}'
         ok = w == 375 and h == BAR.get(base, h)
-    elif name == 'select.png':
+    elif name in ('select.png', 'select2.png'):
         high = 32 if base == 'compact' else 64  # a compact row is 32 px: a taller tile's corners shrink to a third of it
         want, ok = f'3 to 128 wide and 3 to {high} high on {base or "its base"}', 3 <= w <= 128 and 3 <= h <= high
     elif name == 'playing.png':
         want, ok = 'at most 375 x 294', 0 < w <= 375 and 0 < h <= 294
+    elif name == 'motion.png':
+        want, ok = 'RGBA, at most 256 x 128', colour == 6 and 0 < w <= 256 and 0 < h <= 128
     else:
         want, ok = '375 x 320', (w, h) == (375, 320)
     if not ok:
@@ -270,6 +281,52 @@ def check_picture(name, data, base):
     if name == 'backdrop.png' and got[3] != '1':
         return [f'{name} has an alpha below 255: a backdrop is opaque']
     return []
+
+
+def png_size(data):
+    """A PNG's width and height from its IHDR, or None for a file that is no PNG."""
+    return struct.unpack('>II', data[16:24]) if data[:8] == PNG_SIGNATURE and len(data) >= 24 else None
+
+
+def check_motion(values, files):
+    """The motion lines (FORMAT.md, Motion): each within the bounds the firmware takes, and with its partners: the
+    cell and the rows with motion.png over playing.png, each row inside motion.png and each place inside playing.png;
+    blink with select2.png, select.png's twin; fade with the two colours it mixes."""
+    bad = []
+    cell = int(values['motion cell']) if 'motion cell' in values else None
+    rows = {key: values[key].split(' ') for key in sorted(values) if re.fullmatch(r'motion [0-3]', key)}
+    motion, playing = files.get('motion.png'), files.get('playing.png')
+    select, select2 = files.get('select.png'), files.get('select2.png')
+    if cell is not None and not 8 <= cell <= 48:
+        bad.append(f'motion cell {cell} is not 8 to 48')
+    for key, (mode, n, *_) in rows.items():
+        most = 9 if mode == 'once' else 16
+        if not 2 <= int(n) <= most:
+            bad.append(f'{key} {mode} has {n} frames, not 2 to {most}')
+    if (motion is not None or cell is not None or rows) and (motion is None or cell is None or not rows):
+        bad.append('motion.png, a motion cell line and a motion row go together: each is nothing without the others')
+    if motion is not None and playing is None:
+        bad.append('motion.png without playing.png: its frames are drawn over it')
+    size, under = png_size(motion or b''), png_size(playing or b'')
+    for key, (mode, n, *xy) in rows.items() if cell else ():
+        if size and ((int(key[-1]) + 1)*cell > size[1] or int(n)*cell > size[0]):
+            bad.append(f'{key} runs past motion.png ({size[0]} x {size[1]}): {n} frames of {cell} px in row {key[-1]}')
+        for x, y in zip(xy[::2], xy[1::2]):
+            if under and (int(x) + cell > under[0] or int(y) + cell > under[1]):
+                bad.append(f'{key} places a frame at {x} {y}, past playing.png ({under[0]} x {under[1]})')
+    if 'fade' in values:
+        if not 40 <= int(values['fade']) <= 200:
+            bad.append(f"fade {values['fade']} is not 40 to 200")
+        if 'color text' not in values or 'color select-text' not in values:
+            bad.append('fade without color text and color select-text: it mixes the one into the other')
+    if 'blink' in values and not 200 <= int(values['blink']) <= 2000:
+        bad.append(f"blink {values['blink']} is not 200 to 2000")
+    if ('blink' in values) != (select2 is not None):
+        bad.append('blink and select2.png go together: ' + ('no select2.png' if select2 is None else 'no blink line'))
+    if select2 is not None and (select is None or png_size(select2) != png_size(select)):
+        bad.append('select2.png is drawn in select.png\'s place: ' + ('no select.png' if select is None else
+                                                                       'it is not select.png\'s size'))
+    return bad
 
 
 def contrast(a, b):
@@ -338,7 +395,7 @@ def check_theme(tid, files, reader, before=None):
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
         else:
-            key = ' '.join(words[:2]) if words[0] in ('color', 'caps') else words[0]
+            key = ' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion') else words[0]
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
@@ -371,16 +428,19 @@ def check_theme(tid, files, reader, before=None):
         elif fn not in FILES:
             bad.append(f'{fn} is no file FORMAT.md names' + (' (a screenshot goes in screenshots/<id>.png)'
                                                             if fn.endswith('.png') else ''))
+    if len(files) > FOLDER_MAX:
+        bad.append(f'the folder holds {len(files)} files, over the {FOLDER_MAX} the Q2 unpacks (TH_FILES)')
     total = sum(len(body) for body in files.values() if body)
     if total > UNPACK_MAX:
         bad.append(f'the folder is {total:,} bytes, over the {UNPACK_MAX:,} the Q2 unpacks (TH_UNPACK_MAX)')
     fonts = [fn for fn in ('regular.ttf', 'bold.ttf') if files.get(fn) is not None]
-    pictures = [fn for fn in ('bar.png', 'select.png', 'playing.png', 'backdrop.png') if files.get(fn) is not None]
+    pictures = [fn for fn in PICTURES if files.get(fn) is not None]
     level = max(level, 3 if fonts else 0, 4 if pictures else 0)
     for fn in fonts:
         bad += check_font(fn, files[fn], reader)
     for fn in pictures:
         bad += check_picture(fn, files[fn], base)
+    bad += check_motion(values, files)
     licence = files.get('LICENSE.txt')
     if fonts and licence is None:
         bad.append('a theme with a font carries its licence: no LICENSE.txt')
@@ -510,6 +570,14 @@ def selftest(reader):
                 'backdrop.png': make_png(375, 320, colour=2)}
     with_font = {'theme.txt': paper, 'regular.ttf': font, 'bold.ttf': make_font(ascent=780, descent=-220),
                  'LICENSE.txt': licence}
+    moving = {'theme.txt': adding(b'motion cell 22\nmotion 0 loop 6 118 161 233 161'), 'motion.png': make_png(132, 22),
+              'playing.png': make_png(375, 294)}
+    blinking = {'theme.txt': adding(b'blink 530'), 'select.png': make_png(12, 32), 'select2.png': make_png(12, 32)}
+    fading = adding(b'color text #102030\ncolor select-text #c0a080\nfade 120')
+
+    def motion(lines, pictures=None):  # `moving` with other lines, and pictures added, changed or (None) gone
+        files = {**moving, 'theme.txt': adding(lines), **(pictures or {})}
+        return {k: v for k, v in files.items() if v is not None}
     assert reader.read(b'q2theme 1\naccent #161513\n') is None  # cut short: refused whole
     assert reader.read(paper) == (1 << 24 | 0x161513, 1 << 24 | 0xf3efe6, 0)
     passes = [({'theme.txt': paper}, listing),
@@ -524,7 +592,17 @@ def selftest(reader):
               ({'theme.txt': paper, 'backdrop.png': make_png(375, 320, alpha=255)}, level(4)),  # RGBA, every alpha 255
               ({'theme.txt': paper, 'playing.png': make_png(375, 294, alpha=100)}, level(4)),  # playing may have alpha
               ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30),
-                'select.png': make_png(30, 64)}, level(4))]  # modern's tile may be as high as 64
+                'select.png': make_png(30, 64)}, level(4)),  # modern's tile may be as high as 64
+              (moving, level(4)),
+              (motion(b'motion cell 8\nmotion 0 once 9 0 0\nmotion 3 loop 16 367 286 0 0',
+                      {'motion.png': make_png(128, 32)}),
+               level(4)),  # each bound at its end: a place at playing.png's corner, row 3 at motion.png's foot
+              (motion(b'motion cell 48\nmotion 0 loop 2 327 246', {'motion.png': make_png(96, 48)}), level(4)),
+              ({**moving, **blinking,
+                'theme.txt': adding(b'motion cell 22\nmotion 0 loop 6 118 161 233 161\nblink 2000')}, level(4)),
+              (blinking, level(4)),
+              ({'theme.txt': fading}, level(2)),
+              ({'theme.txt': fading.replace(b'fade 120', b'fade 200')}, level(2))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
     two, bumped = listing.replace('paper  1', 'paper  2'), paper.replace(b'version 1', b'version 2')
@@ -630,6 +708,58 @@ def selftest(reader):
         ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
         ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
         ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
+        # motion: each line's bounds, its partners and the two smaller pictures
+        (motion(b'motion cell 7\nmotion 0 loop 6 118 161'), level(4), 'paper', 'motion cell 7 is not 8 to 48'),
+        (motion(b'motion cell 49\nmotion 0 loop 2 0 0', {'motion.png': make_png(98, 49)}), level(4), 'paper',
+         'motion cell 49 is not 8 to 48'),
+        (motion(b'motion cell 22\nmotion 0 loop 1 0 0'), level(4), 'paper', 'not 2 to 16'),
+        (motion(b'motion cell 8\nmotion 0 loop 17 0 0', {'motion.png': make_png(136, 8)}), level(4), 'paper',
+         'not 2 to 16'),
+        (motion(b'motion cell 22\nmotion 0 once 10 0 0', {'motion.png': make_png(220, 22)}), level(4), 'paper',
+         'not 2 to 9'),
+        (motion(b'motion cell 22\nmotion 4 loop 2 0 0'), level(4), 'paper', 'no line FORMAT.md knows'),
+        (motion(b'motion cell 22\nmotion 0 loop 2 0 0 22 0 44 0'), level(4), 'paper', 'no line FORMAT.md knows'),
+        (motion(b'motion cell 22\nmotion 0 loop 2 -1 0'), level(4), 'paper', 'no line FORMAT.md knows'),
+        (motion(b'motion cell 22\nmotion 0 loop 2 0 0\nmotion 0 loop 3 0 0'), level(4), 'paper', 'motion 0 again'),
+        (motion(b'motion cell 22\nmotion cell 22\nmotion 0 loop 2 0 0'), level(4), 'paper', 'motion cell again'),
+        (motion(b'motion cell 22\nmotion 1 loop 2 0 0'), level(4), 'paper', 'runs past motion.png'),
+        (motion(b'motion cell 22\nmotion 0 loop 7 0 0'), level(4), 'paper', 'runs past motion.png'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 354 0'), level(4), 'paper', 'past playing.png'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 0 0 0 273'), level(4), 'paper', 'past playing.png'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'playing.png': make_png(139, 183)}), level(4), 'paper',
+         'past playing.png'),  # X, Y count in playing.png's own pixels
+        (motion(b'motion 0 loop 6 118 161'), level(4), 'paper', 'go together'),  # no cell line
+        (motion(b'motion cell 22'), level(4), 'paper', 'go together'),  # no row
+        (motion(b''), level(4), 'paper', 'go together'),  # motion.png alone
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'motion.png': None}), level(4), 'paper', 'go together'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'playing.png': None}), level(4), 'paper',
+         'without playing.png'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'motion.png': make_png(132, 22, colour=2)}), level(4),
+         'paper', 'not RGBA, at most 256 x 128'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'motion.png': make_png(257, 22)}), level(4), 'paper',
+         'not RGBA, at most 256 x 128'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161', {'motion.png': make_png(132, 22) + b'\0' * SMALL_MAX}),
+         level(4), 'paper', 'over 65,536'),
+        (motion(b'motion cell 22\nmotion 0 loop 6 118 161\nmotion 1 loop 2 0 0'), listing, 'paper',
+         'themes.list has level'),
+        ({'theme.txt': fading.replace(b'fade 120', b'fade 39')}, level(2), 'paper', 'fade 39 is not 40 to 200'),
+        ({'theme.txt': fading.replace(b'fade 120', b'fade 201')}, level(2), 'paper', 'fade 201 is not 40 to 200'),
+        ({'theme.txt': adding(b'color text #102030\nfade 120')}, level(2), 'paper', 'without color text and'),
+        ({'theme.txt': adding(b'color select-text #c0a080\nfade 120')}, level(2), 'paper', 'without color text and'),
+        ({'theme.txt': fading}, listing, 'paper', 'themes.list has level'),
+        ({**blinking, 'theme.txt': adding(b'blink 199')}, level(4), 'paper', 'blink 199 is not 200 to 2000'),
+        ({**blinking, 'theme.txt': adding(b'blink 2001')}, level(4), 'paper', 'blink 2001 is not 200 to 2000'),
+        ({**blinking, 'theme.txt': paper}, level(4), 'paper', 'no blink line'),
+        ({k: v for k, v in blinking.items() if k != 'select2.png'}, level(4), 'paper', 'no select2.png'),
+        ({k: v for k, v in blinking.items() if k != 'select.png'}, level(4), 'paper', 'no select.png'),
+        ({**blinking, 'select2.png': make_png(13, 32)}, level(4), 'paper', "not select.png's size"),
+        ({**blinking, 'select2.png': make_png(12, 32) + b'\0' * SMALL_MAX}, level(4), 'paper', 'over 65,536'),
+        ({**blinking, 'select2.png': make_png(2, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
+        ({**with_font, **pictures, **blinking, 'theme.txt': adding(b'blink 530'), 'motion.png': make_png(22, 22)},
+         level(4), 'paper', 'over the 8 the Q2 unpacks'),  # 10 files
+        ({**with_font, **blinking, 'theme.txt': adding(b'blink 530'), 'bar.png': pictures['bar.png'],
+          'playing.png': pictures['playing.png'], 'backdrop.png': pictures['backdrop.png']},
+         level(4), 'paper', 'holds 9 files, over the 8'),
     ]
     faulty = {**with_font, 'regular.ttf': patched(font, 'glyf', 0, b'\x70\x00')}  # 28672 contours in the first glyph
     if sanitized():  # the fault is a read past the font's end: the sanitizer finds it

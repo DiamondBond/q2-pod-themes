@@ -1,6 +1,6 @@
 # The theme format
 
-A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and four pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
+A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and six pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
 
 `theme.txt` is Q2 Pod's card theme format, `q2theme 1`, the format of Q2 Theme Studio's `/Q2Pod/theme.txt`, with the lines below. A theme from this repo works as that file too, for the lines the firmware reads there.
 
@@ -14,10 +14,10 @@ The id is the folder's name. It is lower-case ASCII letters and digits, in words
 |---|---|---|
 | `theme.txt` | 1 | The lines [below](#themetxt). Required. |
 | `regular.ttf`, `bold.ttf` | 3 | The fonts: [Level 3](#level-3). |
-| `bar.png`, `select.png`, `playing.png`, `backdrop.png` | 4 | The pictures: [Level 4](#level-4). |
+| `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png` | 4 | The pictures: [Level 4](#level-4). |
 | `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
-Every file but `theme.txt` is optional. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
+Every file but `theme.txt` is optional. The folder holds at most 8 files: the App Store refuses a zip of more. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
 
 ## theme.txt
 
@@ -36,7 +36,7 @@ It skips a line it doesn't know, and a line it knows written another way (a tab,
 
 ## Levels
 
-A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
+A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color` and `fade` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files, and the `motion` and `blink` lines that move them). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
 
 ### Level 1
 
@@ -163,8 +163,10 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 | `select.png` | 3 to 128 wide; 3 to 32 high on `compact`, 3 to 64 on `minimal` and `modern` | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
 | `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets on its first page (the art), not under the lyrics or the other pages. It may have alpha. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
+| `select2.png` | `select.png`'s size, at most 65,536 bytes | `select.png` without its mark, drawn in its place in a blink's off half: [Motion](#motion). |
+| `motion.png` | At most 256 x 128, RGBA, at most 65,536 bytes | Now Playing's moving parts, in square frames: [Motion](#motion). |
 
-Each picture is a PNG of at most 131,072 bytes, 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
+Each picture is a PNG of at most 131,072 bytes (65,536 for `select2.png` and `motion.png`), 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
 
 #### The selection tile
 
@@ -175,6 +177,24 @@ The firmware draws `select.png` with stock's nine-patch: the tile is cut in thir
 - Make the tile no taller than the shortest row it is drawn on, which is why a `compact` tile is at most 32 px high: its corners are then the same on every row. On a row shorter than the tile, the corners shrink to a third of the row.
 - A mark in the middle third, such as a pointer or a `>`, grows with the row: the middle of a tile 32 px high is stretched 2.7 times on a Songs row of 52 px. A mark that must keep its size on rows of every height can't be drawn.
 
+#### Motion
+
+These lines move a theme's pictures and its selection. A firmware without them skips the lines and shows the theme still, so they keep a theme at its level.
+
+| Line | Level | What it does |
+|---|---|---|
+| `motion cell N` | 4 | The side of `motion.png`'s square frames: 8 to 48 px. |
+| `motion R loop N X Y [X Y]` | 4 | Row R of `motion.png` (0 to 3, from the top): its first N frames from the left (2 to 16), drawn over `playing.png` with the frame's top left at X, Y in `playing.png`'s pixels, and at a second X, Y if given. While a song plays the row steps a frame each 80 ms, round and round. On Pause it stops on the frame it is on. |
+| `motion R once N X Y [X Y]` | 4 | As `loop`, but N is 2 to 9 and frame 0 is the row at rest. The `once` rows take turns, in row order: while a song plays, one starts each second, shows frames 1 to N-1 for 120 ms each, then rests on frame 0. On Pause a run that has started finishes, and no new one starts. |
+| `blink MS` | 4 | The selection tile blinks: `select2.png` in place of `select.png` every other MS, 200 to 2000. It stays `select.png` while the wheel turns or a key is pressed and for MS after, and from 15 s after the last one. |
+| `fade MS` | 2 | At each wheel step, the selected row's text fades from its colour to `color select-text` in MS, 40 to 200, and the row it left fades back. |
+
+- A frame is drawn on Now Playing's art page, over `playing.png` and under its widgets, and each row always shows its current frame. Frame 0 drawn over the picture should look as the picture does, so that a Q2 without motion shows the same theme. To hide a part of the picture, a frame paints it in the page colour: the firmware never changes `playing.png`.
+- Each frame lies inside `playing.png`: X plus the cell at most its width, Y plus the cell at most its height. Each row lies inside `motion.png`: (R + 1) x the cell at most its height, N x the cell at most its width.
+- `motion.png` needs `playing.png`, a `motion cell` line and a `motion` row. `select2.png` needs `select.png`, at its size, and a `blink` line. `fade` needs `color text` and `color select-text`.
+- Nothing moves with the screen off, off Now Playing's art page, or in Centred Now Playing. Home's rows fade on `compact` and `modern`; on `minimal` only the lists do.
+- The lines are read from an installed theme. Q2 Theme Studio's file takes `fade` too.
+
 ## themes.list
 
 The catalogue. Only firmware with the Themes tab fetches it. A line starting with `#` is a comment, and an empty line is skipped. Each other line is a theme:
@@ -184,7 +204,7 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  4  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2; 3, a `.ttf` file; 4, a `.png` file. An id is listed once. The list holds at most 32 themes.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2 or a `fade` line; 3, a `.ttf` file; 4, a `.png` file or a `motion` or `blink` line. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
