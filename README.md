@@ -16,7 +16,6 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/paper.png" width="380" alt="Paper: Home and Now Playing"> | Paper | 4 | Y2 Reborn's Paper |
 | <img src="screenshots/walkman.png" width="380" alt="Walkman: Home and Now Playing"> | Walkman | 4 | Y2 Reborn's Walkman |
 | <img src="screenshots/zune.png" width="380" alt="Zune: Home and Now Playing"> | Zune | 3 | Y2 Reborn's Zune |
-| <img src="screenshots/terminal.png" width="380" alt="Terminal: Home and Now Playing"> | Terminal | 4 | Y2 Reborn's Terminal |
 | <img src="screenshots/cassette.png" width="380" alt="Cassette: Home and Now Playing"> | Cassette | 4 | Y2 Reborn's Cassette |
 | <img src="screenshots/bunny-bow.png" width="380" alt="Bunny Bow: Home and Now Playing"> | Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
 | <img src="screenshots/winamp.png" width="380" alt="Winamp: Home and Now Playing"> | Winamp | 4 | Y2 Reborn's Winamp |
