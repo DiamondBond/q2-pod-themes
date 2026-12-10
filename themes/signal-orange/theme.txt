@@ -8,12 +8,14 @@ clock on
 caps bar
 caps home
 accent #ffffff
-color bg #5c2200
+color bg #a83d00
 color text #ffffff
 color muted #ffe5d1
-color select #5c2200
+color select #a83d00
 color select-text #ffffff
+color bar #a83d00
 color bar-text #ffffff
+color line #c9560c
 battery inside
 page playing_page
 move img_cover 22 0
