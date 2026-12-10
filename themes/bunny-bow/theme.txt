@@ -1,6 +1,6 @@
 q2theme 1
 name Bunny Bow
-version 2
+version 3
 author Y2 Reborn skin Bunny Bow, ported by Q2 Pod
 base compact
 home full
