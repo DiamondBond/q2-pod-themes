@@ -11,8 +11,6 @@ accent #eb8a93
 color bg #241415
 color text #f3e7e8
 color muted #a88e8f
-color select #241415
-color select-text #ffffff
 color bar-text #cbb6b8
 battery inside
 page playing_page
