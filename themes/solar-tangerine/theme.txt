@@ -1,5 +1,5 @@
 q2theme 1
-name Signal Orange
+name Solar Tangerine
 version 1
 author wansimon91-eng
 base minimal
@@ -7,13 +7,13 @@ home split
 clock on
 caps bar
 caps home
-accent #ffffff
-color bg #a83d00
-color text #ffffff
-color muted #ffe5d1
-color bar #a83d00
-color bar-text #ffffff
-color line #c9560c
+accent #c43e00
+color bg #ffbc28
+color text #1f0b00
+color muted #6b3300
+color select #ffbc28
+color select-text #140700
+color bar-text #240d00
 battery inside
 page playing_page
 move img_cover 22 0

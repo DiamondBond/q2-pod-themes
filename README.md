@@ -26,7 +26,8 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/noir-mono.png" width="380" alt="Noir Mono: Home and Now Playing"> | Noir Mono | 4 | Original, by wansimon91-eng |
 | <img src="screenshots/porcelain-white.png" width="380" alt="Porcelain White: Home and Now Playing"> | Porcelain White | 4 | Original, by wansimon91-eng |
 | <img src="screenshots/sunlit-gold.png" width="380" alt="Sunlit Gold: Home and Now Playing"> | Sunlit Gold | 4 | Original, by wansimon91-eng |
-| <img src="screenshots/signal-orange.png" width="380" alt="Signal Orange: Home and Now Playing"> | Signal Orange | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/molten-orange.png" width="380" alt="Molten Orange: Home and Now Playing"> | Molten Orange | 4 | Original, by wansimon91-eng |
+| <img src="screenshots/solar-tangerine.png" width="380" alt="Solar Tangerine: Home and Now Playing"> | Solar Tangerine | 4 | Original, by wansimon91-eng |
 
 ## Credit
 
