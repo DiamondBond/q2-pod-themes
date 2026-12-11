@@ -1,6 +1,6 @@
 q2theme 1
 name Zune
-version 2
+version 3
 author Y2 Reborn skin Zune, ported by Q2 Pod
 base compact
 battery percent
