@@ -5,11 +5,11 @@ author Y2 Reborn skin Cassette, ported by Q2 Pod
 base compact
 home split
 clock off
-accent #B8471F
+accent #B6461F
 color bg #E9DFC9
 color text #2B1D12
 color muted #5A4431
-color select #B8471F
+color select #B6461F
 color select-text #F3EBDA
 color bar #432F22
 color bar-text #F3EBDA
