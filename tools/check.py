@@ -47,6 +47,7 @@ LINES = [
     (4, rf'motion [0-3] (?:loop|once) {NUMBER}(?: {NUMBER} {NUMBER}){{1,2}}'),
     (4, rf'blink {NUMBER}'),
     (2, rf'fade {NUMBER}'),
+    (2, rf'grow {NUMBER}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
     (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
 ]
@@ -291,7 +292,7 @@ def png_size(data):
 def check_motion(values, files):
     """The motion lines (FORMAT.md, Motion): each within the bounds the firmware takes, and with its partners: the
     cell and the rows with motion.png over playing.png, each row inside motion.png and each place inside playing.png;
-    blink with select2.png, select.png's twin; fade with the two colours it mixes."""
+    blink with select2.png, select.png's twin; fade with the two colours it mixes; grow 1 to 16 px."""
     bad = []
     cell = int(values['motion cell']) if 'motion cell' in values else None
     rows = {key: values[key].split(' ') for key in sorted(values) if re.fullmatch(r'motion [0-3]', key)}
@@ -319,6 +320,8 @@ def check_motion(values, files):
             bad.append(f"fade {values['fade']} is not 40 to 200")
         if 'color text' not in values or 'color select-text' not in values:
             bad.append('fade without color text and color select-text: it mixes the one into the other')
+    if 'grow' in values and not 1 <= int(values['grow']) <= 16:
+        bad.append(f"grow {values['grow']} is not 1 to 16")
     if 'blink' in values and not 200 <= int(values['blink']) <= 2000:
         bad.append(f"blink {values['blink']} is not 200 to 2000")
     if ('blink' in values) != (select2 is not None):
@@ -602,7 +605,9 @@ def selftest(reader):
                 'theme.txt': adding(b'motion cell 22\nmotion 0 loop 6 118 161 233 161\nblink 2000')}, level(4)),
               (blinking, level(4)),
               ({'theme.txt': fading}, level(2)),
-              ({'theme.txt': fading.replace(b'fade 120', b'fade 200')}, level(2))]
+              ({'theme.txt': fading.replace(b'fade 120', b'fade 200')}, level(2)),
+              ({'theme.txt': adding(b'grow 1')}, level(2)),
+              ({'theme.txt': fading.replace(b'fade 120', b'fade 120\ngrow 16')}, level(2))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
     two, bumped = listing.replace('paper  1', 'paper  2'), paper.replace(b'version 1', b'version 2')
@@ -745,6 +750,8 @@ def selftest(reader):
         ({'theme.txt': fading.replace(b'fade 120', b'fade 39')}, level(2), 'paper', 'fade 39 is not 40 to 200'),
         ({'theme.txt': fading.replace(b'fade 120', b'fade 201')}, level(2), 'paper', 'fade 201 is not 40 to 200'),
         ({'theme.txt': adding(b'color text #102030\nfade 120')}, level(2), 'paper', 'without color text and'),
+        ({'theme.txt': adding(b'grow 0')}, level(2), 'paper', 'grow 0 is not 1 to 16'),
+        ({'theme.txt': adding(b'grow 17')}, level(2), 'paper', 'grow 17 is not 1 to 16'),
         ({'theme.txt': adding(b'color select-text #c0a080\nfade 120')}, level(2), 'paper', 'without color text and'),
         ({'theme.txt': fading}, listing, 'paper', 'themes.list has level'),
         ({**blinking, 'theme.txt': adding(b'blink 199')}, level(4), 'paper', 'blink 199 is not 200 to 2000'),

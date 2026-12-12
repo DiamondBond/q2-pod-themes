@@ -1,6 +1,6 @@
 q2theme 1
 name Zune
-version 3
+version 4
 author Y2 Reborn skin Zune, ported by Q2 Pod
 base compact
 battery percent
@@ -16,6 +16,7 @@ color bar #000000
 color bar-text #a6a6a6
 color line #000000
 fade 120
+grow 3
 page home_page
 font btn_playing 28
 font btn_localmusic 28
