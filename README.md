@@ -20,6 +20,8 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/bunny-bow.png" width="380" alt="Bunny Bow: Home and Now Playing"> | Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
 | <img src="screenshots/winamp.png" width="380" alt="Winamp: Home and Now Playing"> | Winamp | 4 | Y2 Reborn's Winamp |
 | <img src="screenshots/luna-xp.png" width="380" alt="Luna XP: Home and Now Playing"> | Luna XP | 3 | Y2 Reborn's Luna XP, by eNKay |
+| <img src="screenshots/dial.png" width="380" alt="Dial: Home and Now Playing"> | Dial | 4 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
+| <img src="screenshots/dial-ink.png" width="380" alt="Dial Ink: Home and Now Playing"> | Dial Ink | 4 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
 
 ## Credit
 
@@ -27,7 +29,7 @@ The first themes are rebuilt from the skins of [Y2 Reborn](https://github.com/Sc
 
 ## Licences
 
-[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice, which covers the themes rebuilt from its skins, and the licences of the fonts they use: Noto and Pixelify Sans under the SIL Open Font License, DejaVu under its own. A theme's folder carries the licences of what it copies, as its `LICENSE.txt`.
+[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice, which covers the themes rebuilt from its skins, and the licences of the fonts they use: Noto, Pixelify Sans and Inter under the SIL Open Font License, DejaVu under its own. A theme's folder carries the licences of what it copies, as its `LICENSE.txt`.
 
 Walkman, Zune, Winamp and Windows XP are trademarks of their owners. These themes are not made or endorsed by them.
 

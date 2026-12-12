@@ -1,0 +1,45 @@
+q2theme 1
+name Dial Ink
+version 1
+author js-surya, inspired by NeoDial by BasilSkyWalk
+base compact
+home split
+clock on
+accent #FF6A2B
+color bg #141312
+color text #EDE7DC
+color muted #A39C90
+color select #24221F
+color select-text #EDE7DC
+color bar #141312
+color bar-text #EDE7DC
+color line #2C2A27
+fade 120
+blink 900
+motion cell 14
+motion 0 loop 16 94 27 94 213
+motion 1 loop 16 160 54 28 186
+motion 2 loop 16 187 120 1 120
+motion 3 loop 16 160 186 28 54
+page home_page
+font btn_playing 22
+font btn_localmusic 22
+font btn_coverflow 22
+font btn_folder 22
+font btn_rockbox 22
+font btn_stream 22
+font btn_settings 22
+page playing_page
+hide slide_indicator1
+size img_cover 132 132
+move img_cover 35 21
+font scrlabel_title 20
+move scrlabel_title 208 14
+size scrlabel_title 155 28
+move scrlabel_artist 208 52
+size scrlabel_artist 155 22
+move label_ipod_album 208 80
+size label_ipod_album 155 22
+move label_ipod_quality 208 106
+size label_ipod_quality 155 22
+end
