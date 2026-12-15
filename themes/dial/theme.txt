@@ -1,0 +1,54 @@
+q2theme 1
+name Dial
+version 1
+author js-surya, inspired by NeoDial by BasilSkyWalk
+base compact
+pair dial-ink
+home split
+clock on
+accent #E8541E
+color bg #F4EFE6
+color text #1D1B18
+color muted #5F594F
+color select #EAE2D2
+color select-text #1D1B18
+color bar #F4EFE6
+color bar-text #1D1B18
+color line #D9CFB9
+home mark dot #EAE2D2
+fade 120
+blink 900
+playing slide 12 0 363 236
+motion cell 14
+motion 0 loop 16 100 38 100 212
+motion 1 loop 16 162 63 38 187
+motion 2 loop 16 187 125 13 125
+motion 3 loop 16 162 187 38 63
+page home_page
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_rockbox 24
+font btn_stream 24
+font btn_settings 24
+page playing_page
+hide slide_indicator1
+size img_cover 94 94
+move img_cover 60 45
+move label_ipod_pos 17 0
+font label_playtime 16
+font label_ipod_remain 16
+move scrlabel_title 211 11
+size scrlabel_title 146 32
+font scrlabel_title 21
+move scrlabel_artist 211 42
+size scrlabel_artist 146 26
+font scrlabel_artist 17
+move label_ipod_album 211 68
+size label_ipod_album 146 24
+font label_ipod_album 16
+move label_ipod_quality 211 95
+size label_ipod_quality 146 20
+font label_ipod_quality 14
+end
