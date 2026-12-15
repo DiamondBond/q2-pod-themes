@@ -1,6 +1,6 @@
 q2theme 1
 name Cassette
-version 4
+version 5
 author Y2 Reborn skin Cassette, ported by Q2 Pod
 base compact
 home split
@@ -14,6 +14,7 @@ color select-text #F3EBDA
 color bar #432F22
 color bar-text #F3EBDA
 color line #E9DFC9
+playing slide 0 0 375 210
 motion cell 22
 motion 0 loop 6 118 161 233 161
 page home_page

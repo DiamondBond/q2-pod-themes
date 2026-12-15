@@ -43,6 +43,7 @@ LINES = [
     (1, r'home (?:split|full)'),
     (1, r'clock (?:off|on)'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
+    (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
     (4, rf'motion cell {NUMBER}'),
     (4, rf'motion [0-3] (?:loop|once) {NUMBER}(?: {NUMBER} {NUMBER}){{1,2}}'),
     (4, rf'blink {NUMBER}'),
