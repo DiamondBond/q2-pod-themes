@@ -42,6 +42,7 @@ LINES = [
     (1, rf'color bg {HEX}'),
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (1, r'home (?:split|full)'),
+    (1, rf'home mark (?:none|(?:dot|chevron)(?: {HEX})?)'),
     (1, r'clock (?:off|on)'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
@@ -414,7 +415,8 @@ def check_theme(tid, files, reader, before=None):
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
         else:
-            key = ' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing') else words[0]
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing') or words[1] == 'mark' else
+                   words[0])
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
@@ -646,6 +648,9 @@ def selftest(reader):
               ({'theme.txt': fading}, level(2)),
               ({'theme.txt': fading.replace(b'fade 120', b'fade 200')}, level(2)),
               ({'theme.txt': adding(b'grow 1')}, level(2)),
+              ({'theme.txt': adding(b'home split\nhome mark dot #1E1C1A')}, listing),
+              ({'theme.txt': adding(b'home mark chevron')}, listing),
+              ({'theme.txt': adding(b'home mark none')}, listing),
               ({'theme.txt': fading.replace(b'fade 120', b'fade 120\ngrow 16')}, level(2))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
@@ -691,6 +696,9 @@ def selftest(reader):
         ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
         ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
         ({'theme.txt': adding(b'home carousel')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'home mark star')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'home mark none #1E1C1A')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'home mark dot\nhome mark none')}, listing, 'paper', 'home mark again'),
         ({'theme.txt': adding(b'clock on\nclock off')}, listing, 'paper', 'clock again'),
         ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'artNN.jpg'),
         ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),

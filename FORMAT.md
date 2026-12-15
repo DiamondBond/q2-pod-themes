@@ -53,6 +53,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
+| `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `clock on`, `clock off` | Time in Title, chosen with the theme: on, the status bar shows the time; off, it names the page in front. |
 | `page`, `hide`, `move`, `size`, `font`, `text` | The rules: [below](#rules). |
 
