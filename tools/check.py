@@ -415,8 +415,8 @@ def check_theme(tid, files, reader, before=None):
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
         else:
-            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing') or words[1] == 'mark' else
-                   words[0])
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing')
+                   or line.startswith('home mark ') else words[0])
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
@@ -624,6 +624,7 @@ def selftest(reader):
     assert reader.read(b'q2theme 1\naccent #161513\n') is None  # cut short: refused whole
     assert reader.read(paper) == (1 << 24 | 0x161513, 1 << 24 | 0xf3efe6, 0)
     passes = [({'theme.txt': paper}, listing),
+              ({'theme.txt': paper.replace(b'Paper', b'mark paper')}, listing.replace('Paper', 'mark paper')),
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
               ({'theme.txt': adding(b'home full\nclock on')}, listing),
