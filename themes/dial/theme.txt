@@ -3,6 +3,7 @@ name Dial
 version 1
 author js-surya, inspired by NeoDial by BasilSkyWalk
 base compact
+pair dial-ink
 home split
 clock on
 accent #E8541E
