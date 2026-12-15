@@ -310,6 +310,12 @@ def check_motion(values, files):
     if motion is not None and playing is None:
         bad.append('motion.png without playing.png: its frames are drawn over it')
     size, under = png_size(motion or b''), png_size(playing or b'')
+    if 'playing slide' in values:
+        x, y, w, h = map(int, values['playing slide'].split())
+        if playing is None:
+            bad.append('playing slide without playing.png')
+        elif under and (not w or not h or x + w > under[0] or y + h > under[1]):
+            bad.append(f'playing slide needs a nonempty rectangle inside playing.png ({under[0]} x {under[1]})')
     for key, (mode, n, *xy) in rows.items() if cell else ():
         if size and ((int(key[-1]) + 1)*cell > size[1] or int(n)*cell > size[0]):
             bad.append(f'{key} runs past motion.png ({size[0]} x {size[1]}): {n} frames of {cell} px in row {key[-1]}')
@@ -399,7 +405,7 @@ def check_theme(tid, files, reader, before=None):
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
         else:
-            key = ' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion') else words[0]
+            key = ' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing') else words[0]
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
@@ -598,6 +604,7 @@ def selftest(reader):
               ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30),
                 'select.png': make_png(30, 64)}, level(4)),  # modern's tile may be as high as 64
               (moving, level(4)),
+              ({'theme.txt': adding(b'playing slide 374 293 1 1'), **pictures}, level(4)),
               (motion(b'motion cell 8\nmotion 0 once 9 0 0\nmotion 3 loop 16 367 286 0 0',
                       {'motion.png': make_png(128, 32)}),
                level(4)),  # each bound at its end: a place at playing.png's corner, row 3 at motion.png's foot
@@ -715,6 +722,9 @@ def selftest(reader):
         ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
         ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
         # motion: each line's bounds, its partners and the two smaller pictures
+        ({'theme.txt': adding(b'playing slide 0 0 375 1')}, level(4), 'paper', 'without playing.png'),
+        ({'theme.txt': adding(b'playing slide 0 0 0 1'), **pictures}, level(4), 'paper', 'nonempty rectangle'),
+        ({'theme.txt': adding(b'playing slide 1 0 375 1'), **pictures}, level(4), 'paper', 'inside playing.png'),
         (motion(b'motion cell 7\nmotion 0 loop 6 118 161'), level(4), 'paper', 'motion cell 7 is not 8 to 48'),
         (motion(b'motion cell 49\nmotion 0 loop 2 0 0', {'motion.png': make_png(98, 49)}), level(4), 'paper',
          'motion cell 49 is not 8 to 48'),

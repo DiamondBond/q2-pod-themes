@@ -163,7 +163,7 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 |---|---|---|
 | `bar.png` | 375 wide, 26 high on `compact`, 30 on `minimal` and `modern` | The status bar's picture. |
 | `select.png` | 3 to 128 wide; 3 to 32 high on `compact`, 3 to 64 on `minimal` and `modern` | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
-| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under its widgets on its first page (the art), not under the lyrics or the other pages. It may have alpha. |
+| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under the widgets on the art page. It may have alpha. Use `playing slide` to keep part of it on every page. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 | `select2.png` | `select.png`'s size, at most 65,536 bytes | `select.png` without its mark, drawn in its place in a blink's off half: [Motion](#motion). |
 | `motion.png` | At most 256 x 128, RGBA, at most 65,536 bytes | Now Playing's moving parts, in square frames: [Motion](#motion). |
@@ -185,6 +185,7 @@ These lines move a theme's pictures and its selection. A firmware without them s
 
 | Line | Level | What it does |
 |---|---|---|
+| `playing slide X Y W H` | 4 | A rectangle inside `playing.png`, measured in pixels from its top left, with positive width and height. It slides with the art page, along with any frame whose top left falls inside it. The rest of the picture stays in place on every page. |
 | `motion cell N` | 4 | The side of `motion.png`'s square frames: 8 to 48 px. |
 | `motion R loop N X Y [X Y]` | 4 | Row R of `motion.png` (0 to 3, from the top): its first N frames from the left (2 to 16), drawn over `playing.png` with the frame's top left at X, Y in `playing.png`'s pixels, and at a second X, Y if given. While a song plays the row steps a frame each 80 ms, round and round. On Pause it stops on the frame it is on. |
 | `motion R once N X Y [X Y]` | 4 | As `loop`, but N is 2 to 9 and frame 0 is the row at rest. The `once` rows take turns, in row order: while a song plays, one starts each second, shows frames 1 to N-1 for 120 ms each, then rests on frame 0. On Pause a run that has started finishes, and no new one starts. |
