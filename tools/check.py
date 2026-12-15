@@ -35,6 +35,7 @@ LINES = [
     (1, rf'name {WORDS}'),
     (1, rf'version {NUMBER}'),
     (1, rf'author {WORDS}'),
+    (1, rf'pair {ID.pattern}'),
     (1, r'(?i:base (?:minimal|modern|compact))'),
     (1, r'caps (?:bar|home)'),
     (1, rf'accent {HEX}'),
@@ -96,6 +97,8 @@ class Reader:
             self.used = lib.card_rules_used
             self._valid, self._listed, self._head = lib.valid_id, lib.shelf_themes_read, lib.card_theme_head
             self._sfnt = lib.sfnt_whole
+            self._pair = lib.card_theme_pair
+            self._pair.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
             self.ct = [kind.from_address(base + ct[name])
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
@@ -127,6 +130,12 @@ class Reader:
         """Whether the firmware's valid_id (patch/addon.c) takes tid as a folder's name: lower-case letters, digits and
         hyphens, 15 bytes at most, none of its own card folders (CARD_RESERVED, patch/peq.h)."""
         return bool(self._valid(tid.encode()))
+
+    def pair(self, data):
+        """The firmware's partner id and the page's half (1 dark, 2 light), or None."""
+        other = ctypes.create_string_buffer(16)
+        half = self._pair(data, other)
+        return (other.value.decode('ascii'), half) if half else None
 
     def picks(self, data):
         """Whether the firmware's card_theme_head (patch/card_theme.c) takes data as an installed theme: a whole file
@@ -504,6 +513,16 @@ def check_all(themes, listing, reader, before=None):
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
         bad, info = check_theme(tid, files, reader, (before or {}).get(tid))
+        data = files.get('theme.txt')
+        if data and (other := setting(data, 'pair')):
+            partner = themes.get(other, {}).get('theme.txt')
+            pair = reader.pair(data)
+            if not pair or pair[0] != other or other == tid:
+                bad.append('pair needs another valid theme id and a color bg line')
+            elif not partner or reader.pair(partner) != (tid, 3 - pair[1]):
+                bad.append(f'{other} needs a pair {tid} line and the opposite light or dark page colour')
+            elif (setting(data, 'base') or '').lower() != (setting(partner, 'base') or '').lower():
+                bad.append(f'a pair shares one base with {other}')
         row = rows.get(tid)
         if row is None:
             bad.append('no line in themes.list')
@@ -567,6 +586,18 @@ def selftest(reader):
 
     def adding(lines):
         return paper.replace(b'\nend\n', b'\n' + lines + b'\nend\n')
+
+    day = adding(b'pair ink')
+    night = paper.replace(b'Paper', b'Ink').replace(b'#f3efe6', b'#111111').replace(b'end\n', b'pair paper\nend\n')
+    def pair_problems(other):
+        both = {'paper': {'theme.txt': day}, 'ink': {'theme.txt': other}}
+        return [p for _, bad, _ in check_all(both, listing + 'ink  1  1  Ink\n', reader) for p in bad]
+
+    assert not pair_problems(night)
+    for bad in (night.replace(b'paper', b'else'), night.replace(b'111111', b'ffffff'),
+                night.replace(b'compact', b'modern'), night.replace(b'pair paper', b'pair ../paper')):
+        assert pair_problems(bad)
+    assert problems({'theme.txt': day}) and problems({'theme.txt': adding(b'pair paper')})
 
     def level(n):
         return listing.replace('1  1', f'1  {n}')

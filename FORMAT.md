@@ -46,6 +46,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `version N` | A whole number, in digits with no leading zero, at most 7 bytes. It is the same, byte for byte, as the version column of `themes.list`: the App Store shows UPDATE when the installed theme's version differs from the list's. The line, with its line end, lies in the first 510 bytes of the file, as the App Store reads no more of it to tell INSTALLED from UPDATE. |
 | `author NAME` | Who made it, for people and the website. The firmware doesn't read it. |
 | `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. A theme keeps its base for life: the Q2 loses a picked theme whose update changes it, so `tools/check.py` fails a `version` that differs from the last commit's with another `base`. |
+| `pair ID` | The folder id of the other half of a [light and dark pair](#light-and-dark-pairs). |
 | `caps bar` | Capitals for the status bar's title. |
 | `caps home` | Capitals for Home's rows. Each of the two is a line of its own; a theme gives either, both or neither. |
 | `accent #rrggbb` | The accent: the selection and the theme's marks. |
@@ -63,9 +64,17 @@ The accent, the page colour and the rules apply under a base that takes a card t
 
 **The accent** is darkened, 1/16 a step toward black, until white text on it reads at 3:1. Its lighter tones are 12% toward white.
 
-**The page colour** picks the light or the dark half, whatever Light Mode says. A light page (0.299 R + 0.587 G + 0.114 B at 125 or more) takes the light half with dark text; a dark page takes the dark half with white text. A dark page is deepened, and a light one paled, until the half's quiet grey reads at 3:1 on it.
+**The page colour** picks the light or the dark half. A single theme with a page colour keeps that half whatever Light Mode says. A light page (0.299 R + 0.587 G + 0.114 B at 125 or more) takes the light half with dark text; a dark page takes the dark half with white text. A dark page is deepened, and a light one paled, until the half's quiet grey reads at 3:1 on it.
 
 Contrast is WCAG's: the ratio of the two colours' relative luminance, each plus 0.05.
+
+#### Light and dark pairs
+
+Keep two complete themes, each with its own folder and listing. For example, put `pair ink` in `themes/paper/theme.txt` and `pair paper` in `themes/ink/theme.txt`, each on a line before `end`. Give both the same `base` and a `color bg`, one light and one dark by the rule above.
+
+Keep the layout, fonts, motion and slide rules the same. The Q2 keeps those from the theme you pick and switches the colours, icons, Home mark and PNGs together. Use the same dimensions and frame layout for corresponding pictures.
+
+Install both, pick either and restart. **Display → Appearance → Light Mode** selects the light version on **On**, the dark version on **Off**, or follows **Auto From** and **Auto Until** on **Auto**. Picking a theme keeps Auto if it was already set. Otherwise it selects the half you picked. A theme installed alone works as before. Firmware through 2.0.4 skips the `pair` line.
 
 #### Rules
 
