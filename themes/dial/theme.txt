@@ -17,12 +17,12 @@ color line #D9CFB9
 home mark dot #EAE2D2
 fade 120
 blink 900
-playing slide 0 0 375 240
+playing slide 12 0 363 236
 motion cell 14
-motion 0 loop 16 94 26 94 214
-motion 1 loop 16 160 54 28 186
-motion 2 loop 16 188 120 0 120
-motion 3 loop 16 160 186 28 54
+motion 0 loop 16 100 38 100 212
+motion 1 loop 16 162 63 38 187
+motion 2 loop 16 187 125 13 125
+motion 3 loop 16 162 187 38 63
 page home_page
 font btn_playing 24
 font btn_localmusic 24
@@ -33,20 +33,21 @@ font btn_stream 24
 font btn_settings 24
 page playing_page
 hide slide_indicator1
-size img_cover 106 106
-move img_cover 48 34
+size img_cover 94 94
+move img_cover 60 45
+move label_ipod_pos 17 0
 font label_playtime 16
 font label_ipod_remain 16
-move scrlabel_title 208 10
-size scrlabel_title 155 32
+move scrlabel_title 211 11
+size scrlabel_title 146 32
 font scrlabel_title 21
-move scrlabel_artist 208 48
-size scrlabel_artist 155 26
+move scrlabel_artist 211 42
+size scrlabel_artist 146 26
 font scrlabel_artist 17
-move label_ipod_album 208 78
-size label_ipod_album 155 24
+move label_ipod_album 211 68
+size label_ipod_album 146 24
 font label_ipod_album 16
-move label_ipod_quality 208 106
-size label_ipod_quality 155 20
+move label_ipod_quality 211 95
+size label_ipod_quality 146 20
 font label_ipod_quality 14
 end
