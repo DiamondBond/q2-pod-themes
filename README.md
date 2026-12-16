@@ -23,9 +23,11 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/dial.png" width="380" alt="Dial: Home and Now Playing"> | Dial | 4 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
 | <img src="screenshots/dial-ink.png" width="380" alt="Dial Ink: Home and Now Playing"> | Dial Ink | 4 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
 | <img src="screenshots/terminus.png" width="380" alt="Terminus Home and Now Playing"> | Terminus | 4 | Q2 Pod, with pixel lettering based on Terminus Font |
-| <img src="screenshots/oled.png" width="380" alt="OLED Home and Now Playing"> | OLED | 4 | Q2 Pod, with typography inspired by [q2-coda](https://github.com/312-dev/q2-coda/blob/main/docs/oled-design.md) |
+| <img src="screenshots/oled.png" width="380" alt="OLED Home and Now Playing"> | OLED | 3 | Q2 Pod, with typography inspired by [q2-coda](https://github.com/312-dev/q2-coda/blob/main/docs/oled-design.md) |
 
 Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Display → Appearance → Now Playing → Left**. The quality line shows the audio details the player can read from the track.
+
+OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Display → Appearance → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
 ## Credit
 
