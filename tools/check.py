@@ -43,6 +43,7 @@ LINES = [
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (1, r'home (?:split|full)'),
     (1, rf'home mark (?:none|(?:dot|chevron)(?: {HEX})?)'),
+    (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
@@ -652,6 +653,9 @@ def selftest(reader):
               ({'theme.txt': adding(b'home split\nhome mark dot #1E1C1A')}, listing),
               ({'theme.txt': adding(b'home mark chevron')}, listing),
               ({'theme.txt': adding(b'home mark none')}, listing),
+              ({'theme.txt': adding(b'icon mono')}, listing),
+              ({'theme.txt': adding(b'icon color')}, listing),
+              ({'theme.txt': adding(b'icon #A0b1C2')}, listing),
               ({'theme.txt': fading.replace(b'fade 120', b'fade 120\ngrow 16')}, level(2))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
@@ -700,6 +704,8 @@ def selftest(reader):
         ({'theme.txt': adding(b'home mark star')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark none #1E1C1A')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark dot\nhome mark none')}, listing, 'paper', 'home mark again'),
+        ({'theme.txt': adding(b'icon #fff')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'icon mono\nicon color')}, listing, 'paper', 'icon again'),
         ({'theme.txt': adding(b'clock on\nclock off')}, listing, 'paper', 'clock again'),
         ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'artNN.jpg'),
         ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),

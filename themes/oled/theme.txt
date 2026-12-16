@@ -1,0 +1,49 @@
+q2theme 1
+name OLED
+version 1
+author Q2 Pod
+base compact
+home full
+home mark chevron
+icon mono
+clock off
+battery percent
+accent #FFFFFF
+color bg #000000
+color text #FFFFFF
+color muted #B2B5BA
+color select #FFFFFF
+color select-text #000000
+color bar #000000
+color bar-text #FFFFFF
+color line #000000
+page home_page
+font btn_playing 22
+font btn_localmusic 22
+font btn_coverflow 22
+font btn_folder 22
+font btn_rockbox 22
+font btn_stream 22
+font btn_settings 22
+page playing_page
+font label_ipod_pos 18
+move img_cover 203 10
+size img_cover 152 152
+move scrlabel_title 20 6
+size scrlabel_title 173 28
+font scrlabel_title 25
+move scrlabel_artist 20 40
+size scrlabel_artist 173 24
+font scrlabel_artist 20
+move label_ipod_album 20 66
+size label_ipod_album 173 24
+font label_ipod_album 20
+move label_ipod_quality 20 98
+size label_ipod_quality 179 22
+font label_ipod_quality 16
+move img_playmode 10 126
+move img_fav 66 126
+font label_playtime 16
+font label_ipod_remain 16
+hide slide_indicator1
+end
