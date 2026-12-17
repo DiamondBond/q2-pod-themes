@@ -1,8 +1,9 @@
 q2theme 1
 name OLED
-version 2
+version 3
 author Q2 Pod
 base compact
+boot dark
 home full
 home mark chevron
 icon mono

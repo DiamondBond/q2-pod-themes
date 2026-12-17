@@ -55,6 +55,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |
+| `boot dark` | Use the dark built-in startup logo while this theme is selected, even during Light Mode or Auto. A custom logo takes priority. Q2 Pod 2.0.5 and later read this line. |
 | `clock on`, `clock off` | Time in Title, chosen with the theme: on, the status bar shows the time; off, it names the page in front. |
 | `page`, `hide`, `move`, `size`, `font`, `text` | The rules: [below](#rules). |
 

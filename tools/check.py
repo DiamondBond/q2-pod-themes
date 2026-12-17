@@ -45,6 +45,7 @@ LINES = [
     (1, rf'home mark (?:none|(?:dot|chevron)(?: {HEX})?)'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
+    (1, r'boot dark'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
     (4, rf'motion cell {NUMBER}'),
@@ -628,7 +629,7 @@ def selftest(reader):
               ({'theme.txt': paper.replace(b'Paper', b'mark paper')}, listing.replace('Paper', 'mark paper')),
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
-              ({'theme.txt': adding(b'home full\nclock on')}, listing),
+              ({'theme.txt': adding(b'home full\nclock on\nboot dark')}, listing),
               ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
               ({'theme.txt': adding(b'color text #000000')}, level(2)),
               ({'theme.txt': paper.replace(b'base compact', b'base Compact')}, listing),  # matched without case
@@ -700,6 +701,7 @@ def selftest(reader):
         ({'theme.txt': paper.replace(b'compact', b'classic')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'caps on')}, listing, 'paper', 'caps is `caps bar`'),
         ({'theme.txt': adding(b'caps bar\ncaps bar')}, listing, 'paper', 'caps bar again'),
+        ({'theme.txt': adding(b'boot auto')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home carousel')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark star')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark none #1E1C1A')}, listing, 'paper', 'no line FORMAT.md knows'),
