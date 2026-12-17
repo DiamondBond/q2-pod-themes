@@ -50,6 +50,8 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `caps bar` | Capitals for the status bar's title. |
 | `caps home` | Capitals for Home's rows. Each of the two is a line of its own; a theme gives either, both or neither. |
 | `accent #rrggbb` | The accent: the selection and the theme's marks. |
+| `accent #rrggbb NAME` | One of the theme's own accents, a line each, 16 at most: [below](#a-themes-own-accents). |
+| `corners R X Y` | The selected row's shape under Rounded Corners: its corners R px (2 to 32), the bar X px in from the row's sides (0 to 32) and Y px in from its top and bottom (0 to 8): [below](#the-selected-rows-corners). |
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
@@ -66,6 +68,34 @@ The accent, the page colour and the rules apply under a base that takes a card t
 **Home and the clock** are chosen when the theme is picked, as a built-in theme chooses its own settings: the Q2 saves its base's choices, then the theme's lines over them, and the owner can change either afterwards in Appearance. A theme without the line keeps what its base's choice left. From a theme that shares the base's settings, the same base or Modern to `compact`, the base changes nothing, so the setting stays as it was, even as an earlier theme's line set it: a theme whose look needs Split, or the clock off, says so. The lines are read only at the pick: not in Q2 Theme Studio's file, and not when the App Store updates the picked theme.
 
 **The accent** is darkened, 1/16 a step toward black, until white text on it reads at 3:1. Its lighter tones are 12% toward white.
+
+### A theme's own accents
+
+A theme may bring a list of accents for its owner to pick among, each a line of its own:
+
+```
+accent #5a96de Blue
+accent #d65152 Deep Red
+```
+
+- The name is words with single spaces, at most 15 bytes, shown as written. A theme lists at most 16, and no name twice.
+- With a list, **Display → Appearance → Accent** is the owner's: it reads the picked accent's name instead of **Accent: Theme**, and opens the list, each name beside its colour. The theme starts on the first line's accent, and a pick is kept across restarts.
+- Each is drawn as the accent is: darkened until white text reads on it. So a bright colour draws darker than it is written.
+- A plain `accent #rrggbb` line beside the list is the accent on a Q2 Pod that reads no list: it skips a line with a name. A theme with a list keeps one, the colour of its first accent.
+- The selection follows the pick when the theme states no `color select` and has no `select.png`: those are one fixed colour.
+- In a [pair](#light-and-dark-pairs), both themes list the same names in the same order, each with its own colours: one pick is both halves'.
+
+Q2 Pod 2.0.5 and later read these lines. An older one skips them and keeps the plain `accent` line's colour.
+
+### The selected row's corners
+
+`corners R X Y` shapes the selected row's bar while **Display → Appearance → Rounded Corners** is on: the bar sits X px in from the row's sides and Y px in from its top and bottom, and its corners are R px, a pill's at most. `corners 8 8 2` is a bar with 8 px corners that leaves 2 px between itself and the rows above and below.
+
+- Picking the theme turns Rounded Corners on, as its `home` and `clock` lines choose those settings; the owner can turn it off again, and the bar is then the row's full width and square.
+- Without the line the bar is 6 px in from the sides and a pill, as the base draws it.
+- It shapes the base's own selection, not a `select.png`.
+
+Q2 Pod 2.0.5 and later read this line. An older one skips it and keeps the base's square selection.
 
 **The page colour** picks the light or the dark half. A single theme with a page colour keeps that half whatever Light Mode says. A light page (0.299 R + 0.587 G + 0.114 B at 125 or more) takes the light half with dark text; a dark page takes the dark half with white text. A dark page is deepened, and a light one paled, until the half's quiet grey reads at 3:1 on it.
 

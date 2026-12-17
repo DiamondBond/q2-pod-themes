@@ -39,6 +39,8 @@ LINES = [
     (1, r'(?i:base (?:minimal|modern|compact))'),
     (1, r'caps (?:bar|home)'),
     (1, rf'accent {HEX}'),
+    (1, rf'(?P<tone>accent {HEX} {WORDS})'),
+    (1, rf'corners {NUMBER} {NUMBER} {NUMBER}'),
     (1, rf'color bg {HEX}'),
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (1, r'home (?:split|full)'),
@@ -84,6 +86,8 @@ class Reader:
     """The firmware's reader, card_theme_parse (patch/card_theme.c, card_rules.c), built as its host tests build it:
     the whole library, since the reader calls hex, mix and utf8_text and writes st, which other files define."""
 
+    own = None  # where the reader keeps a theme's own accents and its corners, when the firmware has them
+
     def __init__(self, firmware):
         if not (firmware/'test/fw/host.py').is_file():
             sys.exit(f'No Q2 Pod checkout at {firmware}: give one with --firmware PATH, to run its theme reader')
@@ -107,6 +111,13 @@ class Reader:
                        for name, kind in (('accent', ctypes.c_uint), ('bg', ctypes.c_uint), ('battery', ctypes.c_int))]
             sources = ''.join(f.read_text() for f in (firmware/'patch').glob('*.[ch]'))  # CT_MAX is in a header
             self.max = int(re.search(r'#define CT_MAX (\d+)', sources)[1])
+            # A theme's own accents and its corners line: firmware that reads neither has none of these
+            sizes = [re.search(rf'#define {name} (\d+)', sources) for name in ('CT_ACCENTS', 'CT_ACCENT_NAME')]
+            if all(sizes) and all(name in ct for name in ('listed', 'list', 'names', 'round')):
+                n, room = (int(m[1]) for m in sizes)
+                self.own = (ctypes.c_int.from_address(base + ct['listed']), (ctypes.c_uint * n).from_address(base + ct['list']),
+                            (ctypes.c_char * room * n).from_address(base + ct['names']),
+                            (ctypes.c_ubyte * 3).from_address(base + ct['round']))
         except (ImportError, OSError, ValueError, AttributeError, KeyError, TypeError, subprocess.CalledProcessError) as e:
             sys.exit(f"Can't build the theme reader of {firmware} as its host tests do (cc, binutils, fontTools): {e!r}")
         self.parse.restype, self.parse.argtypes = ctypes.c_int, [ctypes.c_char_p, ctypes.c_uint]
@@ -122,6 +133,15 @@ class Reader:
         if not self.parse(ctypes.create_string_buffer(data), len(data)):
             return None
         return tuple(v.value for v in self.ct)
+
+    def accents(self, data):
+        """The theme's own accents the reader lists from data, (name, 1 << 24 | 0xRRGGBB) each, and its corners
+        line's (R, X, Y), (0, 0, 0) none; None when the firmware reads neither."""
+        if not self.own:
+            return None
+        self.parse(ctypes.create_string_buffer(data), len(data))
+        listed, colours, names, corners = self.own
+        return [(names[i].value.decode(), colours[i]) for i in range(listed.value)], tuple(corners)
 
     def rules(self, data):
         """The pages and pictures data's rules reach, as the firmware's card_rules_used answers after the reader: 0 for
@@ -369,6 +389,11 @@ def setting(data, key):
     return found[-1] if found else None
 
 
+def own_accents(data):
+    """The names of a theme.txt's own accents, its `accent #rrggbb NAME` lines, in order."""
+    return re.findall(rf'^accent {HEX} (.*?)\r?$', data.decode('utf-8', 'replace'), re.M)
+
+
 def committed(tid):
     """themes/<tid>/theme.txt as the last commit has it, or None: a new theme, or no git."""
     try:
@@ -400,7 +425,7 @@ def check_theme(tid, files, reader, before=None):
         lines.pop()
     if lines[:1] != ['q2theme 1'] or lines[-1:] != ['end']:
         bad.append('theme.txt does not start with "q2theme 1" and end with "end"')
-    level, page, values, seen = 1, '', {}, {}
+    level, page, values, seen, tones = 1, '', {}, {}, {}
     for n, line in enumerate(lines[1:-1], 2):
         if not line:
             continue
@@ -416,6 +441,11 @@ def check_theme(tid, files, reader, before=None):
         elif 'rule' in m.re.groupindex:
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
                 bad.append(f"line {n}: the firmware's reader takes no rule from {line!r}")
+        elif 'tone' in m.re.groupindex:  # one of the theme's own accents: a line each, told apart by name
+            colour, name = line.split(' ', 2)[1:]
+            if name in tones:
+                bad.append(f'line {n}: accent {name} again')
+            tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
             key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing')
                    or line.startswith('home mark ') else words[0])
@@ -481,6 +511,18 @@ def check_theme(tid, files, reader, before=None):
         bad.append("the firmware's reader refuses theme.txt")
     elif got != want:
         bad.append(f"the firmware's reader takes accent, page and battery as {got}, not {want}")
+    if tones or 'corners' in values:
+        own = reader.accents(data)
+        corners = tuple(map(int, values['corners'].split())) if 'corners' in values else (0, 0, 0)
+        if own is None:
+            bad.append("the firmware checked against reads no `accent #rrggbb NAME` or `corners` line: these need a "
+                       "q2-pod that has a theme's own accents (--firmware PATH)")
+        elif own[0] != list(tones.items()):
+            bad.append(f"the firmware's reader lists the theme's own accents as {[name for name, _ in own[0]]}, not "
+                       f'{list(tones)}: 16 at most, each name 15 bytes at most')
+        elif own[1] != corners:
+            bad.append(f"the firmware's reader takes no corners from 'corners {values['corners']}': R is 2 to 32, "
+                       'X 0 to 32 and Y 0 to 8')
     warn = []  # what the Q2 draws badly but takes: it does not change the exit status
     if 'color select-text' in values and 'color select' in values:
         ink, row = values['color select-text'], values['color select']
@@ -527,6 +569,8 @@ def check_all(themes, listing, reader, before=None):
                 bad.append(f'{other} needs a pair {tid} line and the opposite light or dark page colour')
             elif (setting(data, 'base') or '').lower() != (setting(partner, 'base') or '').lower():
                 bad.append(f'a pair shares one base with {other}')
+            elif own_accents(data) != own_accents(partner):
+                bad.append(f"a pair lists the same accents as {other}, by name and in order: one pick is both halves'")
         row = rows.get(tid)
         if row is None:
             bad.append('no line in themes.list')
@@ -602,6 +646,12 @@ def selftest(reader):
                 night.replace(b'compact', b'modern'), night.replace(b'pair paper', b'pair ../paper')):
         assert pair_problems(bad)
     assert problems({'theme.txt': day}) and problems({'theme.txt': adding(b'pair paper')})
+    tones = b'\naccent #336699 Blue\naccent #883344 Wine\nend\n'
+    day, night = day.replace(b'\nend\n', tones), night.replace(b'\nend\n', tones.replace(b'883344', b'aa3355'))
+    assert not pair_problems(night)  # a pair's halves list the same names, each with its own colours
+    for bad in (night.replace(b'Wine', b'Rose'), night.replace(b'\naccent #aa3355 Wine', b''),
+                night.replace(b'accent #336699 Blue\naccent #aa3355 Wine', b'accent #aa3355 Wine\naccent #336699 Blue')):
+        assert any('lists the same accents' in p for p in pair_problems(bad)), pair_problems(bad)
 
     def level(n):
         return listing.replace('1  1', f'1  {n}')
@@ -657,6 +707,11 @@ def selftest(reader):
               ({'theme.txt': adding(b'icon mono')}, listing),
               ({'theme.txt': adding(b'icon color')}, listing),
               ({'theme.txt': adding(b'icon #A0b1C2')}, listing),
+              ({'theme.txt': adding(b'accent #5a96de Blue\naccent #D65152 Deep Red')}, listing),
+              ({'theme.txt': adding(b'accent #5a96de ' + b'N'*15)}, listing),
+              ({'theme.txt': adding(b'\n'.join(b'accent #5a96de Tone %d' % i for i in range(16)))}, listing),
+              ({'theme.txt': adding(b'corners 8 8 2')}, listing),
+              ({'theme.txt': adding(b'corners 32 0 8')}, listing),
               ({'theme.txt': fading.replace(b'fade 120', b'fade 120\ngrow 16')}, level(2))]
     for files, text in passes:
         assert problems(files, text) == [], problems(files, text)
@@ -708,6 +763,17 @@ def selftest(reader):
         ({'theme.txt': adding(b'home mark dot\nhome mark none')}, listing, 'paper', 'home mark again'),
         ({'theme.txt': adding(b'icon #fff')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'icon mono\nicon color')}, listing, 'paper', 'icon again'),
+        ({'theme.txt': adding(b'accent #5a96de Blue\naccent #d65152 Blue')}, listing, 'paper', 'accent Blue again'),
+        ({'theme.txt': adding(b'accent #5a96de ' + b'N'*16)}, listing, 'paper', "lists the theme's own accents"),
+        ({'theme.txt': adding(b'\n'.join(b'accent #5a96de Tone %d' % i for i in range(17)))}, listing, 'paper',
+         "lists the theme's own accents"),
+        ({'theme.txt': adding(b'accent #5a96de  Blue')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'accent #5a96d Blue')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'corners 1 8 2')}, listing, 'paper', 'takes no corners'),
+        ({'theme.txt': adding(b'corners 8 33 2')}, listing, 'paper', 'takes no corners'),
+        ({'theme.txt': adding(b'corners 8 8 9')}, listing, 'paper', 'takes no corners'),
+        ({'theme.txt': adding(b'corners 8 8')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'corners 8 8 2\ncorners 9 9 2')}, listing, 'paper', 'corners again'),
         ({'theme.txt': adding(b'clock on\nclock off')}, listing, 'paper', 'clock again'),
         ({'theme.txt': adding(b'homeart 10 jgj')}, listing, 'paper', 'artNN.jpg'),
         ({'theme.txt': adding(b'font regular serif.ttf')}, listing, 'paper', 'regular.ttf or bold.ttf'),
