@@ -1,0 +1,55 @@
+Q2 Pod Neo: a modified version of TeX Gyre Heros Bold
+======================================================
+
+regular.ttf in this folder is a Modified Version of TeX Gyre Heros Bold (version 2.004), made from
+texgyreheros-bold.otf with fontTools:
+
+- cut to what it has of U+0020-U+052F, U+1EA0-U+1EF9 and U+2000-U+21FF: part of its Latin, including
+  Vietnamese's letters with tone marks, part of its Greek, and its punctuation;
+- its layout features and its hints removed;
+- its outlines converted from cubic to quadratic curves (TrueType), to within one font unit, as the
+  Q2 reads only TrueType outlines. No metric of the original's is changed;
+- renamed Q2 Pod Neo, in the name table, as GUST asks of derived fonts. Its copyright and trademark
+  notices (name IDs 0 and 7) are kept, and its description (name ID 10) says it is modified and
+  where the original is.
+
+The Q2 Pod themes project maintains this version: the authors of TeX Gyre Heros and GUST do not
+support it, and questions about it go to https://github.com/DiamondBond/q2-pod-themes, not to them.
+
+The original, with the whole TeX Gyre Heros family and its manifest:
+https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros
+Copyright (c) 2006, 2009 B. Jackowski and J. M. Nowacki (on behalf of TeX Users Groups)
+
+Both are under the GUST Font License, below: the LaTeX Project Public License 1.3c or later
+(https://www.latex-project.org/lppl/) with GUST's request about names.
+
+% This is a preliminary version (2006-09-30), barring acceptance from
+% the LaTeX Project Team and other feedback, of the GUST Font License.
+% (GUST is the Polish TeX Users Group, http://www.gust.org.pl)
+%
+% For the most recent version of this license see
+% http://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+% or
+% http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+%
+% This work may be distributed and/or modified under the conditions
+% of the LaTeX Project Public License, either version 1.3c of this
+% license or (at your option) any later version.
+% 
+% Please also observe the following clause:
+% 1) it is requested, but not legally required, that derived works be
+%    distributed only after changing the names of the fonts comprising this
+%    work and given in an accompanying "manifest", and that the
+%    files comprising the Work, as listed in the manifest, also be given
+%    new names. Any exceptions to this request are also given in the
+%    manifest.
+%    
+%    We recommend the manifest be given in a separate file named
+%    MANIFEST-<fontid>.txt, where <fontid> is some unique identification
+%    of the font family. If a separate "readme" file accompanies the Work, 
+%    we recommend a name of the form README-<fontid>.txt.
+%
+% The latest version of the LaTeX Project Public License is in
+% http://www.latex-project.org/lppl.txt and version 1.3c or later
+% is part of all distributions of LaTeX version 2006/05/20 or later.
+

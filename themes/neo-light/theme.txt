@@ -1,0 +1,44 @@
+q2theme 1
+name Neo Light
+version 1
+author Q2 Pod
+base compact
+pair neo
+home split
+home mark chevron #ffffff
+icon mono
+clock on
+corners 8 8 2
+accent #428ad6
+accent #428ad6 Blue
+accent #d63839 Red
+accent #c9a816 Yellow
+accent #39ae63 Green
+accent #31a6a5 Teal
+accent #9c59ce Purple
+accent #d64a8a Pink
+accent #d96826 Orange
+accent #b08b57 Desert
+accent #768f3f Olive
+accent #5b8fa8 Glacier
+accent #3e54a3 Deep Blue
+accent #9e324b Burgundy
+color bg #ffffff
+color text #141414
+color muted #5a5c62
+color bar #ffffff
+color bar-text #141414
+color line #e6e7ef
+page home_page
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_rockbox 24
+font btn_stream 24
+font btn_settings 24
+page playing_page
+font scrlabel_title 24
+move label_ipod_quality 194 108
+font label_ipod_album 18
+end

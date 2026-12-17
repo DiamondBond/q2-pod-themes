@@ -10,3 +10,5 @@ dial          1  4  Dial
 dial-ink      1  4  Dial Ink
 terminus      3  4  Terminus
 oled          3  3  OLED
+neo           1  4  Neo
+neo-light     1  4  Neo Light

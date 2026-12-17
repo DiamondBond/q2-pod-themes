@@ -24,10 +24,14 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/dial-ink.png" width="380" alt="Dial Ink: Home and Now Playing"> | Dial Ink | 4 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
 | <img src="screenshots/terminus.png" width="380" alt="Terminus Home and Now Playing"> | Terminus | 4 | Q2 Pod, with pixel lettering based on Terminus Font |
 | <img src="screenshots/oled.png" width="380" alt="OLED Home and Now Playing"> | OLED | 3 | Q2 Pod, with typography inspired by [q2-coda](https://github.com/312-dev/q2-coda/blob/main/docs/oled-design.md) |
+| <img src="screenshots/neo.png" width="380" alt="Neo: Home and Now Playing"> | Neo | 4 | The look of jackngzx's [Q2 Neo](https://github.com/jackngzx/q2-neo) |
+| <img src="screenshots/neo-light.png" width="380" alt="Neo Light: Home and Now Playing"> | Neo Light | 4 | Neo's light half |
 
 Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Display → Appearance → Now Playing → Left**. The quality line shows the audio details the player can read from the track.
 
 OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, including when Light Mode is on or set to Auto. Your custom boot logo still takes priority.
+
+Neo and Neo Light are a pair: **Display → Appearance → Light Mode** switches between them. They bring thirteen accents of their own, which **Display → Appearance → Accent** lists by name, and a rounded selection, which picking either turns on. Both are made for Q2 Pod 2.0.5 and later: an older one shows them in blue only, with the base's square selection.
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Display → Appearance → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
