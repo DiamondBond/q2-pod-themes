@@ -37,7 +37,11 @@ Terminus and OLED put the song details on the left and the cover on the right. F
 
 OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, including when Light Mode is on or set to Auto. Your custom boot logo still takes priority.
 
-Neo and Neo Light are a pair: **Display → Appearance → Light Mode** switches between them. They bring thirteen accents of their own, which **Display → Appearance → Accent** lists by name, and a rounded selection, which picking either turns on. Both are made for Q2 Pod 2.0.5 and later: an older one shows them in blue only, with the base's square selection.
+Install both **Neo** and **Neo Light** to switch between them with **Display → Appearance → Light Mode**. On Q2 Pod 2.0.5 and later, either theme turns on rounded selections and adds thirteen colours to **Accent**. Earlier versions use blue and square corners.
+
+Choose **Display → Appearance → Now Playing → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read. Version 2 gives this line more room in both themes.
+
+The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Display → Appearance → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
