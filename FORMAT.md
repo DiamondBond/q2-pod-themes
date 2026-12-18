@@ -1,6 +1,6 @@
 # The theme format
 
-A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and six pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
+A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and nine pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
 
 `theme.txt` is Q2 Pod's card theme format, `q2theme 1`, the format of Q2 Theme Studio's `/Q2Pod/theme.txt`, with the lines below. A theme from this repo works as that file too, for the lines the firmware reads there.
 
@@ -14,7 +14,7 @@ The id is the folder's name. It is lower-case ASCII letters and digits, in words
 |---|---|---|
 | `theme.txt` | 1 | The lines [below](#themetxt). Required. |
 | `regular.ttf`, `bold.ttf` | 3 | The fonts: [Level 3](#level-3). |
-| `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png` | 4 | The pictures: [Level 4](#level-4). |
+| `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png`, `mask.png`, `overlay.png`, `marks.png` | 4 | The pictures: [Level 4](#level-4). |
 | `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
 Every file but `theme.txt` is optional. The folder holds at most 8 files: the App Store refuses a zip of more. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
@@ -208,9 +208,12 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 | `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under the widgets on the art page. It may have alpha. Use `playing slide` to keep part of it on every page. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 | `select2.png` | `select.png`'s size, at most 65,536 bytes | `select.png` without its mark, drawn in its place in a blink's off half: [Motion](#motion). |
+| `mask.png` | At most 256 x 256, RGBA | The alpha channel gives the album cover its shape. |
+| `overlay.png` | At most 256 x 256 | A stationary picture centred over the cover. |
+| `marks.png` | Eight square cells in one row, up to 48 px each and 65,536 bytes total | More, More pressed, favourite, unfavourited, in order, shuffle, repeat and repeat one. |
 | `motion.png` | At most 256 x 128, RGBA, at most 65,536 bytes | Now Playing's moving parts, in square frames: [Motion](#motion). |
 
-Each picture is a PNG of at most 131,072 bytes (65,536 for `select2.png` and `motion.png`), 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
+Each picture is a PNG of at most 131,072 bytes (65,536 for `select2.png`, `motion.png` and `marks.png`), 8 bits a channel, RGB or RGBA, not interlaced. A palette (indexed) PNG is refused. The firmware decodes a picture with stb_image, and `tools/check.py` decodes each picture with it. `tools/check.py` enforces each size above.
 
 #### The selection tile
 
@@ -228,8 +231,10 @@ These lines move a theme's pictures and its selection. A firmware without them s
 | Line | Level | What it does |
 |---|---|---|
 | `playing slide X Y W H` | 4 | A rectangle inside `playing.png`, measured in pixels from its top left, with positive width and height. It slides with the art page, along with any frame whose top left falls inside it. The rest of the picture stays in place on every page. |
+| `cover spin [MS]` | 4 | Rotate the cover by two degrees per step during playback. Each step takes 25 to 400 ms, with a default of 33 ms. |
 | `motion cell N` | 4 | The side of `motion.png`'s square frames: 8 to 48 px. |
 | `motion R loop N X Y [X Y]` | 4 | Row R of `motion.png` (0 to 3, from the top): its first N frames from the left (2 to 16), drawn over `playing.png` with the frame's top left at X, Y in `playing.png`'s pixels, and at a second X, Y if given. While a song plays the row steps a frame each 80 ms, round and round. On Pause it stops on the frame it is on. |
+| `motion R state 2 X Y [X Y]` | 4 | Show the second frame during playback and the first while paused or stopped. |
 | `motion R once N X Y [X Y]` | 4 | As `loop`, but N is 2 to 9 and frame 0 is the row at rest. The `once` rows take turns, in row order: while a song plays, one starts each second, shows frames 1 to N-1 for 120 ms each, then rests on frame 0. On Pause a run that has started finishes, and no new one starts. |
 | `blink MS` | 4 | The selection tile blinks: `select2.png` in place of `select.png` every other MS, 200 to 2000. It stays `select.png` while the wheel turns or a key is pressed and for MS after, and from 15 s after the last one. |
 | `fade MS` | 2 | At each wheel step, the selected row's text fades from its colour to `color select-text` in MS, 40 to 200, and the row it left fades back. |

@@ -49,9 +49,10 @@ LINES = [
     (1, r'clock (?:off|on)'),
     (1, r'boot dark'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
+    (4, rf'cover spin(?: {NUMBER})?'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
     (4, rf'motion cell {NUMBER}'),
-    (4, rf'motion [0-3] (?:loop|once) {NUMBER}(?: {NUMBER} {NUMBER}){{1,2}}'),
+    (4, rf'motion [0-3] (?:loop|once|state) {NUMBER}(?: {NUMBER} {NUMBER}){{1,2}}'),
     (4, rf'blink {NUMBER}'),
     (2, rf'fade {NUMBER}'),
     (2, rf'grow {NUMBER}'),
@@ -69,12 +70,12 @@ GONE = [
                       '(FORMAT.md, Level 4)'),
     (r'caps(?: |$)(?!(?:bar|home)$)', 'caps is `caps bar` or `caps home`, a line each (FORMAT.md, Level 1)'),
 ]
-FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'bar.png', 'select.png', 'select2.png', 'playing.png', 'motion.png',
-         'backdrop.png', 'LICENSE.txt')
-PICTURES = ('bar.png', 'select.png', 'select2.png', 'playing.png', 'motion.png', 'backdrop.png')
+PICTURES = ('bar.png', 'select.png', 'select2.png', 'playing.png', 'motion.png', 'backdrop.png',
+            'mask.png', 'overlay.png', 'marks.png')
+FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'LICENSE.txt', *PICTURES)
 BAR = {'minimal': 30, 'modern': 30, 'compact': 26}  # the status bar's height (assets/themes/*/theme.xml, tools/ipod.py)
 FILE_MAX = 131072  # a font, a picture
-SMALL_MAX = 65536  # motion.png, select2.png: CT_SMALL_MAX, patch/navigation.h
+SMALL_MAX = 65536  # motion.png, select2.png, marks.png: CT_SMALL_MAX, patch/navigation.h
 FOLDER_MAX = 8  # TH_FILES, patch/netupdate.c
 LICENSE_MAX = 32768
 UNPACK_MAX = 1 << 20  # the most a theme's zip unpacks to: TH_UNPACK_MAX, patch/netupdate.c
@@ -276,7 +277,7 @@ def check_font(name, data, reader):
 
 
 def check_picture(name, data, base):
-    cap = SMALL_MAX if name in ('motion.png', 'select2.png') else FILE_MAX
+    cap = SMALL_MAX if name in ('motion.png', 'select2.png', 'marks.png') else FILE_MAX
     if len(data) > cap:
         return [f'{name} is {len(data)} bytes, over {cap:,}']
     if data[:8] != PNG_SIGNATURE or data[12:16] != b'IHDR' or len(data) < 33:
@@ -299,6 +300,12 @@ def check_picture(name, data, base):
         want, ok = f'3 to 128 wide and 3 to {high} high on {base or "its base"}', 3 <= w <= 128 and 3 <= h <= high
     elif name == 'playing.png':
         want, ok = 'at most 375 x 294', 0 < w <= 375 and 0 < h <= 294
+    elif name in ('mask.png', 'overlay.png'):
+        want, ok = 'at most 256 x 256', 0 < w <= 256 and 0 < h <= 256
+        if name == 'mask.png' and colour != 6:
+            bad.append('needs an RGBA alpha mask')
+    elif name == 'marks.png':
+        want, ok = 'eight square cells up to 48 px each', w == 8*h and 0 < h <= 48
     elif name == 'motion.png':
         want, ok = 'RGBA, at most 256 x 128', colour == 6 and 0 < w <= 256 and 0 < h <= 128
     else:
@@ -334,7 +341,7 @@ def check_motion(values, files):
     if cell is not None and not 8 <= cell <= 48:
         bad.append(f'motion cell {cell} is not 8 to 48')
     for key, (mode, n, *_) in rows.items():
-        most = 9 if mode == 'once' else 16
+        most = {'once': 9, 'loop': 16, 'state': 2}[mode]
         if not 2 <= int(n) <= most:
             bad.append(f'{key} {mode} has {n} frames, not 2 to {most}')
     if (motion is not None or cell is not None or rows) and (motion is None or cell is None or not rows):
@@ -342,6 +349,8 @@ def check_motion(values, files):
     if motion is not None and playing is None:
         bad.append('motion.png without playing.png: its frames are drawn over it')
     size, under = png_size(motion or b''), png_size(playing or b'')
+    if 'cover spin' in values and not 25 <= int(values['cover spin']) <= 400:
+        bad.append('cover spin needs 25 to 400 ms')
     if 'playing slide' in values:
         x, y, w, h = map(int, values['playing slide'].split())
         if playing is None:
@@ -447,8 +456,10 @@ def check_theme(tid, files, reader, before=None):
                 bad.append(f'line {n}: accent {name} again')
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
-            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing')
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing', 'cover')
                    or line.startswith('home mark ') else words[0])
+            if line == 'cover spin':
+                line += ' 33'  # firmware default
             if key in seen:
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
@@ -690,6 +701,9 @@ def selftest(reader):
               ({'theme.txt': paper.replace(b'compact', b'modern'), 'bar.png': make_png(375, 30),
                 'select.png': make_png(30, 64)}, level(4)),  # modern's tile may be as high as 64
               (moving, level(4)),
+              (motion(b'motion cell 22\nmotion 0 state 2 0 0\ncover spin 53'), level(4)),
+              ({'theme.txt': adding(b'cover spin'), 'marks.png': make_png(384, 48),
+                'mask.png': make_png(256, 256), 'overlay.png': make_png(192, 180)}, level(4)),
               ({'theme.txt': adding(b'playing slide 374 293 1 1'), **pictures}, level(4)),
               (motion(b'motion cell 8\nmotion 0 once 9 0 0\nmotion 3 loop 16 367 286 0 0',
                       {'motion.png': make_png(128, 32)}),
@@ -835,6 +849,12 @@ def selftest(reader):
         ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
         ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
         ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
+        ({'theme.txt': adding(b'cover spin 24')}, level(4), 'paper', '25 to 400'),
+        ({'theme.txt': adding(b'cover spin 401')}, level(4), 'paper', '25 to 400'),
+        (motion(b'motion cell 22\nmotion 0 state 3 0 0'), level(4), 'paper', 'state has 3 frames'),
+        ({'theme.txt': paper, 'mask.png': make_png(42, 42, colour=2)}, level(4), 'paper', 'RGBA alpha mask'),
+        ({'theme.txt': paper, 'overlay.png': make_png(257, 42)}, level(4), 'paper', 'at most 256'),
+        ({'theme.txt': paper, 'marks.png': make_png(35, 35)}, level(4), 'paper', 'eight square'),
         # motion: each line's bounds, its partners and the two smaller pictures
         ({'theme.txt': adding(b'playing slide 0 0 375 1')}, level(4), 'paper', 'without playing.png'),
         ({'theme.txt': adding(b'playing slide 0 0 0 1'), **pictures}, level(4), 'paper', 'nonempty rectangle'),
