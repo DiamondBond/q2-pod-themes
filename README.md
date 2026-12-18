@@ -26,6 +26,10 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/oled.png" width="380" alt="OLED Home and Now Playing"> | OLED | 3 | Q2 Pod, with typography inspired by [q2-coda](https://github.com/312-dev/q2-coda/blob/main/docs/oled-design.md) |
 | <img src="screenshots/neo.png" width="380" alt="Neo: Home and Now Playing"> | Neo | 4 | The look of jackngzx's [Q2 Neo](https://github.com/jackngzx/q2-neo) |
 | <img src="screenshots/neo-light.png" width="380" alt="Neo Light: Home and Now Playing"> | Neo Light | 4 | Neo's light half |
+| <img src="screenshots/cd-noir.png" width="380" alt="CD Noir: Home and Now Playing"> | CD Noir | 4 | Dark gunmetal CD player, by wansimon91-eng |
+| <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
+| <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
+| <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
 
 Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Display → Appearance → Now Playing → Left**. The quality line shows the audio details the player can read from the track.
 

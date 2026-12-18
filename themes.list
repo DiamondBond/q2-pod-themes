@@ -12,3 +12,7 @@ terminus      3  4  Terminus
 oled          3  3  OLED
 neo           1  4  Neo
 neo-light     1  4  Neo Light
+cd-noir       1  4  CD Noir
+cd-discman    1  4  CD Discman
+vinyl-strobe  2  4  Vinyl Strobe
+vinyl-light   2  4  Vinyl Light

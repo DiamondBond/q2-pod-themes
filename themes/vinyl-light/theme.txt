@@ -1,0 +1,45 @@
+q2theme 1
+name Vinyl Light
+version 2
+author wansimon91-eng
+base minimal
+pair vinyl-strobe
+home split
+home mark dot #C45520
+caps home
+clock on
+accent #C45520
+color bg #F0EDE5
+color text #1E1F22
+color muted #6B6862
+color select #E4DFD4
+color select-text #1E1F22
+color bar #F0EDE5
+color bar-text #1E1F22
+color line #D5D0C5
+battery inside
+icon mono
+cover spin 53
+playing slide 0 4 375 236
+page playing_page
+move img_cover 64 28
+size img_cover 102 102
+move label_ipod_pos 236 0
+size label_ipod_pos 67 40
+font label_ipod_pos 15
+move scrlabel_title 236 30
+size scrlabel_title 124 30
+font scrlabel_title 22
+move scrlabel_artist 236 65
+size scrlabel_artist 124 22
+font scrlabel_artist 15
+move label_ipod_album 236 91
+size label_ipod_album 124 20
+font label_ipod_album 13
+move label_ipod_quality 236 115
+size label_ipod_quality 124 18
+font label_ipod_quality 11
+move img_playmode 230 142
+move img_fav 294 142
+hide slide_indicator1
+end

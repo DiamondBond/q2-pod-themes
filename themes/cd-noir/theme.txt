@@ -1,0 +1,40 @@
+q2theme 1
+name CD Noir
+version 1
+author wansimon91-eng
+base minimal
+pair cd-discman
+home split
+home mark dot #ECEAE0
+caps home
+clock on
+boot dark
+accent #B8BEC8
+color bg #1F2227
+color text #F2F3F5
+color muted #9EA4AE
+color bar #1F2227
+color bar-text #F2F3F5
+color line #2E333B
+battery inside
+icon mono
+cover spin 53
+playing slide 0 30 375 218
+motion cell 16
+motion 0 state 2 343 216
+page playing_page
+move img_cover 21 12
+size img_cover 160 160
+move scrlabel_title 207 44
+size scrlabel_title 142 26
+font scrlabel_title 21
+move scrlabel_artist 207 72
+size scrlabel_artist 142 20
+font scrlabel_artist 15
+move label_ipod_album 207 95
+size label_ipod_album 142 19
+font label_ipod_album 14
+move img_playmode 220 128
+move img_fav 285 128
+hide slide_indicator1
+end
