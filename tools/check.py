@@ -152,7 +152,7 @@ class Reader:
 
     def valid(self, tid):
         """Whether the firmware's valid_id (patch/addon.c) takes tid as a folder's name: lower-case letters, digits and
-        hyphens, 15 bytes at most, none of its own card folders (CARD_RESERVED, patch/peq.h)."""
+        hyphens, 15 bytes at most, excluding reserved names (CARD_RESERVED, patch/peq.h)."""
         return bool(self._valid(tid.encode()))
 
     def pair(self, data):
@@ -419,7 +419,7 @@ def check_theme(tid, files, reader, before=None):
     if len(tid.encode()) > 15:
         bad.append(f'{tid!r} is {len(tid.encode())} bytes, over 15')
     if not bad and not reader.valid(tid):
-        bad.append(f"the firmware's valid_id refuses {tid!r}: one of its own card folders (CARD_RESERVED, patch/peq.h)")
+        bad.append(f"the firmware's valid_id refuses {tid!r}, a reserved name (CARD_RESERVED, patch/peq.h)")
     data = files.get('theme.txt')
     if data is None:
         return bad + ['no theme.txt'], {}

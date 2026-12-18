@@ -6,7 +6,9 @@ A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the ca
 
 ## The id
 
-The id is the folder's name. It is lower-case ASCII letters and digits, in words joined by single hyphens, at most 15 bytes: `paper`, `neon-night`, `big-type`. It is none of the firmware's own card folders (`CARD_RESERVED` in its `patch/peq.h`): `coverflow`, `downpic`, `photos`, `q2`, `sldp`, `tidal`. It names the theme's folder on the card and its zip, `<id>.zip`.
+The id names the theme's folder on the card and its zip, `<id>.zip`. Use up to 15 bytes of lower-case ASCII letters and digits, in words joined by single hyphens. Examples include `paper`, `neon-night` and `big-type`.
+
+The firmware reserves `coverflow`, `downpic`, `q2`, `sldp` and `tidal` for card folders and `art-file`, `bt`, `log`, `player`, `playing` and `scan-file` for temporary files (see `CARD_RESERVED` in `patch/peq.h`). Avoid `photos` for compatibility with older firmware.
 
 ## The folder
 
