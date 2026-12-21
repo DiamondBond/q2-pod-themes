@@ -1,10 +1,11 @@
 q2theme 1
 name Terrace
-version 1
+version 2
 author Q2 Pod
 base compact
 boot dark
 home full
+home mark prompt
 list mark none
 backdrop menus
 clock off

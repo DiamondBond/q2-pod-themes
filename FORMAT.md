@@ -59,6 +59,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
 | `playing lock left`, `playing lock centred` | On Q2 Pod 2.0.7 and later, keep Now Playing in this layout while the theme is active. The user's saved layout stays intact. The status bar, button fade and background remain adjustable where available. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
+| `home mark prompt` | Draw a 10 × 16 px `>` in the selected text colour on the left of Home’s main menu. It replaces `select.png` there alone. Submenus and other lists keep their usual selection. Earlier builds skip this line. |
 | `list mark none` | Hide the right-hand arrows on Home and in lists. Leave out `home mark` to let `select.png` mark the current row on Home too. Older firmware keeps the arrows. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |
 | `boot dark` | Use the dark built-in startup logo while this theme is selected, even during Light Mode or Auto. A custom logo takes priority. Q2 Pod 2.0.5 and later read this line. |

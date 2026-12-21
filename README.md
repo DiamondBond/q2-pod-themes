@@ -44,7 +44,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/ivy.png" width="380" alt="Ivy Home and Now Playing"> | Ivy | 4 | Pale frames, brick and ivy |
 | <img src="screenshots/garden.png" width="380" alt="Garden Home and Now Playing"> | Garden | 4 | Garden wall and a small pastel level meter |
 
-**Summer through Garden** use a single `>` to mark the selected row. The wallpaper appears on Home, Library and System. Song lists, folders and lyrics have a solid background. These themes use [Q2 Pod's menu background and list arrow options](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca). Earlier builds show arrows and put the wallpaper behind longer lists too.
+**Summer through Garden** use a single `>` to mark the selected row. Version 2 uses [a taller arrow on Home](https://github.com/DiamondBond/q2-pod/commit/d4e1ce2a0ac85d2a061b3514ec95c9c928d6b5b2) and keeps the original size in other menus. Older firmware keeps the smaller arrow on Home too. The wallpaper appears on Home, Library and System. Song lists, folders and lyrics have a solid background. Builds before [Q2 Pod's menu background and list arrow options](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca) show right-hand arrows and put the wallpaper behind longer lists too.
 
 For the layout shown here, set **Appearance → Home Screen → Layout** to **Full**. The Q2 remembers the layout for each theme. The screenshots come from QEMU, where playback time stays at zero and audio details are unavailable.
 
