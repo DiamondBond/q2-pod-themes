@@ -38,7 +38,7 @@ It skips a line it doesn't know, and a line it knows written another way (a tab,
 
 ## Levels
 
-A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color`, `fade` and `grow` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files, and the `motion` and `blink` lines that move them). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
+A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color`, `switch stock`, `fade` and `grow` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files, and the `motion` and `blink` lines that move them). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
 
 ### Level 1
 
@@ -182,6 +182,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
+| `switch stock` | Keep the switch's usual knob and track colours on the selected row. Each half of a pair can choose separately. Older firmware skips this line. |
 | `color bar #rrggbb` | The status bar. |
 | `color bar-text #rrggbb` | The status bar's text and icons. |
 | `color line #rrggbb` | The separators. |
@@ -257,7 +258,7 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  4  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2 or a `fade` or `grow` line; 3, a `.ttf` file; 4, a `.png` file or a `motion` or `blink` line. An id is listed once. The list holds at most 32 themes.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2 or a `switch stock`, `fade` or `grow` line; 3, a `.ttf` file; 4, a `.png` file or a `motion` or `blink` line. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
