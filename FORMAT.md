@@ -59,6 +59,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
 | `playing lock left`, `playing lock centred` | On Q2 Pod 2.0.7 and later, keep Now Playing in this layout while the theme is active. The user's saved layout stays intact. The status bar, button fade and background remain adjustable where available. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
+| `list mark none` | Hide the right-hand arrows on Home and in lists. Leave out `home mark` to let `select.png` mark the current row on Home too. Older firmware keeps the arrows. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |
 | `boot dark` | Use the dark built-in startup logo while this theme is selected, even during Light Mode or Auto. A custom logo takes priority. Q2 Pod 2.0.5 and later read this line. |
 | `clock on`, `clock off` | Time in Title, chosen with the theme: on, the status bar shows the time; off, it names the page in front. |
@@ -257,6 +258,13 @@ The firmware draws `select.png` with stock's nine-patch: the tile is cut in thir
 - Make the tile as wide as three of its widest corner, so each outer third holds what its corner needs, and fill the rest of a third with the colour the middle has beside it.
 - Make the tile no taller than the shortest row it is drawn on, which is why a `compact` tile is at most 32 px high: its corners are then the same on every row. On a row shorter than the tile, the corners shrink to a third of the row.
 - A mark in the middle third, such as a pointer or a `>`, grows with the row: the middle of a tile 32 px high is stretched 2.7 times on a Songs row of 52 px. A mark that must keep its size on rows of every height can't be drawn.
+
+#### Menu backgrounds
+
+Add `backdrop menus` to show `backdrop.png` only on Home, the Library menu and System.
+Songs, folders and other lists keep the page colour. Now Playing still draws `playing.png`.
+Use a build with [menu background support](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca).
+Earlier builds ignore the line and show the picture behind all lists.
 
 #### Motion
 

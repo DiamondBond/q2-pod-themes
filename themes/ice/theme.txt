@@ -1,0 +1,68 @@
+q2theme 1
+name Ice
+version 1
+author Q2 Pod
+base compact
+home full
+list mark none
+backdrop menus
+clock off
+battery percent
+icon mono
+playing lock left
+playing slide 0 40 375 186
+accent #145ec7
+color bg #ffffff
+color text #23292f
+color muted #4e5c70
+color select #ffffff
+color select-text #003f9c
+color bar #ffffff
+color bar-text #172730
+color line #ffffff
+page home_page
+font btn_playing 19
+font btn_localmusic 19
+font btn_coverflow 19
+font btn_folder 19
+font btn_rockbox 19
+font btn_pinned 19
+font btn_stream 19
+font btn_settings 19
+page playing_page
+move img_cover 232 47
+size img_cover 128 128
+move label_ipod_pos 104 9
+size label_ipod_pos 141 28
+font label_ipod_pos 14
+color label_ipod_pos #23292f
+move scrlabel_title 30 8
+size scrlabel_title 194 28
+font scrlabel_title 21
+color scrlabel_title #23292f
+move scrlabel_artist 30 39
+size scrlabel_artist 194 24
+font scrlabel_artist 19
+color scrlabel_artist #075fc6
+move label_ipod_album 30 64
+size label_ipod_album 194 24
+font label_ipod_album 18
+color label_ipod_album #23292f
+move label_ipod_quality 30 96
+size label_ipod_quality 198 22
+font label_ipod_quality 15
+color label_ipod_quality #075fc6
+move img_playmode 124 124
+move img_fav 174 124
+hide slide_indicator1
+move label_playtime 35 246
+size label_playtime 58 26
+font label_playtime 15
+color label_playtime #172730
+move label_ipod_remain 276 246
+size label_ipod_remain 64 26
+font label_ipod_remain 15
+color label_ipod_remain #172730
+move slider_play 96 246
+size slider_play 177 26
+end

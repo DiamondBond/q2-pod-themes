@@ -1,0 +1,69 @@
+q2theme 1
+name Ivy
+version 1
+author Q2 Pod
+base compact
+boot dark
+home full
+list mark none
+backdrop menus
+clock on
+battery percent
+icon mono
+playing lock left
+playing slide 0 40 375 186
+accent #966143
+color bg #1b2c26
+color text #f1eceb
+color muted #c5cec5
+color select #1b2c26
+color select-text #ffc5a2
+color bar #1b2c26
+color bar-text #f1eceb
+color line #1b2c26
+page home_page
+font btn_playing 20
+font btn_localmusic 20
+font btn_coverflow 20
+font btn_folder 20
+font btn_rockbox 20
+font btn_pinned 20
+font btn_stream 20
+font btn_settings 20
+page playing_page
+move img_cover 232 48
+size img_cover 128 128
+move label_ipod_pos 31 9
+size label_ipod_pos 211 28
+font label_ipod_pos 15
+color label_ipod_pos #172730
+move scrlabel_title 30 8
+size scrlabel_title 194 28
+font scrlabel_title 23
+color scrlabel_title #f1eceb
+move scrlabel_artist 30 39
+size scrlabel_artist 194 24
+font scrlabel_artist 20
+color scrlabel_artist #d89f80
+move label_ipod_album 30 64
+size label_ipod_album 194 24
+font label_ipod_album 18
+color label_ipod_album #f1eceb
+move label_ipod_quality 30 96
+size label_ipod_quality 198 22
+font label_ipod_quality 16
+color label_ipod_quality #d89f80
+move img_playmode 124 124
+move img_fav 174 124
+hide slide_indicator1
+move label_playtime 35 246
+size label_playtime 58 26
+font label_playtime 15
+color label_playtime #f1eceb
+move label_ipod_remain 276 246
+size label_ipod_remain 64 26
+font label_ipod_remain 15
+color label_ipod_remain #f1eceb
+move slider_play 96 246
+size slider_play 177 26
+end

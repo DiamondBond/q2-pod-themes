@@ -32,6 +32,21 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
+| <img src="screenshots/summer.png" width="380" alt="Summer Home and Now Playing"> | Summer | 4 | Sage title bar, clay player and a miniature ASCII Q2 |
+| <img src="screenshots/cumulus.png" width="380" alt="Cumulus Home and Now Playing"> | Cumulus | 4 | Clouds and roses beside a pine-green terminal |
+| <img src="screenshots/shore.png" width="380" alt="Shore Home and Now Playing"> | Shore | 4 | Warm grey desktop with six muted colour swatches |
+| <img src="screenshots/cirrus.png" width="380" alt="Cirrus Home and Now Playing"> | Cirrus | 4 | Open sky and cyan text on blue charcoal |
+| <img src="screenshots/ice.png" width="380" alt="Ice Home and Now Playing"> | Ice | 4 | A tiny nested terminal on a powder-blue desktop |
+| <img src="screenshots/foam.png" width="380" alt="Foam Home and Now Playing"> | Foam | 4 | Slate title bar and a breaking wave |
+| <img src="screenshots/rose.png" width="380" alt="Rose Home and Now Playing"> | Rose | 4 | Rose-coloured prompt on a white terminal |
+| <img src="screenshots/pond.png" width="380" alt="Pond Home and Now Playing"> | Pond | 4 | A pink desktop with a black terminal |
+| <img src="screenshots/terrace.png" width="380" alt="Terrace Home and Now Playing"> | Terrace | 4 | Sand-coloured window over a tiled café roof |
+| <img src="screenshots/ivy.png" width="380" alt="Ivy Home and Now Playing"> | Ivy | 4 | Pale frames, brick and ivy |
+| <img src="screenshots/garden.png" width="380" alt="Garden Home and Now Playing"> | Garden | 4 | Garden wall and a small pastel level meter |
+
+**Summer through Garden** use a single `>` to mark the selected row. The wallpaper appears on Home, Library and System. Song lists, folders and lyrics have a solid background. These themes use [Q2 Pod's menu background and list arrow options](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca). Earlier builds show arrows and put the wallpaper behind longer lists too.
+
+For the layout shown here, set **Appearance → Home Screen → Layout** to **Full**. The Q2 remembers the layout for each theme. The screenshots come from QEMU, where playback time stays at zero and audio details are unavailable.
 
 On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 
@@ -49,11 +64,13 @@ OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both
 
 ## Credit
 
+Summer through Garden take their colour palettes and window layouts from the Unix desktop screenshots of [Dylan Araps](https://github.com/dylanaraps/dotfiles). Their wallpapers were generated for the Q2. The player uses your album art.
+
 The first themes are rebuilt from the skins of [Y2 Reborn](https://github.com/SchulzCode/Y2Reborn), the music player for the Innioasis Y2, and keep their names. Their colours come from each skin's `skin.json`, and Y2 Reborn's files are copied where that helps. Y2 Reborn is under the MIT licence: [LICENSES/Y2Reborn-MIT.txt](LICENSES/Y2Reborn-MIT.txt).
 
 ## Licences
 
-[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice and the font licences. Noto, Pixelify Sans, Inter and Q2 Grid use the SIL Open Font License. DejaVu has its own licence. Each theme carries the licences of what it copies in `LICENSE.txt`.
+[LICENSES/](LICENSES) holds Y2 Reborn's MIT notice and the font licences. Noto, Pixelify Sans, Inter, Q2 Grid and Q2 Mono use the SIL Open Font License. Q2 Fixed carries the Hack and Bitstream Vera terms. DejaVu has its own licence. Each theme carries the licences of what it copies in `LICENSE.txt`.
 
 Walkman, Zune, Winamp and Windows XP are trademarks of their owners. These themes are not made or endorsed by them.
 

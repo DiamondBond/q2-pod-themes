@@ -45,12 +45,14 @@ LINES = [
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (1, r'home (?:split|full)'),
     (1, rf'home mark (?:none|(?:dot|chevron)(?: {HEX})?)'),
+    (1, r'list mark none'),
     (1, r'playing lock (?:left|centred)'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'boot dark'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (2, r'switch stock'),
+    (4, r'backdrop menus'),
     (4, rf'cover spin(?: {NUMBER})?'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
     (4, rf'motion cell {NUMBER}'),
@@ -507,6 +509,8 @@ def check_theme(tid, files, reader, before=None):
         bad += check_font(fn, files[fn], reader)
     for fn in pictures:
         bad += check_picture(fn, files[fn], base)
+    if 'backdrop' in values and 'backdrop.png' not in pictures:
+        bad.append('backdrop menus without backdrop.png')
     bad += check_motion(values, files)
     licence = files.get('LICENSE.txt')
     if fonts and licence is None:
@@ -727,6 +731,8 @@ def selftest(reader):
               ({'theme.txt': adding(b'home split\nhome mark dot #1E1C1A')}, listing),
               ({'theme.txt': adding(b'home mark chevron')}, listing),
               ({'theme.txt': adding(b'home mark none')}, listing),
+              ({'theme.txt': adding(b'list mark none')}, listing),
+              ({'theme.txt': adding(b'backdrop menus'), 'backdrop.png': pictures['backdrop.png']}, level(4)),
               ({'theme.txt': adding(b'icon mono')}, listing),
               ({'theme.txt': adding(b'icon color')}, listing),
               ({'theme.txt': adding(b'icon #A0b1C2')}, listing),
@@ -788,6 +794,8 @@ def selftest(reader):
         ({'theme.txt': adding(b'boot auto')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home carousel')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark star')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'list mark none extra')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'backdrop menus')}, level(4), 'paper', 'backdrop menus without backdrop.png'),
         ({'theme.txt': adding(b'home mark none #1E1C1A')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'home mark dot\nhome mark none')}, listing, 'paper', 'home mark again'),
         ({'theme.txt': adding(b'icon #fff')}, listing, 'paper', 'no line FORMAT.md knows'),
