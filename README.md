@@ -5,7 +5,9 @@ Themes for [Q2 Pod](https://github.com/DiamondBond/q2-pod), the firmware for the
 ## Putting a theme on a Q2
 
 1. **Library → App Store → Themes**: install the theme.
-2. **System settings → Display → Appearance → Theme**: pick it by its name. The Q2 restarts in it.
+2. Open **System settings → Appearance → Theme** and choose the theme by name. The Q2 restarts in it.
+
+On Q2 Pod 2.0.6 and earlier, find **Appearance** under **System settings → Display**. Press **Now Playing** to cycle through layouts. **Battery** is on the Appearance page.
 
 The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2Pod/themes/<id>/` on the card is installed too.
 
@@ -31,19 +33,19 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
 
-On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Display → Appearance → Now Playing** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Display → Appearance → Light Mode**.
+On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 
-Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Display → Appearance → Now Playing → Left**. The quality line shows the audio details the player can read from the track.
+Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Appearance → Now Playing → Layout → Left**. The quality line shows the audio details the player can read from the track.
 
 OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, including when Light Mode is on or set to Auto. Your custom boot logo still takes priority.
 
-Install both **Neo** and **Neo Light** to switch between them with **Display → Appearance → Light Mode**. On Q2 Pod 2.0.5 and later, either theme turns on rounded selections and adds thirteen colours to **Accent**. Earlier versions use blue and square corners.
+Install both **Neo** and **Neo Light** to switch between them with **Appearance → Light Mode**. On Q2 Pod 2.0.5 and later, either theme turns on rounded selections and adds thirteen colours to **Accent**. Earlier versions use blue and square corners.
 
-Choose **Display → Appearance → Now Playing → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read. Version 2 gives this line more room in both themes.
+Choose **Appearance → Now Playing → Layout → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read. Version 2 gives this line more room in both themes.
 
 The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
 
-OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Display → Appearance → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
+OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Appearance → Status Bar → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
 ## Credit
 

@@ -44,7 +44,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 
 | Line | What it does |
 |---|---|
-| `name NAME` | The theme's row in System settings → Display → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
+| `name NAME` | The theme's row in System settings → Appearance → Theme and on the App Store's Themes tab. Words with single spaces, at most 24 characters and 27 bytes. |
 | `version N` | A whole number, in digits with no leading zero, at most 7 bytes. It is the same, byte for byte, as the version column of `themes.list`: the App Store shows UPDATE when the installed theme's version differs from the list's. The line, with its line end, lies in the first 510 bytes of the file, as the App Store reads no more of it to tell INSTALLED from UPDATE. |
 | `author NAME` | Who made it, for people and the website. The firmware doesn't read it. |
 | `base minimal`, `base modern`, `base compact` | Required. The built-in look the theme draws on: Minimal, Modern, or `compact`, Classic's 32 px rows with a flat selection and a flat bar. Matched without case. `compact` is not offered in the picker by itself. A theme keeps its base for life: the Q2 loses a picked theme whose update changes it, so `tools/check.py` fails a `version` that differs from the last commit's with another `base`. |
@@ -57,6 +57,7 @@ A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
+| `playing lock left`, `playing lock centred` | On Q2 Pod 2.0.7 and later, keep Now Playing in this layout while the theme is active. The user's saved layout stays intact. The status bar, button fade and background remain adjustable where available. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |
 | `boot dark` | Use the dark built-in startup logo while this theme is selected, even during Light Mode or Auto. A custom logo takes priority. Q2 Pod 2.0.5 and later read this line. |
@@ -81,7 +82,7 @@ accent #d65152 Deep Red
 ```
 
 - The name is words with single spaces, at most 15 bytes, shown as written. A theme lists at most 16, and no name twice.
-- With a list, **Display → Appearance → Accent** is the owner's: it reads the picked accent's name instead of **Accent: Theme**, and opens the list, each name beside its colour. The theme starts on the first line's accent, and a pick is kept across restarts.
+- With a list, **Appearance → Accent** is the owner's: it reads the picked accent's name instead of **Accent: Theme**, and opens the list, each name beside its colour. The theme starts on the first line's accent, and a pick is kept across restarts.
 - Each is drawn as the accent is: darkened until white text reads on it. So a bright colour draws darker than it is written.
 - A plain `accent #rrggbb` line beside the list is the accent on a Q2 Pod that reads no list: it skips a line with a name. A theme with a list keeps one, the colour of its first accent.
 - The selection follows the pick when the theme states no `color select` and has no `select.png`: those are one fixed colour.
@@ -91,7 +92,7 @@ Q2 Pod 2.0.5 and later read these lines. An older one skips them and keeps the p
 
 ### The selected row's corners
 
-`corners R X Y` shapes the selected row's bar while **Display → Appearance → Rounded Corners** is on: the bar sits X px in from the row's sides and Y px in from its top and bottom, and its corners are R px, a pill's at most. `corners 8 8 2` is a bar with 8 px corners that leaves 2 px between itself and the rows above and below.
+`corners R X Y` shapes the selected row's bar while **Appearance → Rounded Corners** is on: the bar sits X px in from the row's sides and Y px in from its top and bottom, and its corners are R px, a pill's at most. `corners 8 8 2` is a bar with 8 px corners that leaves 2 px between itself and the rows above and below.
 
 - Picking the theme turns Rounded Corners on, as its `home` and `clock` lines choose those settings; the owner can turn it off again, and the bar is then the row's full width and square.
 - Without the line the bar is 6 px in from the sides and a pill, as the base draws it.
@@ -109,13 +110,13 @@ Keep two complete themes, each with its own folder and listing. For example, put
 
 Keep the layout, fonts, motion and slide rules the same. The Q2 keeps those from the theme you pick and switches the colours, icons, Home mark and PNGs together. Use the same dimensions and frame layout for corresponding pictures.
 
-Install both, pick either and restart. **Display → Appearance → Light Mode** selects the light version on **On**, the dark version on **Off**, or follows **Auto From** and **Auto Until** on **Auto**. Picking a theme keeps Auto if it was already set. Otherwise it selects the half you picked. A theme installed alone works as before. Firmware through 2.0.4 skips the `pair` line.
+Install both, pick either and restart. **Appearance → Light Mode** selects the light version on **On**, the dark version on **Off**, or follows **Auto From** and **Auto Until** on **Auto**. Picking a theme keeps Auto if it was already set. Otherwise it selects the half you picked. A theme installed alone works as before. Firmware through 2.0.4 skips the `pair` line.
 
 #### Rules
 
 A rule changes one widget of one page. The rules after a `page` line are that page's:
 
-- `page playing_page`: Now Playing, in its iPod layout.
+- `page playing_page` controls Now Playing. Most rules apply to Left. See [Now Playing in both layouts](#now-playing-in-both-layouts) for the rules Centred also uses.
 - `page saverscreen_page`: the lock screen, except under At a Glance.
 - `page home_page`: Home's main list.
 
@@ -126,6 +127,7 @@ A `page` line naming another page names none, and the rules under it are skipped
 | `hide W` | Hides widget W and its taps. |
 | `move W X Y` | Moves W's top left to X, Y, counted from the top left of W's box ([below](#the-boxes)), not the screen's, and held so W stays inside the box: X from 0 to the box's width less W's, Y from 0 to its height less W's. |
 | `size W WIDTH HEIGHT` | Sizes W from its top left, held to its box: the cover a square of the smaller of WIDTH and HEIGHT, from 40 px; text from 12 px. W is then held inside the box as a move is. On a widget that moves but keeps its own size, the WIDTH x HEIGHT area at its top left that it is centred in. |
+| `color W #rrggbb` | Set the text colour of widget W on Now Playing. This is a [level 2](#level-2) rule. |
 | `font W PX` | W's text size, held to 8 to 120 px and to W's height. 0, or W's own size, clears it. |
 | `text W WORDS` | A Home row's words in place of its name. At most 24 characters and 40 bytes, with single ASCII spaces, no other space and no control character; other words give the row none. |
 
@@ -136,19 +138,22 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | Page | Widgets | Rules |
 |---|---|---|
 | Now Playing | `img_cover` | hide, move, size |
-| | `scrlabel_title`, `scrlabel_artist`, `label_ipod_album`, `label_ipod_pos` | hide, move, size, font |
+| | `scrlabel_title`, `scrlabel_artist`, `label_ipod_album`, `label_ipod_pos` | hide, move, size, font, color |
 | | `img_playmode` | hide, move |
 | | `img_fav` | move |
-| | `label_ipod_quality` | move, size, font |
-| | `label_playtime`, `label_ipod_remain` | hide, font |
-| | `slider_play`, `slide_indicator1` | hide |
+| | `label_ipod_quality` | move, size, font, color |
+| | `label_playtime`, `label_ipod_remain` | hide, move, size, font, color |
+| | `slider_play` | hide, move, size |
+| | `slider_vol` | move, size |
+| | `slide_indicator1` | hide on Left, move on either layout |
+| | `scroll_lrc`, `view_info`, `visualizer` | move, size, color |
 | Lock screen | `view_timeinfo`, `view_playinfo`, `img_slide` | hide, move |
 | | `clock_time`, `clock_date`, `label_battery`, `img_battery`, `scrlabel_title`, `scrlabel_artist` | hide |
 | Home | `btn_playing`, `btn_localmusic`, `btn_coverflow`, `btn_folder`, `btn_stream` | hide, font, text |
 | | `btn_rockbox` (the Shortcut row) | hide, font |
 | | `btn_settings` | font, text |
 
-A row with `move` also takes `size`, which centres the widget in the WIDTH x HEIGHT area at its top left.
+For movable icons with a fixed size, `size` centres the widget in the specified area. The page dots use only their `move` coordinates. The volume bar follows the progress bar’s thickness even when `size slider_vol` sets its width.
 
 `font btn_settings N` also sizes the Settings page's two rows, Playback and System, which an older firmware leaves at 20 px.
 
@@ -156,9 +161,34 @@ A row with `move` also takes `size`, which centres the widget in the WIDTH x HEI
 
 `regular` and `bold` are never widget names.
 
+##### Now Playing in both layouts
+
+On Q2 Pod 2.0.7 and later, the following rules work in both Left and Centred. Put them under `page playing_page` in `theme.txt`.
+
+- `move slide_indicator1 X Y` places the page dots. X is their horizontal centre and Y is the top of their 10 px strip. Measure from the top left of the sliding pages.
+- `scroll_lrc` sets the lyrics area. Lyrics wrap to fit. Full-screen lyrics keep their usual margins and colours.
+- `view_info` sets the track details area. The player keeps all nine rows visible and wraps the file location.
+- `visualizer` moves the drawing and the Halo cover together. The drawing stays 186 px high and at least 225 px wide. Its colour rule applies to captions and meter labels.
+
+For the last three widgets, `size` alone centres the area horizontally. Use `move` to set its left and top edges. The Q2 trims the other edges to fit.
+
+This example puts the dots on the right and gives the lyrics 24 px margins on both sides. The light text suits a dark background.
+
+```text
+page playing_page
+move slide_indicator1 310 172
+size scroll_lrc 327 160
+color scroll_lrc #f2f3f5
+move view_info 24 8
+size view_info 327 170
+color view_info #f2f3f5
+size visualizer 327 186
+color visualizer #f2f3f5
+```
+
 ##### The boxes
 
-A widget's box is the part of its page a rule keeps it in. Each box on the screen (x, y, width x height), and each widget's own place in its box, where it is with no rule:
+A widget's box is the part of its page a rule keeps it in. The table gives screen coordinates (x, y, width x height) and the widget's default position inside the box. The Now Playing coordinates assume Left with the status bar visible.
 
 | Widget | Box on `minimal` and `modern` | Box on `compact` | Its own place in the box |
 |---|---|---|---|
@@ -179,6 +209,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | Line | What it does |
 |---|---|
 | `color text #rrggbb` | The text. |
+| `color W #rrggbb` | Under `page playing_page`, set the final text colour of a [widget](#rules). This colour stays the same in Light Mode. |
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
@@ -187,7 +218,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color bar-text #rrggbb` | The status bar's text and icons. |
 | `color line #rrggbb` | The separators. |
 
-A colour a theme states is clamped until its text reads at 3:1, as the page colour is.
+The Q2 adjusts the palette for 3:1 text contrast. A widget's own colour overrides the palette, so check its contrast against both light and dark backgrounds.
 
 ### Level 3
 

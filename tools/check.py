@@ -45,6 +45,7 @@ LINES = [
     (1, rf'battery (?:{"|".join(STYLES)})'),
     (1, r'home (?:split|full)'),
     (1, rf'home mark (?:none|(?:dot|chevron)(?: {HEX})?)'),
+    (1, r'playing lock (?:left|centred)'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'boot dark'),
@@ -59,6 +60,7 @@ LINES = [
     (2, rf'grow {NUMBER}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
     (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
+    (2, rf'(?P<rule>color \S+ {HEX})'),  # after the palette lines, let the reader check the widget
 ]
 # Lines a store theme doesn't have, each with the reason. They are taken before LINES: `font regular FILE` would
 # otherwise read as a rule on a widget.
@@ -693,6 +695,11 @@ def selftest(reader):
                                     b'font scrlabel_title 20')}, listing),
               ({'theme.txt': adding(b'home full\nclock on\nboot dark')}, listing),
               ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
+              ({'theme.txt': adding(b'playing lock left\npage playing_page\nmove slide_indicator1 310 172')}, listing),
+              ({'theme.txt': adding(b'playing lock centred\npage playing_page\nsize scroll_lrc 327 160\n'
+                                    b'move view_info 24 8\nsize visualizer 327 186')}, listing),
+              ({'theme.txt': adding(b'page playing_page\ncolor scroll_lrc #f2f3f5\ncolor view_info #ffffff\n'
+                                    b'color visualizer #123456\ncolor scrlabel_title #000000')}, level(2)),
               ({'theme.txt': adding(b'color text #000000')}, level(2)),
               ({'theme.txt': paper.replace(b'base compact', b'base Compact')}, listing),  # matched without case
               (with_font, level(3)),
@@ -753,6 +760,12 @@ def selftest(reader):
         ({'theme.txt': paper.replace(b'accent #', b'accent  #')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'playing lock centre')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing lock left\nplaying lock centred')}, listing, 'paper', 'playing lock again'),
+        ({'theme.txt': adding(b'color scroll_lrc #abcdef')}, level(2), 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'page home_page\ncolor view_info #abcdef')}, level(2), 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'page playing_page\ncolor img_cover #abcdef')}, level(2), 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'page playing_page\ncolor visualizer #fff')}, level(2), 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'hide img_cover')}, listing, 'paper', 'takes no rule'),  # before any page line
         ({'theme.txt': adding(b'page playing_page\nhide label_ipod_quality')}, listing, 'paper', 'takes no rule'),  # hidden already
         ({'theme.txt': paper.replace(b'name Paper', b'name ' + b'N'*25)}, listing, 'paper', 'at most 24 and 27'),
