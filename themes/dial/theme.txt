@@ -1,6 +1,6 @@
 q2theme 1
 name Dial
-version 1
+version 2
 author js-surya, inspired by NeoDial by BasilSkyWalk
 base compact
 pair dial-ink
@@ -15,7 +15,7 @@ color select-text #1D1B18
 color bar #F4EFE6
 color bar-text #1D1B18
 color line #D9CFB9
-home mark dot #EAE2D2
+list mark none
 fade 120
 blink 900
 playing slide 12 0 363 236
