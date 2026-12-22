@@ -33,6 +33,20 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
 
+### Luminous
+
+By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.0.8** or later, install **Luminous** once in **Library → App Store → Themes**. Select it in **Settings → System → Appearance → Theme**. Choose any of the seven looks in **Appearance → Variant**. Obsidian is the default.
+
+| Screenshot | Variant | Level | Design |
+|---|---|---|---|
+| <img src="screenshots/luminous-var.png" width="380" alt="Obsidian Home and Now Playing"> | Obsidian | 5 | Silver lettering on black with a dark record and a fine silver rim |
+| <img src="screenshots/luminous-var/rose.png" width="380" alt="Rose Home and Now Playing"> | Rose | 5 | Pale pink lettering and a rose-coloured record on burgundy |
+| <img src="screenshots/luminous-var/stone.png" width="380" alt="Stone Home and Now Playing"> | Stone | 5 | Dark grey type and fine grooves on warm stone |
+| <img src="screenshots/luminous-var/noir.png" width="380" alt="Graphite Home and Now Playing"> | Graphite | 5 | Silver lettering on charcoal with a cool grey record |
+| <img src="screenshots/luminous-var/molten.png" width="380" alt="Molten Home and Now Playing"> | Molten | 5 | White lettering and a bright orange record on deep copper |
+| <img src="screenshots/luminous-var/sunlit.png" width="380" alt="Gold Home and Now Playing"> | Gold | 5 | Brown lettering and gold accents on ivory |
+| <img src="screenshots/luminous-var/solar.png" width="380" alt="Solar Home and Now Playing"> | Solar | 5 | Black lettering and a vivid yellow record on amber |
+
 ### Unix
 
 On **Q2 Pod 2.0.8** or later, install **Unix** once. Choose **Unix** in **System settings → Appearance → Theme**, then use **Appearance → Variant** to switch between the eleven looks. Summer is the default. An update keeps the selected variant. Older versions of the App Store skip the collection.
