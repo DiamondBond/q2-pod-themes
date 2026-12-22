@@ -1,17 +1,6 @@
-q2theme 1
-name Terrace
-version 2
-author Q2 Pod
-base compact
 boot dark
-home full
-home mark prompt
-list mark none
 backdrop menus
 clock off
-battery percent
-icon mono
-playing lock left
 playing slide 0 40 375 186
 accent #91613c
 color bg #242625
@@ -33,38 +22,16 @@ font btn_stream 19
 font btn_settings 19
 page playing_page
 move img_cover 232 5
-size img_cover 128 128
 move label_ipod_pos 108 9
 size label_ipod_pos 141 28
 font label_ipod_pos 14
 color label_ipod_pos #172730
-move scrlabel_title 30 8
-size scrlabel_title 194 28
 font scrlabel_title 21
 color scrlabel_title #f0ece0
-move scrlabel_artist 30 39
-size scrlabel_artist 194 24
 font scrlabel_artist 19
 color scrlabel_artist #ecc699
-move label_ipod_album 30 64
-size label_ipod_album 194 24
-font label_ipod_album 18
 color label_ipod_album #f0ece0
-move label_ipod_quality 30 96
-size label_ipod_quality 198 22
 font label_ipod_quality 15
 color label_ipod_quality #ecc699
-move img_playmode 124 124
-move img_fav 174 124
-hide slide_indicator1
-move label_playtime 35 246
-size label_playtime 58 26
-font label_playtime 15
 color label_playtime #172730
-move label_ipod_remain 276 246
-size label_ipod_remain 64 26
-font label_ipod_remain 15
 color label_ipod_remain #172730
-move slider_play 96 246
-size slider_play 177 26
-end

@@ -1,0 +1,45 @@
+q2theme 1
+name Unix
+version 1
+author Q2 Pod
+base compact
+home mark prompt
+home full
+list mark none
+battery percent
+icon mono
+playing lock left
+variant summer Summer
+variant cumulus Cumulus
+variant shore Shore
+variant cirrus Cirrus
+variant ice Ice
+variant foam Foam
+variant rose Rose
+variant pond Pond
+variant terrace Terrace
+variant ivy Ivy
+variant garden Garden
+page playing_page
+size img_cover 128 128
+move scrlabel_title 30 8
+size scrlabel_title 194 28
+move scrlabel_artist 30 39
+size scrlabel_artist 194 24
+move label_ipod_album 30 64
+size label_ipod_album 194 24
+font label_ipod_album 18
+move label_ipod_quality 30 96
+size label_ipod_quality 198 22
+move img_playmode 124 124
+move img_fav 174 124
+hide slide_indicator1
+move label_playtime 35 246
+size label_playtime 58 26
+font label_playtime 15
+move label_ipod_remain 276 246
+size label_ipod_remain 64 26
+font label_ipod_remain 15
+move slider_play 96 246
+size slider_play 177 26
+end

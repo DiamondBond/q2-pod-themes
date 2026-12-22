@@ -32,21 +32,30 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
-| <img src="screenshots/summer.png" width="380" alt="Summer Home and Now Playing"> | Summer | 4 | Sage title bar, clay player and a miniature ASCII Q2 |
-| <img src="screenshots/cumulus.png" width="380" alt="Cumulus Home and Now Playing"> | Cumulus | 4 | Clouds and roses beside a pine-green terminal |
-| <img src="screenshots/shore.png" width="380" alt="Shore Home and Now Playing"> | Shore | 4 | Warm grey desktop with six muted colour swatches |
-| <img src="screenshots/cirrus.png" width="380" alt="Cirrus Home and Now Playing"> | Cirrus | 4 | Open sky and cyan text on blue charcoal |
-| <img src="screenshots/ice.png" width="380" alt="Ice Home and Now Playing"> | Ice | 4 | A tiny nested terminal on a powder-blue desktop |
-| <img src="screenshots/foam.png" width="380" alt="Foam Home and Now Playing"> | Foam | 4 | Slate title bar and a breaking wave |
-| <img src="screenshots/rose.png" width="380" alt="Rose Home and Now Playing"> | Rose | 4 | Rose-coloured prompt on a white terminal |
-| <img src="screenshots/pond.png" width="380" alt="Pond Home and Now Playing"> | Pond | 4 | A pink desktop with a black terminal |
-| <img src="screenshots/terrace.png" width="380" alt="Terrace Home and Now Playing"> | Terrace | 4 | Sand-coloured window over a tiled café roof |
-| <img src="screenshots/ivy.png" width="380" alt="Ivy Home and Now Playing"> | Ivy | 4 | Pale frames, brick and ivy |
-| <img src="screenshots/garden.png" width="380" alt="Garden Home and Now Playing"> | Garden | 4 | Garden wall and a small pastel level meter |
 
-**Summer through Garden** use a single `>` to mark the selected row. Version 2 uses [a taller arrow on Home](https://github.com/DiamondBond/q2-pod/commit/d4e1ce2a0ac85d2a061b3514ec95c9c928d6b5b2) and keeps the original size in other menus. Older firmware keeps the smaller arrow on Home too. The wallpaper appears on Home, Library and System. Song lists, folders and lyrics have a solid background. Builds before [Q2 Pod's menu background and list arrow options](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca) show right-hand arrows and put the wallpaper behind longer lists too.
+### Unix
 
-For the layout shown here, set **Appearance → Home Screen → Layout** to **Full**. The Q2 remembers the layout for each theme. The screenshots come from QEMU, where playback time stays at zero and audio details are unavailable.
+On **Q2 Pod 2.0.8** or later, install **Unix** once. Choose **Unix** in **System settings → Appearance → Theme**, then use **Appearance → Variant** to switch between the eleven looks. Summer is the default. An update keeps the selected variant. Older versions of the App Store skip the collection.
+
+| Screenshot | Variant | Level | Design |
+|---|---|---|---|
+| <img src="screenshots/unix.png" width="380" alt="Summer Home and Now Playing"> | Summer | 5 | Sage title bar, clay player and a miniature ASCII Q2 |
+| <img src="screenshots/unix/cumulus.png" width="380" alt="Cumulus Home and Now Playing"> | Cumulus | 5 | Clouds and roses beside a pine-green terminal |
+| <img src="screenshots/unix/shore.png" width="380" alt="Shore Home and Now Playing"> | Shore | 5 | Warm grey desktop with six muted colour swatches |
+| <img src="screenshots/unix/cirrus.png" width="380" alt="Cirrus Home and Now Playing"> | Cirrus | 5 | Open sky and cyan text on blue charcoal |
+| <img src="screenshots/unix/ice.png" width="380" alt="Ice Home and Now Playing"> | Ice | 5 | A tiny nested terminal on a powder-blue desktop |
+| <img src="screenshots/unix/foam.png" width="380" alt="Foam Home and Now Playing"> | Foam | 5 | Slate title bar and a breaking wave |
+| <img src="screenshots/unix/rose.png" width="380" alt="Rose Home and Now Playing"> | Rose | 5 | Rose-coloured prompt on a white terminal |
+| <img src="screenshots/unix/pond.png" width="380" alt="Pond Home and Now Playing"> | Pond | 5 | A pink desktop with a black terminal |
+| <img src="screenshots/unix/terrace.png" width="380" alt="Terrace Home and Now Playing"> | Terrace | 5 | Sand-coloured window over a tiled café roof |
+| <img src="screenshots/unix/ivy.png" width="380" alt="Ivy Home and Now Playing"> | Ivy | 5 | Pale frames, brick and ivy |
+| <img src="screenshots/unix/garden.png" width="380" alt="Garden Home and Now Playing"> | Garden | 5 | Garden wall and a small pastel level meter |
+
+**Summer through Garden** use a single `>` to mark the selected row. The collection uses [a taller arrow on Home](https://github.com/DiamondBond/q2-pod/commit/d4e1ce2a0ac85d2a061b3514ec95c9c928d6b5b2) and keeps the original size in other menus. Older firmware keeps the smaller arrow on Home too. The wallpaper appears on Home, Library and System. Song lists, folders and lyrics have a solid background. Builds before [Q2 Pod's menu background and list arrow options](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca) show right-hand arrows and put the wallpaper behind longer lists too.
+
+For the Unix layout shown here, set **Appearance → Home Screen → Layout** to **Full**. The Q2 remembers the layout for each theme. The screenshots come from QEMU, where playback time stays at zero and audio details are unavailable.
+
+### Layouts and pairs
 
 On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 
@@ -81,7 +90,7 @@ Send a pull request to this repo with:
 - the theme's folder, `themes/<id>/`, as [FORMAT.md](FORMAT.md) says;
 - its line in `themes.list`;
 - its `LICENSE.txt`, in its folder, if it copies files from another project (Y2 Reborn's files, a font);
-- a screenshot, `screenshots/<id>.png`, which the review looks at and `tools/check.py` does not.
+- a screenshot, `screenshots/<id>.png`, and for [collections](FORMAT.md#level-5) a preview of each other variant in `screenshots/<id>/`.
 
 `python3 tools/check.py` must pass. Themes in other people's own repositories are not listed: a theme here is reviewed, and it can't change after the review.
 

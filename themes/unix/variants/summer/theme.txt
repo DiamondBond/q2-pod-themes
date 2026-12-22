@@ -1,17 +1,6 @@
-q2theme 1
-name Summer
-version 2
-author Q2 Pod
-base compact
 boot dark
-home full
-home mark prompt
-list mark none
 backdrop menus
 clock on
-battery percent
-icon mono
-playing lock left
 playing slide 0 40 375 186
 accent #517d73
 color bg #232c33
@@ -33,38 +22,16 @@ font btn_stream 20
 font btn_settings 20
 page playing_page
 move img_cover 232 10
-size img_cover 128 128
 move label_ipod_pos 108 9
 size label_ipod_pos 141 28
 font label_ipod_pos 15
 color label_ipod_pos #172730
-move scrlabel_title 30 8
-size scrlabel_title 194 28
 font scrlabel_title 23
 color scrlabel_title #f0f0f0
-move scrlabel_artist 30 39
-size scrlabel_artist 194 24
 font scrlabel_artist 20
 color scrlabel_artist #99bfba
-move label_ipod_album 30 64
-size label_ipod_album 194 24
-font label_ipod_album 18
 color label_ipod_album #f0f0f0
-move label_ipod_quality 30 96
-size label_ipod_quality 198 22
 font label_ipod_quality 16
 color label_ipod_quality #99bfba
-move img_playmode 124 124
-move img_fav 174 124
-hide slide_indicator1
-move label_playtime 35 246
-size label_playtime 58 26
-font label_playtime 15
 color label_playtime #172730
-move label_ipod_remain 276 246
-size label_ipod_remain 64 26
-font label_ipod_remain 15
 color label_ipod_remain #172730
-move slider_play 96 246
-size slider_play 177 26
-end
