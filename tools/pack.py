@@ -3,7 +3,7 @@
 
 python3 tools/pack.py [ID ...]    (no ID: every theme)
 
-Every file of the folder (theme.txt and the fixed-name fonts, pictures and LICENSE.txt FORMAT.md lists), in name order,
+Every file of the folder and its variants (including fonts, pictures and licences), in name order,
 with a fixed date and mode, deflated at level 9: the same files give the same zip with the same zlib."""
 import pathlib
 import sys
@@ -19,10 +19,15 @@ def pack(tid):
     out = ROOT/'dist'/f'{tid}.zip'
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, 'w') as z:
-        for f in sorted(folder.iterdir()):
+        for f in sorted(folder.rglob('*')):
+            if f.is_symlink():
+                sys.exit(f'{f}: a theme cannot contain a symlink')
             if not f.is_file():
                 continue
-            info = zipfile.ZipInfo(f'Q2Pod/themes/{tid}/{f.name}', (1980, 1, 1, 0, 0, 0))
+            path = f.relative_to(folder)
+            if len(path.parts) != 1 and (len(path.parts) != 3 or path.parts[0] != 'variants'):
+                sys.exit(f'{f}: expected variants/<id>/<file>')
+            info = zipfile.ZipInfo(f'Q2Pod/themes/{tid}/{path.as_posix()}', (1980, 1, 1, 0, 0, 0))
             info.create_system, info.external_attr, info.compress_type = 3, 0o644 << 16, zipfile.ZIP_DEFLATED
             z.writestr(info, f.read_bytes(), compresslevel=9)
     print(out.relative_to(ROOT))

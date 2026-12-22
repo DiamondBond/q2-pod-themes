@@ -36,6 +36,7 @@ LINES = [
     (1, rf'version {NUMBER}'),
     (1, rf'author {WORDS}'),
     (1, rf'pair {ID.pattern}'),
+    (5, rf'variant {ID.pattern} {WORDS}'),
     (1, r'(?i:base (?:minimal|modern|compact))'),
     (1, r'caps (?:bar|home)'),
     (1, rf'accent {HEX}'),
@@ -52,6 +53,9 @@ LINES = [
     (1, r'boot dark'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (2, r'switch stock'),
+    (2, r'color raw'),
+    (2, r'panel (?:modern|minimal)'),
+    (2, rf'panel (?:bg|tile|tile-on|text|accent) {HEX}'),
     (4, r'backdrop menus'),
     (4, rf'cover spin(?: {NUMBER})?'),
     (4, rf'playing slide {NUMBER} {NUMBER} {NUMBER} {NUMBER}'),
@@ -417,7 +421,7 @@ def committed(tid):
     return run.stdout if run.returncode == 0 else None
 
 
-def check_theme(tid, files, reader, before=None):
+def check_theme(tid, files, reader, before=None, overlay=0):
     """files: the folder's names, each its bytes (None for a folder); before: its theme.txt in the last commit, if any.
     Its problems, and its name, version and level."""
     bad = [] if ID.fullmatch(tid) else [f'{tid!r} is no id: lower-case letters and digits, words joined by hyphens']
@@ -439,7 +443,7 @@ def check_theme(tid, files, reader, before=None):
         lines.pop()
     if lines[:1] != ['q2theme 1'] or lines[-1:] != ['end']:
         bad.append('theme.txt does not start with "q2theme 1" and end with "end"')
-    level, page, values, seen, tones = 1, '', {}, {}, {}
+    level, page, values, seen, tones, variants = 1, '', {}, {}, {}, {}
     for n, line in enumerate(lines[1:-1], 2):
         if not line:
             continue
@@ -450,7 +454,18 @@ def check_theme(tid, files, reader, before=None):
                        f'line {n}: {line!r} is no line FORMAT.md knows')
             continue
         level, words = max(level, lv), line.split(' ')
-        if words[0] == 'page':
+        if overlay and n >= overlay and words[0] in ('name', 'version', 'author', 'base', 'pair', 'variant'):
+            bad.append(f'line {n}: only the root can set {words[0]}')
+        elif words[0] == 'variant':
+            vid, label = line.split(' ', 2)[1:]
+            if not reader.valid(vid) or len(vid) > 15:
+                bad.append(f'line {n}: invalid variant id {vid!r}')
+            if vid in variants or label in variants.values():
+                bad.append(f'line {n}: repeated variant id or name')
+            if len(label.encode()) > 27 or not reader.picks(f'q2theme 1\nname {label}\nbase compact\nend\n'.encode()):
+                bad.append(f'line {n}: invalid variant name {label!r}')
+            variants[vid] = label
+        elif words[0] == 'page':
             page = line + '\n'
         elif 'rule' in m.re.groupindex:
             if not reader.rules(f'q2theme 1\n{page}{line}\nend\n'.encode()):
@@ -462,10 +477,10 @@ def check_theme(tid, files, reader, before=None):
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
             key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing', 'cover')
-                   or line.startswith('home mark ') else words[0])
+                   or line.startswith('home mark ') or words[0] == 'panel' and len(words) == 3 else words[0])
             if line == 'cover spin':
                 line += ' 33'  # firmware default
-            if key in seen:
+            if key in seen and not (seen[key] < overlay <= n):
                 bad.append(f'line {n}: {key} again (line {seen[key]})')
             seen[key], values[key] = n, line.split(' ', len(key.split(' ')))[-1]
     for key in ('name', 'version', 'base'):
@@ -547,7 +562,51 @@ def check_theme(tid, files, reader, before=None):
         if (ratio := contrast(ink, row)) < 3:
             warn.append(f'color select-text {ink} on color select {row} reads {ratio:.2f}:1, under 3:1: the selected '
                         "row's text and marks are hard to read")
-    return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level, 'warn': warn}
+    return bad, {'name': values.get('name'), 'version': values.get('version'), 'level': level, 'warn': warn,
+                 'variants': variants}
+
+
+def check_collection(tid, files, reader, before):
+    """Check the root and each look as the picker reads it, with missing files inherited individually."""
+    root = {key: data for key, data in files.items() if '/' not in key}
+    bad, info = check_theme(tid, root, reader, before)
+    variants = info.get('variants', {})
+    folders = {}
+    for path, data in files.items():
+        if '/' not in path:
+            continue
+        parts = path.split('/')
+        if len(parts) != 3 or parts[0] != 'variants' or parts[1] not in variants:
+            bad.append(f'{path}: expected variants/<declared id>/<file>')
+        else:
+            folders.setdefault(parts[1], {})[parts[2]] = data
+    if not variants:
+        return bad, info
+    if not 2 <= len(variants) <= 16:
+        bad.append('a collection needs 2 to 16 variants')
+    if bad:
+        return bad, info
+    head = root['theme.txt'].rstrip(b'\r\n')[:-3]  # before the final end
+    for i, vid in enumerate(variants):
+        extra = folders.get(vid, {})
+        if i and not (extra.keys() - {'LICENSE.txt'}):
+            bad.append(f'variants/{vid}: missing variant files')
+            continue
+        body = extra.get('theme.txt', b'')
+        if 'theme.txt' in extra and not body:
+            bad.append(f'variants/{vid}: empty theme.txt')
+            continue
+        body = body.removeprefix(b'\xef\xbb\xbf').rstrip(b'\r\n')
+        if body:
+            body += b'\n'
+        text = head + body + b'end\n'
+        if len(text) + len(f'variant-id {vid}\n') > reader.max:
+            bad.append(f'variants/{vid}: combined theme.txt with variant-id exceeds {reader.max} bytes')
+        view = {**root, **extra, 'theme.txt': text}
+        errors, result = check_theme(tid, view, reader, overlay=head.count(b'\n') + 1)
+        bad.extend(f'variants/{vid}: {error}' for error in errors)
+        info['warn'].extend(f'variants/{vid}: {msg}' for msg in result.get('warn', []))
+    return bad, info
 
 
 def check_all(themes, listing, reader, before=None):
@@ -563,20 +622,18 @@ def check_all(themes, listing, reader, before=None):
         elif fields[0] in rows:
             list_bad.append(f'line {n}: {fields[0]} again')
         elif (len(fields[0].encode()) > 15 or not re.fullmatch(NUMBER, fields[1]) or len(fields[1]) > 7
-              or fields[2] not in ('1', '2', '3', '4') or len(fields[3].encode()) > 27):
+              or fields[2] not in ('1', '2', '3', '4', '5') or len(fields[3].encode()) > 27):
             list_bad.append(f'line {n}: {line!r}: an id is at most 15 bytes, a version a number of at most 7, a level '
-                            '1 to 4 and a name at most 27 bytes')
+                            '1 to 5 and a name at most 27 bytes')
         else:
             rows[fields[0]] = fields[1:]
-            # the level read as 1: the Q2 hides a theme above its THEME_LEVEL by design, and the level is checked
-            # against the theme's folder below
-            if not reader.lists('  '.join((fields[0], fields[1], '1', fields[3]))):
+            if not reader.lists(line):
                 list_bad.append(f'line {n}: {line!r} is a line the Q2 skips: shelf_themes_read refuses its id '
-                                "(valid_id: none of the firmware's own card folders) or its name (no control byte)")
+                                "(valid_id: none of the firmware's own card folders), level or name (no control byte)")
     if len(rows) > 32:
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
     for tid, files in sorted(themes.items()):
-        bad, info = check_theme(tid, files, reader, (before or {}).get(tid))
+        bad, info = check_collection(tid, files, reader, (before or {}).get(tid))
         data = files.get('theme.txt')
         if data and (other := setting(data, 'pair')):
             partner = themes.get(other, {}).get('theme.txt')
@@ -693,7 +750,15 @@ def selftest(reader):
         return {k: v for k, v in files.items() if v is not None}
     assert reader.read(b'q2theme 1\naccent #161513\n') is None  # cut short: refused whole
     assert reader.read(paper) == (1 << 24 | 0x161513, 1 << 24 | 0xf3efe6, 0)
+    choices = b'variant white White\nvariant ink India Ink'
+    collection = {'theme.txt': adding(choices), 'variants/ink/theme.txt': b'color bg #101010\n'}
     passes = [({'theme.txt': paper}, listing),
+              (collection, level(5)),
+              ({'theme.txt': adding(choices), 'variants/ink/bar.png': pictures['bar.png']}, level(5)),
+              ({**collection, 'variants/white/theme.txt': b'color raw\npanel modern\npanel bg #ffffff\npanel tile #eeeeee'},
+               level(5)),
+              ({**collection, 'playing.png': pictures['playing.png'],
+                'variants/ink/theme.txt': b'playing slide 0 0 1 1'}, level(5)),
               ({'theme.txt': paper.replace(b'Paper', b'mark paper')}, listing.replace('Paper', 'mark paper')),
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
@@ -761,6 +826,26 @@ def selftest(reader):
         got = [w for _, _, info in check_all({'paper': files}, level(2), reader) for w in info.get('warn', [])]
         assert problems(files, level(2)) == [] and len(got) == warns, (lines, got)
     refused = [
+        (collection, level(4), 'paper', 'themes.list has level'),
+        ({'theme.txt': adding(choices)}, level(5), 'paper', 'missing variant files'),
+        ({'theme.txt': adding(b'variant ink Ink')}, level(5), 'paper', '2 to 16 variants'),
+        ({'theme.txt': adding(b'\n'.join(b'variant v%d Name %d' % (i, i) for i in range(17)))}, level(5), 'paper',
+         '2 to 16 variants'),
+        ({**collection, 'theme.txt': adding(choices + b'\nvariant white Other')}, level(5), 'paper', 'repeated variant'),
+        ({**collection, 'theme.txt': adding(choices + b'\nvariant other White')}, level(5), 'paper', 'repeated variant'),
+        ({**collection, 'theme.txt': adding(choices + b'\nvariant q2 Other')}, level(5), 'paper', 'invalid variant id'),
+        ({**collection, 'theme.txt': adding(choices + b'\nvariant other ' + b'x'*25)}, level(5), 'paper', 'invalid variant name'),
+        ({**collection, 'variants/ink/theme.txt': b'base modern'}, level(5), 'paper', 'only the root can set base'),
+        ({**collection, 'variants/ink/theme.txt': choices}, level(5), 'paper', 'only the root can set variant'),
+        ({**collection, 'variants/ink/theme.txt': b'color bg #222222\ncolor bg #333333'}, level(5), 'paper', 'color bg again'),
+        ({**collection, 'variants/ink/theme.txt': b'\n' * reader.max + b'clock on'}, level(5), 'paper', 'with variant-id exceeds'),
+        ({**collection, 'variants/ink/theme.txt': b''}, level(5), 'paper', 'empty theme.txt'),
+        ({**collection, 'variants/ink/bar.png': make_png(375, 30)}, level(5), 'paper', 'not 375 x 26'),
+        ({**collection, 'variants/ink/regular.ttf': font}, level(5), 'paper', 'no LICENSE.txt'),
+        ({**collection, 'variants/other/bar.png': b'x'}, level(5), 'paper', 'expected variants/'),
+        ({**collection, 'variants/ink/more/file': b'x'}, level(5), 'paper', 'expected variants/'),
+        ({'theme.txt': adding(b'panel modern\npanel minimal')}, level(2), 'paper', 'panel again'),
+        ({'theme.txt': adding(b'panel tile #aaaaaa\npanel tile #ffffff')}, level(2), 'paper', 'panel tile again'),
         # theme.txt and its lines
         ({'theme.txt': paper[:-4]}, listing, 'paper', 'does not start with'),
         ({'theme.txt': paper.replace(b'name Paper', b'name Pa\0per')}, listing, 'paper', 'reader refuses'),
@@ -870,7 +955,7 @@ def selftest(reader):
         ({'theme.txt': paper}, listing + 'ghost  1  1  Ghost\n', 'paper', 'no folder themes/ghost'),
         ({'theme.txt': paper}, '', 'paper', 'no line in themes.list'),
         ({'theme.txt': paper}, listing.replace('Paper', 'N' * 28), 'paper', 'a name at most 27 bytes'),
-        ({'theme.txt': paper}, listing.replace('1  1', '1  5'), 'paper', 'a level 1 to 4'),
+        ({'theme.txt': paper}, listing.replace('1  1', '1  6'), 'paper', 'a level 1 to 5'),
         ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
         ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
         ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
@@ -949,6 +1034,17 @@ def selftest(reader):
     return 0
 
 
+def theme_files(folder):
+    """Preserve unexpected folders and symlinks as invalid entries for check_theme."""
+    files = {}
+    if folder.is_dir() and not folder.is_symlink():
+        for f in folder.rglob('*'):
+            if not f.is_symlink() and f.is_dir() and (f == folder/'variants' or f.parent == folder/'variants') and any(f.iterdir()):
+                continue
+            files[f.relative_to(folder).as_posix()] = f.read_bytes() if not f.is_symlink() and f.is_file() else None
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--firmware', type=pathlib.Path, default=ROOT.parent/'q2-pod', help='a Q2 Pod checkout')
@@ -959,8 +1055,7 @@ def main():
     reader = Reader(args.firmware)
     if args.selftest:
         return selftest(reader)
-    themes = {p.name: {f.name: f.read_bytes() if f.is_file() else None for f in p.iterdir()} if p.is_dir() else {}
-              for p in (ROOT/'themes').iterdir()}
+    themes = {p.name: theme_files(p) for p in (ROOT/'themes').iterdir()}
     results = check_all(themes, (ROOT/'themes.list').read_text(encoding='utf-8'), reader,
                         {tid: committed(tid) for tid in themes})
     for what, bad, info in results:

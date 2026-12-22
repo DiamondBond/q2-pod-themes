@@ -19,7 +19,7 @@ The firmware reserves `coverflow`, `downpic`, `q2`, `sldp` and `tidal` for card 
 | `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png`, `mask.png`, `overlay.png`, `marks.png` | 4 | The pictures: [Level 4](#level-4). |
 | `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
-Every file but `theme.txt` is optional. The folder holds at most 8 files: the App Store refuses a zip of more. The folder holds no other file and no folder: a screenshot for the review is `screenshots/<id>.png` in this repo, not in the theme's folder, so the zip holds what the card needs.
+Only `theme.txt` is required. Use at most eight files and 1 MiB in the folder. A [collection](#level-5) can also have a `variants` folder. Keep review screenshots in `screenshots/` so the ZIP holds only what the card needs.
 
 ## theme.txt
 
@@ -38,7 +38,7 @@ It skips a line it doesn't know, and a line it knows written another way (a tab,
 
 ## Levels
 
-A theme has four levels: 1 colours and rules (`theme.txt`), 2 text and selection colours (`color`, `switch stock`, `fade` and `grow` lines of `theme.txt`), 3 fonts (`.ttf` files), 4 pictures (`.png` files, and the `motion` and `blink` lines that move them). A theme's level is the highest level of anything it holds. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
+Each theme uses the highest level it needs. Level 1 covers colours and rules, level 2 text and selection colours, level 3 fonts, level 4 pictures and motion, and level 5 collections with variants. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
 
 ### Level 1
 
@@ -211,6 +211,9 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | Line | What it does |
 |---|---|
 | `color text #rrggbb` | The text. |
+| `color raw` | Keep the supplied text and accent colours. Check their contrast against each background. |
+| `panel minimal`, `panel modern` | Choose the Quick Settings layout. |
+| `panel bg #rrggbb`, `panel tile #rrggbb`, `panel tile-on #rrggbb`, `panel text #rrggbb`, `panel accent #rrggbb` | Set the panel background, inactive and active tiles, lettering and accent individually. |
 | `color W #rrggbb` | Under `page playing_page`, set the final text colour of a [widget](#rules). This colour stays the same in Light Mode. |
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
@@ -220,7 +223,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color bar-text #rrggbb` | The status bar's text and icons. |
 | `color line #rrggbb` | The separators. |
 
-The Q2 adjusts the palette for 3:1 text contrast. A widget's own colour overrides the palette, so check its contrast against both light and dark backgrounds.
+By default the Q2 adjusts the palette for 3:1 text contrast. A widget's own colour overrides the palette, so check its contrast against both light and dark backgrounds.
 
 ### Level 3
 
@@ -289,6 +292,23 @@ These lines move a theme's pictures and its selection. A firmware without them s
 - Nothing moves with the screen off, off Now Playing's art page, or in Centred Now Playing. Home's rows fade and grow on `compact` and `modern`; on `minimal` only the lists fade.
 - The lines are read from an installed theme. Q2 Theme Studio's file takes `fade` and `grow` too.
 
+### Level 5
+
+Q2 Pod 2.0.8 can install a collection in one download. Use one folder, one `themes.list` row and one version for the whole collection. Earlier App Stores skip the row.
+
+List two to sixteen looks in the root `theme.txt` in the order you want them to appear under **Appearance → Variant**. The first is the default.
+
+```
+variant day Day
+variant ink India Ink
+```
+
+- Each variant has a unique [id](#the-id) and a unique display name with the same limits as a theme name. Keep ids stable across updates so the player can restore the selected look.
+- Put shared files in the root and each look’s changes in `variants/<id>/`. A missing file inherits the root file of the same name. The default can use the root alone. Every other variant needs at least one file of its own.
+- A variant’s optional `theme.txt` is a fragment of settings without the header or final `end`. It can override a root setting once. Keep `name`, `version`, `author`, `base`, `pair` and the variant list in the root. The combined text, including the player’s `variant-id <id>` line, must fit in 16,384 bytes.
+- Each look including inherited files must fit the same eight files and 1 MiB as a single theme. Include the licence for every font. The Store accepts at most 136 files and 17 MiB for the root and all sixteen folders together.
+- Use `screenshots/<id>.png` for the default and `screenshots/<id>/<variant>.png` for other looks. Each preview places Home and Now Playing side by side with an 8 px gap.
+
 ## themes.list
 
 The catalogue. Only firmware with the Themes tab fetches it. A line starting with `#` is a comment, and an empty line is skipped. Each other line is a theme:
@@ -298,7 +318,7 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  4  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). The level is the highest of: 1, a `theme.txt` of name, base, caps, accent, page colour, home, clock and rules; 2, any `color` line of level 2 or a `switch stock`, `fade` or `grow` line; 3, a `.ttf` file; 4, a `.png` file or a `motion` or `blink` line. An id is listed once. The list holds at most 32 themes.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). Use the theme’s [level](#levels), including level 5 for any collection. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
