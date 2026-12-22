@@ -1,0 +1,38 @@
+home split
+home mark dot #7A540E
+caps bar
+caps home
+clock on
+color raw
+accent #7A540E
+color bg #F4E8CE
+color text #241B07
+color muted #594318
+color select #DFD2B4
+color select-text #171104
+color bar #DFD2B4
+color bar-text #1F1605
+color line #C9B996
+panel modern
+panel bg #F8F0DC
+panel tile #E0D2B2
+panel tile-on #8C6010
+panel text #241B07
+panel accent #8C6010
+icon #33250B
+playing lock left
+page playing_page
+hide slide_indicator1
+move img_cover 22 0
+size img_cover 170 170
+move scrlabel_title 210 24
+size scrlabel_title 140 32
+font scrlabel_title 26
+move scrlabel_artist 210 64
+size scrlabel_artist 140 23
+move label_ipod_album 210 91
+size label_ipod_album 140 22
+move slider_play 33 252
+size slider_play 309 4
+move slider_vol 33 252
+size slider_vol 309 4

@@ -1,0 +1,54 @@
+q2theme 1
+name Luminous
+version 3
+author wansimon91-eng
+base minimal
+home split
+home mark dot #DCE0E6
+caps bar
+caps home
+clock on
+boot dark
+color raw
+switch stock
+accent #7E8799
+color bg #070708
+color text #F2F3F5
+color muted #C9CDD4
+color select #141518
+color select-text #FFFFFF
+color bar #010101
+color bar-text #DCE0E6
+color line #262830
+panel modern
+panel bg #121316
+panel tile #24262C
+panel tile-on #DCE0E6
+panel text #E8EBF0
+panel accent #DCE0E6
+icon #2E3138
+playing lock left
+playing slide 0 0 1 1
+page playing_page
+hide slide_indicator1
+move img_cover 22 0
+size img_cover 170 170
+move scrlabel_title 210 24
+size scrlabel_title 140 32
+font scrlabel_title 26
+move scrlabel_artist 210 64
+size scrlabel_artist 140 23
+move label_ipod_album 210 91
+size label_ipod_album 140 22
+move slider_play 33 252
+size slider_play 309 4
+move slider_vol 33 252
+size slider_vol 309 4
+variant black Obsidian
+variant rose Rose
+variant stone Stone
+variant noir Graphite
+variant molten Molten
+variant sunlit Gold
+variant solar Solar
+end
