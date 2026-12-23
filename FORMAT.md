@@ -265,10 +265,10 @@ The firmware draws `select.png` with stock's nine-patch: the tile is cut in thir
 
 #### Menu backgrounds
 
-Add `backdrop menus` to show `backdrop.png` only on Home, the Library menu and System.
-Songs, folders and other lists keep the page colour. Now Playing still draws `playing.png`.
-Use a build with [menu background support](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca).
-Earlier builds ignore the line and show the picture behind all lists.
+On Q2 Pod 2.0.8 and later, add `backdrop menus` to keep `backdrop.png` on Home and the Library menu.
+Settings, including the Playback and System choices on Home, uses the solid page colour.
+Songs and folders keep the page colour too. Now Playing still draws `playing.png`.
+Builds before [menu background support](https://github.com/DiamondBond/q2-pod/commit/73df12b7a36d54fbdae0b7b49d73084a71fce3ca) ignore the line and show the picture behind all lists.
 
 #### Motion
 
