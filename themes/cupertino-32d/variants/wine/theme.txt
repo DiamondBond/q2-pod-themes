@@ -1,0 +1,2 @@
+color select #492536
+color select-text #ffb0bb

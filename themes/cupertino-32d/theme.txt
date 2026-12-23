@@ -1,6 +1,6 @@
 q2theme 1
 name Cupertino Compact Dark
-version 4
+version 5
 author Q2 Pod
 base compact
 pair cupertino-32
@@ -10,6 +10,8 @@ clock off
 corners 8 8 2
 switch stock
 icon color
+variant accent Follow Accent
+variant wine Wine
 accent #ff88a0
 accent #ff88a0 Rose
 accent #64b6ff Blue
