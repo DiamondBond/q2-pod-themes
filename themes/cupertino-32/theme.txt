@@ -1,0 +1,48 @@
+q2theme 1
+name Cupertino Compact
+version 1
+author Q2 Pod
+base compact
+pair cupertino-32d
+home mark chevron #982143
+home split
+clock off
+corners 8 8 2
+switch stock
+icon color
+accent #be1643
+accent #be1643 Music
+accent #0062d1 Blue
+accent #5741b6 Indigo
+accent #007467 Mint
+accent #4e525a Graphite
+color raw
+color bg #f5f5f7
+color text #1d1d1f
+color muted #61616a
+color select #fbe0e5
+color select-text #982143
+color bar #f5f5f7
+color bar-text #1d1d1f
+color line #e1e1e6
+panel modern
+panel bg #f5f5f7
+panel tile #e3e3e9
+panel tile-on #be1643
+panel text #1d1d1f
+panel accent #be1643
+playing lock centred
+page home_page
+font btn_playing 23
+font btn_localmusic 23
+font btn_coverflow 23
+font btn_folder 23
+font btn_rockbox 23
+font btn_pinned 23
+font btn_stream 23
+font btn_settings 23
+page playing_page
+size scroll_lrc 327 178
+size view_info 335 178
+size visualizer 335 186
+end

@@ -1,11 +1,11 @@
 q2theme 1
 name Cupertino Dark
-version 1
+version 2
 author Q2 Pod
 base modern
 pair cupertino
 home mark chevron #ffb0bb
-home full
+home split
 clock off
 corners 10 9 2
 switch stock
@@ -38,6 +38,7 @@ font btn_localmusic 25
 font btn_coverflow 25
 font btn_folder 25
 font btn_rockbox 25
+font btn_pinned 25
 font btn_stream 25
 font btn_settings 25
 page playing_page
