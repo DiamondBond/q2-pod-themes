@@ -40,6 +40,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/studio.png" width="380" alt="Studio Home and Now Playing"> | Studio | 4 | A split menu, graphite panels and cyan timing. Now Playing shows the track’s audio quality when available. |
 | <img src="screenshots/marquee.png" width="380" alt="Marquee Home and Now Playing"> | Marquee | 4 | Large, high-contrast Atkinson Hyperlegible text with full-width song details in place of cover art |
 | <img src="screenshots/carbon.png" width="380" alt="Carbon Home and Now Playing"> | Carbon | 4 | A dot matrix record, Doto titles and a red play or pause symbol |
+| <img src="screenshots/after.png" width="380" alt="After Home and Now Playing"> | After | 4 | Inspired by [After’s music page](https://after.band/music/), with five photo portholes, torn paper and a brushed steel CD player |
 
 ### Sorbet
 
@@ -91,7 +92,9 @@ For the Unix layout shown here, set **Appearance → Home Screen → Layout** to
 
 ### Layouts and pairs
 
-**Atelier**, **Studio**, **Sorbet**, **Marquee** and **Carbon** keep Now Playing in the Left layout while selected. For the Home layouts shown here, use **Split** for Studio and **Full** for the other four. Studio uses the track’s format, bit depth or bitrate and sample rate when the player has them. The emulator used for these captures leaves the audio details blank and playback time at zero.
+**Atelier**, **Studio**, **Sorbet**, **Marquee**, **Carbon** and **After** keep Now Playing in the Left layout while selected. For the Home layouts shown here, use **Split** for Studio and **Full** for the others. Studio and After show the track’s format, bit depth or bitrate and sample rate when the player has them. The emulator used for these captures leaves the audio details blank and playback time at zero.
+
+**After** spins your album cover on the CD during playback. Turn on **Reduce Motion** to keep the cover upright. The five pictures on Home and the Library menu were generated for this theme. The headings use [After Serif](themes/after/LICENSE.txt), adapted from Liberation Serif.
 
 **Cupertino Compact** and **Cupertino Compact Dark** open Home in **Split**, with album art beside the menu. Their 32 px rows fit nine entries on the Library menu. **Time in Title** starts off. The original **Cupertino** and **Cupertino Dark** still open Home at full width with taller rows.
 
