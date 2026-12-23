@@ -1,0 +1,18 @@
+accent #25614d
+color bg #f7f4d8
+color text #163f35
+color muted #36634e
+color select #d0e194
+color select-text #163f35
+color bar #f7f4d8
+color bar-text #163f35
+color line #f7f4d8
+panel modern
+panel bg #f7f4d8
+panel tile #d0e194
+panel tile-on #25614d
+panel text #163f35
+panel accent #25614d
+page playing_page
+color scrlabel_title #163f35
+color scrlabel_artist #163f35

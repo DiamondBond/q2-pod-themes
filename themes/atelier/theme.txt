@@ -1,0 +1,75 @@
+q2theme 1
+name Atelier
+version 1
+author Q2 Pod
+base modern
+home full
+clock off
+playing lock left
+color raw
+switch stock
+accent #e74021
+color bg #f6f1e6
+color text #191915
+color muted #545149
+color select #f6f1e6
+color select-text #191915
+color bar #f6f1e6
+color bar-text #191915
+color line #f6f1e6
+panel modern
+panel bg #f6f1e6
+panel tile #e6dfd0
+panel tile-on #cf391d
+panel text #191915
+panel accent #e74021
+icon mono
+list mark none
+backdrop menus
+grow 4
+fade 80
+playing slide 0 40 375 186
+page home_page
+font btn_playing 26
+font btn_localmusic 26
+font btn_coverflow 26
+font btn_folder 26
+font btn_rockbox 26
+font btn_pinned 26
+font btn_stream 26
+font btn_settings 26
+page playing_page
+hide slide_indicator1
+move label_ipod_pos 21 0
+size label_ipod_pos 259 37
+font label_ipod_pos 19
+color label_ipod_pos #e74021
+move scrlabel_title 19 0
+size scrlabel_title 337 48
+font scrlabel_title 45
+color scrlabel_title #191915
+move img_cover 20 54
+size img_cover 126 126
+move scrlabel_artist 162 51
+size scrlabel_artist 195 32
+font scrlabel_artist 27
+color scrlabel_artist #191915
+move label_ipod_album 162 85
+size label_ipod_album 196 26
+font label_ipod_album 21
+color label_ipod_album #554f43
+move img_playmode 152 133
+move img_fav 219 133
+move slider_play 20 242
+size slider_play 335 6
+move slider_vol 20 242
+size slider_vol 335 6
+move label_playtime 20 249
+size label_playtime 80 26
+font label_playtime 19
+color label_playtime #191915
+move label_ipod_remain 269 249
+size label_ipod_remain 85 26
+font label_ipod_remain 19
+color label_ipod_remain #191915
+end

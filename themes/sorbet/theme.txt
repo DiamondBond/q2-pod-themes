@@ -1,0 +1,74 @@
+q2theme 1
+name Sorbet
+version 1
+author Q2 Pod
+base compact
+home full
+clock off
+playing lock left
+color raw
+switch stock
+list mark none
+icon color
+backdrop menus
+playing slide 0 40 375 186
+variant peach Peach
+variant pistachio Pistachio
+variant blueberry Blueberry
+variant lavender Lavender
+variant bubblegum Bubblegum
+accent #c23449
+color bg #fff1d9
+color text #622034
+color muted #893e44
+color select #f7a693
+color select-text #622034
+color bar #fff1d9
+color bar-text #622034
+color line #fff1d9
+panel modern
+panel bg #fff1d9
+panel tile #f7a693
+panel tile-on #c23449
+panel text #622034
+panel accent #c23449
+page home_page
+font btn_playing 25
+font btn_localmusic 25
+font btn_coverflow 25
+font btn_folder 25
+font btn_rockbox 25
+font btn_pinned 25
+font btn_stream 25
+font btn_settings 25
+page playing_page
+hide slide_indicator1
+move label_ipod_pos 23 1
+size label_ipod_pos 230 38
+font label_ipod_pos 18
+move img_cover 19 9
+size img_cover 151 151
+move scrlabel_title 185 13
+size scrlabel_title 174 37
+font scrlabel_title 29
+color scrlabel_title #622034
+move scrlabel_artist 185 54
+size scrlabel_artist 178 27
+font scrlabel_artist 22
+color scrlabel_artist #622034
+move label_ipod_album 185 86
+size label_ipod_album 178 25
+font label_ipod_album 19
+move img_playmode 181 128
+move img_fav 257 128
+move slider_play 22 235
+size slider_play 331 9
+move slider_vol 22 235
+size slider_vol 331 9
+move label_playtime 22 248
+size label_playtime 84 27
+font label_playtime 18
+move label_ipod_remain 266 248
+size label_ipod_remain 87 27
+font label_ipod_remain 18
+end

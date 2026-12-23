@@ -1,0 +1,77 @@
+q2theme 1
+name Carbon
+version 1
+author Q2 Pod
+base compact
+home full
+clock off
+playing lock left
+color raw
+switch stock
+accent #ff3938
+color bg #08090b
+color text #f3f0e8
+color muted #b8babd
+color select #232427
+color select-text #f3f0e8
+color bar #08090b
+color bar-text #f3f0e8
+color line #08090b
+panel modern
+panel bg #08090b
+panel tile #25262a
+panel tile-on #d3242e
+panel text #f3f0e8
+panel accent #ff3938
+boot dark
+icon mono
+list mark none
+backdrop menus
+battery percent
+playing slide 0 40 375 186
+motion cell 24
+motion 0 state 2 18 8
+page home_page
+font btn_playing 23
+font btn_localmusic 23
+font btn_coverflow 23
+font btn_folder 23
+font btn_rockbox 23
+font btn_pinned 23
+font btn_stream 23
+font btn_settings 23
+page playing_page
+hide slide_indicator1
+move label_ipod_pos 52 0
+size label_ipod_pos 218 39
+font label_ipod_pos 18
+color label_ipod_pos #f3f0e8
+move img_cover 208 14
+size img_cover 150 150
+move scrlabel_title 18 4
+size scrlabel_title 183 45
+font scrlabel_title 28
+color scrlabel_title #f3f0e8
+move scrlabel_artist 19 54
+size scrlabel_artist 181 28
+font scrlabel_artist 23
+color scrlabel_artist #f3f0e8
+move label_ipod_album 19 84
+size label_ipod_album 181 25
+font label_ipod_album 19
+color label_ipod_album #b8babd
+move img_playmode 9 123
+move img_fav 78 123
+move slider_play 18 235
+size slider_play 339 5
+move slider_vol 18 235
+size slider_vol 339 5
+move label_playtime 19 244
+size label_playtime 80 29
+font label_playtime 19
+color label_playtime #f3f0e8
+move label_ipod_remain 271 244
+size label_ipod_remain 84 29
+font label_ipod_remain 19
+color label_ipod_remain #f3f0e8
+end

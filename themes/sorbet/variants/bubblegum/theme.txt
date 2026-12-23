@@ -1,0 +1,18 @@
+accent #c3155c
+color bg #ffebee
+color text #561436
+color muted #89375d
+color select #ffbad5
+color select-text #561436
+color bar #ffebee
+color bar-text #561436
+color line #ffebee
+panel modern
+panel bg #ffebee
+panel tile #ffbad5
+panel tile-on #c3155c
+panel text #561436
+panel accent #c3155c
+page playing_page
+color scrlabel_title #561436
+color scrlabel_artist #561436

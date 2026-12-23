@@ -1,0 +1,72 @@
+q2theme 1
+name Marquee
+version 1
+author Q2 Pod
+base modern
+home full
+clock off
+playing lock left
+color raw
+switch stock
+accent #ffda44
+color bg #0b1730
+color text #fffaf0
+color muted #c3d2ed
+color select #ffda44
+color select-text #09142c
+color bar #0b1730
+color bar-text #fffaf0
+color line #0b1730
+panel modern
+panel bg #0b1730
+panel tile #223253
+panel tile-on #986d00
+panel text #fffaf0
+panel accent #ffda44
+boot dark
+icon mono
+corners 7 8 1
+battery both
+page home_page
+font btn_playing 32
+font btn_localmusic 32
+font btn_coverflow 32
+font btn_folder 32
+font btn_rockbox 32
+font btn_pinned 32
+font btn_stream 32
+font btn_settings 32
+page playing_page
+hide slide_indicator1
+hide img_cover
+move label_ipod_pos 20 0
+size label_ipod_pos 254 40
+font label_ipod_pos 22
+color label_ipod_pos #ffda44
+move scrlabel_title 17 0
+size scrlabel_title 341 58
+font scrlabel_title 52
+color scrlabel_title #fffaf0
+move scrlabel_artist 19 60
+size scrlabel_artist 337 42
+font scrlabel_artist 36
+color scrlabel_artist #fffaf0
+move label_ipod_album 20 103
+size label_ipod_album 335 32
+font label_ipod_album 28
+color label_ipod_album #c3d2ed
+move img_playmode 233 135
+move img_fav 299 135
+move slider_play 20 228
+size slider_play 335 13
+move slider_vol 20 228
+size slider_vol 335 13
+move label_playtime 20 244
+size label_playtime 142 38
+font label_playtime 34
+color label_playtime #ffda44
+move label_ipod_remain 212 244
+size label_ipod_remain 143 38
+font label_ipod_remain 34
+color label_ipod_remain #fffaf0
+end
