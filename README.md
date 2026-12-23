@@ -32,7 +32,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
-| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, five accents and centred artwork |
+| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, 16 accents and centred artwork |
 | <img src="screenshots/cupertino-dark.png" width="380" alt="Cupertino Dark Home and Now Playing"> | Cupertino Dark | 4 | Cupertino’s dark half |
 | <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact split Home and Now Playing"> | Cupertino Compact | 4 | Cupertino with Classic’s 32 px menu rows |
 | <img src="screenshots/cupertino-32d.png" width="380" alt="Cupertino Compact Dark split Home and Now Playing"> | Cupertino Compact Dark | 4 | Cupertino Dark with Classic’s 32 px menu rows |
@@ -98,7 +98,11 @@ For the Unix layout shown here, set **Appearance → Home Screen → Layout** to
 
 **Cupertino Compact** and **Cupertino Compact Dark** open Home in **Split**, with album art beside the menu. Their 32 px rows fit nine entries on the Library menu. **Time in Title** starts off. The original **Cupertino** and **Cupertino Dark** still open Home at full width with taller rows.
 
-Install or update both halves of your chosen pair to switch with **Appearance → Light Mode**. Restart once to apply an update to the active theme. Under **Appearance → Accent**, choose **Rose** (formerly **Music**), **Blue**, **Indigo**, **Mint** or **Graphite**. The menu highlight, Quick Settings, playback progress and system controls change immediately.
+Install or update both halves of your chosen pair to switch with **Appearance → Light Mode**. Restart once to apply an update to the active theme.
+
+**Appearance → Accent** offers 16 colours in both layouts. Rose (formerly Music), Blue, Indigo, Mint and Graphite keep their places. The other choices are Magenta, Red, Orange, Yellow, Green, Teal, Cyan, Purple, Pink, Wine and Grey. Your choice applies immediately to the menu highlight, Quick Settings, playback progress and system controls.
+
+**Rose** is the default. **Wine** brings back the original Cupertino Dark highlight with white lettering. Choose **Magenta** for a stronger contrast between active controls and the dark background.
 
 On first use, **Cupertino Compact** and **Cupertino Compact Dark** put the artwork on the **Left** and show the track number and queue length above it. **Cupertino** and **Cupertino Dark** start **Centred**. Updates keep your saved layout. To switch, choose **Appearance → Now Playing → Layout** and reopen Now Playing. For the centred previews, turn off **Coloured Background** and **Fade Buttons**.
 

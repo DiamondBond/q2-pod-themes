@@ -1,6 +1,6 @@
 q2theme 1
 name Cupertino
-version 4
+version 5
 author Q2 Pod
 base modern
 pair cupertino-dark
@@ -16,11 +16,21 @@ accent #004cac Blue
 accent #5741b6 Indigo
 accent #007467 Mint
 accent #4e525a Graphite
+accent #83134c Magenta
+accent #a31919 Red
+accent #ff9023 Orange
+accent #ffc400 Yellow
+accent #00642a Green
+accent #005f6b Teal
+accent #00577d Cyan
+accent #802694 Purple
+accent #990e61 Pink
+accent #492536 Wine
+accent #37373b Grey
 color raw
 color bg #f5f5f7
 color text #1d1d1f
 color muted #61616a
-color select-text #ffffff
 color bar #f5f5f7
 color bar-text #1d1d1f
 color line #e1e1e6

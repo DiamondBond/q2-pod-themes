@@ -1,6 +1,6 @@
 q2theme 1
 name Cupertino Compact Dark
-version 3
+version 4
 author Q2 Pod
 base compact
 pair cupertino-32
@@ -16,11 +16,21 @@ accent #64b6ff Blue
 accent #ae9bff Indigo
 accent #5edac8 Mint
 accent #c0c2c8 Graphite
+accent #a02458 Magenta
+accent #ff877b Red
+accent #ffa056 Orange
+accent #fedf43 Yellow
+accent #4edb70 Green
+accent #3bdfeb Teal
+accent #6dd9ff Cyan
+accent #ea8dff Purple
+accent #ff8ac4 Pink
+accent #492536 Wine
+accent #aeafb3 Grey
 color raw
 color bg #1c1c1e
 color text #f5f5f7
 color muted #b7b7c0
-color select-text #171717
 color bar #1c1c1e
 color bar-text #f5f5f7
 color line #333336
