@@ -86,10 +86,11 @@ accent #d65152 Deep Red
 
 - The name is words with single spaces, at most 15 bytes, shown as written. A theme lists at most 16, and no name twice.
 - With a list, **Appearance → Accent** is the owner's: it reads the picked accent's name instead of **Accent: Theme**, and opens the list, each name beside its colour. The theme starts on the first line's accent, and a pick is kept across restarts.
-- Each is drawn as the accent is: darkened until white text reads on it. So a bright colour draws darker than it is written.
+- By default the Q2 darkens bright accents until white text is readable. `color raw` preserves the colours as written.
 - A plain `accent #rrggbb` line beside the list is the accent on a Q2 Pod that reads no list: it skips a line with a name. A theme with a list keeps one, the colour of its first accent.
 - The selection follows the pick when the theme states no `color select` and has no `select.png`: those are one fixed colour.
-- Leave out `color select-text` and the colour on `home mark` to let the Q2 choose readable text and marks for each accent. For Quick Settings to follow the accent, omit `panel tile-on` and `panel accent`.
+- The Q2 chooses the selected text colour for each accent unless you set `color select-text`. With `color raw`, that text colour stays fixed while the highlight follows the accent. Check the contrast on every colour. A `home mark` without a colour follows the selected text.
+- For Quick Settings to follow the accent, omit `panel tile-on` and `panel accent`.
 - In a [pair](#light-and-dark-pairs), both themes list the same names in the same order, each with its own colours: one pick is both halves'.
 
 Q2 Pod 2.0.5 and later read these lines. An older one skips them and keeps the plain `accent` line's colour.

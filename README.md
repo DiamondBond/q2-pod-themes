@@ -97,7 +97,7 @@ For the Unix layout shown here, set **Appearance → Home Screen → Layout** to
 
 Install or update both halves of your chosen pair to switch with **Appearance → Light Mode**. Restart once to apply an update to the active theme. Under **Appearance → Accent**, choose **Rose** (formerly **Music**), **Blue**, **Indigo**, **Mint** or **Graphite**. The menu highlight, Quick Settings, playback progress and system controls change immediately.
 
-Both pairs start with centred artwork on first use. An update keeps your saved layout. To see the track number and queue length, such as **2 of 12**, choose **Appearance → Now Playing → Layout → Left** and reopen Now Playing. To match the screenshots, choose **Centred** and turn off **Coloured Background** and **Fade Buttons**.
+On first use, **Cupertino Compact** and **Cupertino Compact Dark** put the artwork on the **Left** and show the track number and queue length above it. **Cupertino** and **Cupertino Dark** start **Centred**. Updates keep your saved layout. To switch, choose **Appearance → Now Playing → Layout** and reopen Now Playing. For the centred previews, turn off **Coloured Background** and **Fade Buttons**.
 
 On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 

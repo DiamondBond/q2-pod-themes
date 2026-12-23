@@ -1,6 +1,6 @@
 q2theme 1
 name Cupertino Dark
-version 3
+version 4
 author Q2 Pod
 base modern
 pair cupertino
@@ -10,9 +10,9 @@ clock off
 corners 10 9 2
 switch stock
 icon color
-accent #ff617e
-accent #ff617e Rose
-accent #58afff Blue
+accent #ff88a0
+accent #ff88a0 Rose
+accent #64b6ff Blue
 accent #ae9bff Indigo
 accent #5edac8 Mint
 accent #c0c2c8 Graphite
@@ -20,6 +20,7 @@ color raw
 color bg #1c1c1e
 color text #f5f5f7
 color muted #b7b7c0
+color select-text #171717
 color bar #1c1c1e
 color bar-text #f5f5f7
 color line #333336
