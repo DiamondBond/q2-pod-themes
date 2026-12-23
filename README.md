@@ -32,8 +32,8 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
-| <img src="screenshots/cupertino.png" width="380" alt="Cupertino split Home and Now Playing"> | Cupertino | 4 | Inter on soft white, with a rose selection and 39 px Home rows |
-| <img src="screenshots/cupertino-dark.png" width="380" alt="Cupertino Dark split Home and Now Playing"> | Cupertino Dark | 4 | Charcoal with a plum selection and 39 px Home rows |
+| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, a rose selection and centred artwork |
+| <img src="screenshots/cupertino-dark.png" width="380" alt="Cupertino Dark Home and Now Playing"> | Cupertino Dark | 4 | Cupertino’s dark half |
 | <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact split Home and Now Playing"> | Cupertino Compact | 4 | Cupertino with Classic’s 32 px menu rows |
 | <img src="screenshots/cupertino-32d.png" width="380" alt="Cupertino Compact Dark split Home and Now Playing"> | Cupertino Compact Dark | 4 | Cupertino Dark with Classic’s 32 px menu rows |
 | <img src="screenshots/atelier.png" width="380" alt="Atelier Home and Now Playing"> | Atelier | 4 | Space Grotesk on warm paper with a vermilion tab and a geometric print |
@@ -93,11 +93,9 @@ For the Unix layout shown here, set **Appearance → Home Screen → Layout** to
 
 **Atelier**, **Studio**, **Sorbet**, **Marquee** and **Carbon** keep Now Playing in the Left layout while selected. For the Home layouts shown here, use **Split** for Studio and **Full** for the other four. Studio uses the track’s format, bit depth or bitrate and sample rate when the player has them. The emulator used for these captures leaves the audio details blank and playback time at zero.
 
-**Cupertino 2** and **Cupertino Dark 2** keep the original 39 px Home rows. For thinner menus like Neo’s, choose **Cupertino Compact** or **Cupertino Compact Dark**. Their 32 px rows fit nine entries on the Library menu.
+**Cupertino Compact** and **Cupertino Compact Dark** open Home in **Split**, with album art beside the menu. Their 32 px rows fit nine entries on the Library menu. **Time in Title** starts off. The original **Cupertino** and **Cupertino Dark** still open Home at full width with taller rows.
 
-All four start with **Split** on Home and **Time in Title** off. Now Playing keeps the artwork centred. **Updating from version 1?** The player keeps your saved layout. To put album art beside the menu, choose **Appearance → Home Screen → Layout → Split**. Choose **Full** to use the entire width for the menu.
-
-Install both halves of the same size to switch with **Appearance → Light Mode**. Choose **Music**, **Blue**, **Indigo**, **Mint** or **Graphite** under **Appearance → Accent** for playback progress and system controls. The selection and Quick Settings keep their rose tint.
+Install both halves of your chosen pair to switch with **Appearance → Light Mode**. Both pairs keep Now Playing centred. Choose **Music**, **Blue**, **Indigo**, **Mint** or **Graphite** under **Appearance → Accent** for playback progress and system controls. The selection and Quick Settings keep their rose tint.
 
 For the look in the screenshots, turn off **Coloured Background** and **Fade Buttons** in **Appearance → Now Playing**.
 
