@@ -32,6 +32,8 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
+| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, a rose selection and centred artwork |
+| <img src="screenshots/cupertino-dark.png" width="380" alt="Cupertino Dark Home and Now Playing"> | Cupertino Dark | 4 | Cupertino’s dark half |
 
 ### Luminous
 
@@ -70,6 +72,10 @@ On **Q2 Pod 2.0.8** or later, install **Unix** once. Choose **Unix** in **System
 For the Unix layout shown here, set **Appearance → Home Screen → Layout** to **Full**. The Q2 remembers the layout for each theme. The screenshots come from QEMU, where playback time stays at zero and audio details are unavailable.
 
 ### Layouts and pairs
+
+Install **Cupertino** and **Cupertino Dark** together to switch with **Appearance → Light Mode**. Both open Home at full width and keep Now Playing centred. Choose **Music**, **Blue**, **Indigo**, **Mint** or **Graphite** under **Appearance → Accent** for playback progress and system controls. The selection and Quick Settings keep their rose tint.
+
+For the look in the screenshots, turn off **Coloured Background** and **Fade Buttons** in **Appearance → Now Playing**.
 
 On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 
