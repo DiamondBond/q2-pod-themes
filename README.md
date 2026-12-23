@@ -32,7 +32,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cd-discman.png" width="380" alt="CD Discman: Home and Now Playing"> | CD Discman | 4 | Warm cream Discman light half of CD Noir |
 | <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe: Home and Now Playing"> | Vinyl Strobe | 4 | Inspired by FiiO Music App, by wansimon91-eng |
 | <img src="screenshots/vinyl-light.png" width="380" alt="Vinyl Light: Home and Now Playing"> | Vinyl Light | 4 | Warm ivory light half of Vinyl Strobe, inspired by FiiO Music App |
-| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, a rose selection and centred artwork |
+| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Home and Now Playing"> | Cupertino | 4 | Q2 Pod, with Inter, five accents and centred artwork |
 | <img src="screenshots/cupertino-dark.png" width="380" alt="Cupertino Dark Home and Now Playing"> | Cupertino Dark | 4 | Cupertino’s dark half |
 | <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact split Home and Now Playing"> | Cupertino Compact | 4 | Cupertino with Classic’s 32 px menu rows |
 | <img src="screenshots/cupertino-32d.png" width="380" alt="Cupertino Compact Dark split Home and Now Playing"> | Cupertino Compact Dark | 4 | Cupertino Dark with Classic’s 32 px menu rows |
@@ -95,9 +95,9 @@ For the Unix layout shown here, set **Appearance → Home Screen → Layout** to
 
 **Cupertino Compact** and **Cupertino Compact Dark** open Home in **Split**, with album art beside the menu. Their 32 px rows fit nine entries on the Library menu. **Time in Title** starts off. The original **Cupertino** and **Cupertino Dark** still open Home at full width with taller rows.
 
-Install both halves of your chosen pair to switch with **Appearance → Light Mode**. Both pairs keep Now Playing centred. Choose **Music**, **Blue**, **Indigo**, **Mint** or **Graphite** under **Appearance → Accent** for playback progress and system controls. The selection and Quick Settings keep their rose tint.
+Install or update both halves of your chosen pair to switch with **Appearance → Light Mode**. Restart once to apply an update to the active theme. Under **Appearance → Accent**, choose **Rose** (formerly **Music**), **Blue**, **Indigo**, **Mint** or **Graphite**. The menu highlight, Quick Settings, playback progress and system controls change immediately.
 
-For the look in the screenshots, turn off **Coloured Background** and **Fade Buttons** in **Appearance → Now Playing**.
+Both pairs start with centred artwork on first use. An update keeps your saved layout. To see the track number and queue length, such as **2 of 12**, choose **Appearance → Now Playing → Layout → Left** and reopen Now Playing. To match the screenshots, choose **Centred** and turn off **Coloured Background** and **Fade Buttons**.
 
 On Q2 Pod 2.0.5 and later, **CD Noir** and **CD Discman** spin the album cover like a CD. **Vinyl Strobe** and **Vinyl Light** spin it as the label on a record. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork. Install both halves of a pair and select either one to switch between them with **Appearance → Light Mode**.
 

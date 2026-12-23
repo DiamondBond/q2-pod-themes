@@ -18,10 +18,10 @@ vinyl-strobe  2  4  Vinyl Strobe
 vinyl-light   2  4  Vinyl Light
 unix          1  5  Unix
 luminous-var  3  5  Luminous
-cupertino       1  4  Cupertino
-cupertino-dark  1  4  Cupertino Dark
-cupertino-32    1  4  Cupertino Compact
-cupertino-32d   1  4  Cupertino Compact Dark
+cupertino       3  4  Cupertino
+cupertino-dark  3  4  Cupertino Dark
+cupertino-32    2  4  Cupertino Compact
+cupertino-32d   2  4  Cupertino Compact Dark
 atelier       1  4  Atelier
 studio        1  4  Studio
 sorbet        1  5  Sorbet

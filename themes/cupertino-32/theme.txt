@@ -1,17 +1,17 @@
 q2theme 1
 name Cupertino Compact
-version 1
+version 2
 author Q2 Pod
 base compact
 pair cupertino-32d
-home mark chevron #982143
+home mark chevron
 home split
 clock off
 corners 8 8 2
 switch stock
 icon color
 accent #be1643
-accent #be1643 Music
+accent #be1643 Rose
 accent #0062d1 Blue
 accent #5741b6 Indigo
 accent #007467 Mint
@@ -20,18 +20,14 @@ color raw
 color bg #f5f5f7
 color text #1d1d1f
 color muted #61616a
-color select #fbe0e5
-color select-text #982143
 color bar #f5f5f7
 color bar-text #1d1d1f
 color line #e1e1e6
 panel modern
 panel bg #f5f5f7
 panel tile #e3e3e9
-panel tile-on #be1643
 panel text #1d1d1f
-panel accent #be1643
-playing lock centred
+playing centred
 page home_page
 font btn_playing 23
 font btn_localmusic 23

@@ -47,6 +47,7 @@ LINES = [
     (1, r'home (?:split|full)'),
     (1, rf'home mark (?:none|prompt|(?:dot|chevron)(?: {HEX})?)'),
     (1, r'list mark none'),
+    (1, r'playing (?:left|centred(?: 1\.x)?)'),
     (1, r'playing lock (?:left|centred)'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
@@ -476,8 +477,9 @@ def check_theme(tid, files, reader, before=None, overlay=0):
                 bad.append(f'line {n}: accent {name} again')
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
-            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'playing', 'cover')
-                   or line.startswith('home mark ') or words[0] == 'panel' and len(words) == 3 else words[0])
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover')
+                   or line.startswith(('home mark ', 'playing lock ', 'playing slide '))
+                   or words[0] == 'panel' and len(words) == 3 else words[0])
             if line == 'cover spin':
                 line += ' 33'  # firmware default
             if key in seen and not (seen[key] < overlay <= n):
@@ -763,6 +765,9 @@ def selftest(reader):
               ({'theme.txt': adding(b'caps bar\ncaps home\npage playing_page\nhide img_cover\n'
                                     b'font scrlabel_title 20')}, listing),
               ({'theme.txt': adding(b'home full\nclock on\nboot dark')}, listing),
+              ({'theme.txt': adding(b'playing centred')}, listing),
+              ({'theme.txt': adding(b'playing left')}, listing),
+              ({'theme.txt': adding(b'playing centred 1.x')}, listing),
               ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
               ({'theme.txt': adding(b'playing lock left\npage playing_page\nmove slide_indicator1 310 172')}, listing),
               ({'theme.txt': adding(b'playing lock centred\npage playing_page\nsize scroll_lrc 327 160\n'
@@ -853,6 +858,8 @@ def selftest(reader):
         ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'playing lock centre')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing centred 1xx')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing left\nplaying centred')}, listing, 'paper', 'playing again'),
         ({'theme.txt': adding(b'playing lock left\nplaying lock centred')}, listing, 'paper', 'playing lock again'),
         ({'theme.txt': adding(b'color scroll_lrc #abcdef')}, level(2), 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'page home_page\ncolor view_info #abcdef')}, level(2), 'paper', 'takes no rule'),

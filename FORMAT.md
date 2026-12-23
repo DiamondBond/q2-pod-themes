@@ -57,6 +57,7 @@ Each theme uses the highest level it needs. Level 1 covers colours and rules, le
 | `color bg #rrggbb` | The page colour. |
 | `battery icon`, `percent`, `both` or `inside` | The battery in the status bar: the icon, the percentage, both, or the percentage inside the icon. It applies under every base. |
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
+| `playing left`, `playing centred`, `playing centred 1.x` | On Q2 Pod 2.0.6 and later, choose the initial Now Playing layout. The listener can change it in **Appearance**. The 1.x preset starts centred with the status bar visible, a plain background and fixed buttons. |
 | `playing lock left`, `playing lock centred` | On Q2 Pod 2.0.7 and later, keep Now Playing in this layout while the theme is active. The user's saved layout stays intact. The status bar, button fade and background remain adjustable where available. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `home mark prompt` | Draw a 10 × 16 px `>` in the selected text colour on the left of Home’s main menu. It replaces `select.png` there alone. Submenus and other lists keep their usual selection. Earlier builds skip this line. |
@@ -88,6 +89,7 @@ accent #d65152 Deep Red
 - Each is drawn as the accent is: darkened until white text reads on it. So a bright colour draws darker than it is written.
 - A plain `accent #rrggbb` line beside the list is the accent on a Q2 Pod that reads no list: it skips a line with a name. A theme with a list keeps one, the colour of its first accent.
 - The selection follows the pick when the theme states no `color select` and has no `select.png`: those are one fixed colour.
+- Leave out `color select-text` and the colour on `home mark` to let the Q2 choose readable text and marks for each accent. For Quick Settings to follow the accent, omit `panel tile-on` and `panel accent`.
 - In a [pair](#light-and-dark-pairs), both themes list the same names in the same order, each with its own colours: one pick is both halves'.
 
 Q2 Pod 2.0.5 and later read these lines. An older one skips them and keeps the plain `accent` line's colour.
