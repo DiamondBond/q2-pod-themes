@@ -6,6 +6,10 @@ base compact
 home split
 home mark chevron
 clock on
+blur on
+popup blur on
+coverflow blur on
+controls raised
 icon color
 corners 11 6 0
 album art inset

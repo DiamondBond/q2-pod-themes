@@ -67,6 +67,9 @@ Each theme uses the highest level it needs. Level 1 covers colours and rules, le
 | `home mark prompt` | Draw a 10 × 16 px `>` in the selected text colour on the left of Home’s main menu. It replaces `select.png` there alone. Submenus and other lists keep their usual selection. Earlier builds skip this line. |
 | `list mark none` | Hide the right-hand arrows on Home and in lists. Leave out `home mark` to let `select.png` mark the current row on Home too. Older firmware keeps the arrows. |
 | `album art inset` | On Compact, centre a 44 px cover and its playing indicator in the 52 px album row. The text and tap area stay put. Older firmware keeps the full-size cover. |
+| `blur on` | Start with **Appearance → Blur** on. The playing cover colours the Split Home pane, Now Playing and its visualizer. The listener can change this. |
+| `popup blur on` | Start with **Popup Blur** on. **Appearance → Blur** shows this choice while enabled and keeps it when switched off. |
+| `coverflow blur on` | Start with **Cover Flow → Blurred Background** on. The background follows the selected album independently of **Blur**. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |
 | `boot dark` | Use the dark built-in startup logo while this theme is selected, even during Light Mode or Auto. A custom logo takes priority. Q2 Pod 2.0.5 and later read this line. |
 | `clock on`, `clock off` | Time in Title, chosen with the theme: on, the status bar shows the time; off, it names the page in front. |
@@ -227,6 +230,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
+| `controls raised` | Use rounded tiles and a thumb on the slider in Modern Quick Settings, and outlined dialogs and menus. |
 | `switch stock` | Keep the switch's usual knob and track colours on the selected row. Each half of a pair can choose separately. Older firmware skips this line. |
 | `color bar #rrggbb` | The status bar. |
 | `color bar-text #rrggbb` | The status bar's text and icons. |
