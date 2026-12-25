@@ -1,0 +1,56 @@
+q2theme 1
+name Q2 Midnight
+version 1
+author Q2 Pod
+base compact
+home split
+home mark chevron
+clock on
+icon color
+corners 11 12 1
+boot dark
+accent #2271E0
+accent #2271E0 Blue
+accent #1D3C9E Ocean
+accent #9AD9FF Sky
+accent #00B8A0 Lagoon
+accent #0C7638 Pine
+accent #9BD62F Lime
+accent #FFCB2E Sun
+accent #FF8B2B Sunset
+accent #E3123E Crimson
+accent #DB2A7B Rose
+accent #8B45E8 Violet
+accent #E4E7EC Silver
+color bg #111215
+color bar #111215
+color bar-text #F4F5F7
+color text #F4F5F7
+color muted #A5A8AE
+color line #2A2D32
+playing left
+panel modern
+panel bg #1C1D21
+panel tile #393C43
+panel text #F4F5F7
+page home_page
+font btn_playing 21
+font btn_localmusic 21
+font btn_coverflow 21
+font btn_folder 21
+font btn_rockbox 21
+font btn_pinned 21
+font btn_stream 21
+font btn_settings 21
+page playing_page
+move img_cover 28 2
+size img_cover 154 154
+move scrlabel_title 196 18
+font scrlabel_title 21
+move scrlabel_artist 196 52
+font scrlabel_artist 17
+color scrlabel_artist #A5A8AE
+move label_ipod_album 196 80
+font label_ipod_album 17
+color label_ipod_album #A5A8AE
+end
