@@ -7,7 +7,7 @@ home split
 home mark chevron
 clock on
 icon color
-corners 11 12 1
+corners 11 6 0
 boot dark
 accent #2271E0
 accent #2271E0 Blue
@@ -34,23 +34,27 @@ panel bg #1C1D21
 panel tile #393C43
 panel text #F4F5F7
 page home_page
-font btn_playing 21
-font btn_localmusic 21
-font btn_coverflow 21
-font btn_folder 21
-font btn_rockbox 21
-font btn_pinned 21
-font btn_stream 21
-font btn_settings 21
+font btn_playing 24
+font btn_localmusic 24
+font btn_coverflow 24
+font btn_folder 24
+font btn_rockbox 24
+font btn_pinned 24
+font btn_stream 24
+font btn_settings 24
 page playing_page
 move img_cover 28 2
 size img_cover 154 154
-move scrlabel_title 196 18
-font scrlabel_title 21
-move scrlabel_artist 196 52
-font scrlabel_artist 17
+move scrlabel_title 196 3
+font scrlabel_title 24
+move scrlabel_artist 196 36
+font scrlabel_artist 20
 color scrlabel_artist #A5A8AE
-move label_ipod_album 196 80
-font label_ipod_album 17
+move label_ipod_album 196 60
+font label_ipod_album 20
 color label_ipod_album #A5A8AE
+move img_playmode 184 115
+move img_fav 309 115
+font label_playtime 16
+font label_ipod_remain 16
 end

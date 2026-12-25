@@ -41,6 +41,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/marquee.png" width="380" alt="Marquee Home and Now Playing"> | Marquee | 4 | Large, high-contrast Atkinson Hyperlegible text with full-width song details in place of cover art |
 | <img src="screenshots/carbon.png" width="380" alt="Carbon Home and Now Playing"> | Carbon | 4 | A dot matrix record, Doto titles and a red play or pause symbol |
 | <img src="screenshots/after.png" width="380" alt="After Home and Now Playing"> | After | 4 | Inspired by [After’s music page](https://after.band/music/), with five photo portholes, torn paper and a brushed steel CD player |
+| <img src="screenshots/q2-midnight.png" width="380" alt="Q2 Midnight with split Home and the cover on the left in Now Playing"> | Q2 Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 
 ### Sorbet
 
