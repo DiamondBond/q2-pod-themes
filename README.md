@@ -70,17 +70,17 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.0.8** or l
 
 ### Vinyl Shelf
 
-By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.0** or later, install **Vinyl Shelf** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among sixteen 3D shelf and wall looks in **Appearance → Variant**. Nordic Oak is the default. Uses `playing bar off` (added in 2.1.0) to keep the full artwork clear of the status bar.
+By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.0** or later, install **Vinyl Shelf** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among sixteen 3D shelf and wall looks in **Appearance → Variant**. Nordic Oak is the default. Now Playing stays **Centred** with the status bar hidden.
 
 | Screenshot | Variant | Level | Design |
 |---|---|---|---|
 | <img src="screenshots/vinyl-shelf.png" width="380" alt="Nordic Oak Home and Now Playing"> | Nordic Oak | 5 | Warm linen wall, oak shelf and classic black vinyl |
-| <img src="screenshots/vinyl-shelf/vienna.png" width="380" alt="Vienna Hall Home and Now Playing"> | Vienna Hall | 5 | Burgundy French molding, brass shelf and champagne gold vinyl |
+| <img src="screenshots/vinyl-shelf/vienna.png" width="380" alt="Vienna Hall Home and Now Playing"> | Vienna Hall | 5 | Burgundy French moulding, brass shelf and champagne gold vinyl |
 | <img src="screenshots/vinyl-shelf/bluenote.png" width="380" alt="Blue Note Home and Now Playing"> | Blue Note | 5 | Navy vertical slats, brass shelf and dark vinyl |
 | <img src="screenshots/vinyl-shelf/sage.png" width="380" alt="Sage Cafe Home and Now Playing"> | Sage Cafe | 5 | Sage wainscoting, light oak shelf and cream vinyl |
 | <img src="screenshots/vinyl-shelf/city.png" width="380" alt="City Pop Home and Now Playing"> | City Pop | 5 | Cream wall, teal shelf and mint vinyl |
 | <img src="screenshots/vinyl-shelf/sakura.png" width="380" alt="Sakura Paper Home and Now Playing"> | Sakura Paper | 5 | Soft blush wall, dusty rose shelf and pink vinyl |
-| <img src="screenshots/vinyl-shelf/chrome.png" width="380" alt="Y2K Chrome Home and Now Playing"> | Y2K Chrome | 5 | Aluminum panel wall, metal rail and ice-blue CD |
+| <img src="screenshots/vinyl-shelf/chrome.png" width="380" alt="Y2K Chrome Home and Now Playing"> | Y2K Chrome | 5 | Aluminium panel wall, metal rail and ice-blue CD |
 | <img src="screenshots/vinyl-shelf/walnut.png" width="380" alt="Showa Walnut Home and Now Playing"> | Showa Walnut | 5 | Walnut shiplap planks, dark wood shelf and amber vinyl |
 | <img src="screenshots/vinyl-shelf/brick.png" width="380" alt="Brick Loft Home and Now Playing"> | Brick Loft | 5 | Dark running-bond brick wall, warm wood shelf and amber vinyl |
 | <img src="screenshots/vinyl-shelf/rock.png" width="380" alt="Rock Steel Home and Now Playing"> | Rock Steel | 5 | Corrugated steel wall, L-beam shelf and vermilion vinyl |

@@ -49,6 +49,8 @@ LINES = [
     (1, r'list mark none'),
     (1, r'playing (?:left|centred(?: 1\.x)?)'),
     (1, r'playing lock (?:left|centred)'),
+    (1, r'playing bar (?:on|off)'),
+    (1, r'playing icons keep'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'boot dark'),
@@ -66,7 +68,7 @@ LINES = [
     (2, rf'fade {NUMBER}'),
     (2, rf'grow {NUMBER}'),
     (1, r'page (?:playing_page|saverscreen_page|home_page)'),
-    (1, rf'(?P<rule>(?:hide|move|size|font|text) {WORDS})'),
+    (1, rf'(?P<rule>(?:hide|move|size|font|text|align|volume) {WORDS})'),
     (2, rf'(?P<rule>color \S+ {HEX})'),  # after the palette lines, let the reader check the widget
 ]
 # Lines a store theme doesn't have, each with the reason. They are taken before LINES: `font regular FILE` would
@@ -309,7 +311,7 @@ def check_picture(name, data, base):
         high = 32 if base == 'compact' else 64  # a compact row is 32 px: a taller tile's corners shrink to a third of it
         want, ok = f'3 to 128 wide and 3 to {high} high on {base or "its base"}', 3 <= w <= 128 and 3 <= h <= high
     elif name == 'playing.png':
-        want, ok = 'at most 375 x 294', 0 < w <= 375 and 0 < h <= 294
+        want, ok = 'at most 375 x 320', 0 < w <= 375 and 0 < h <= 320
     elif name in ('mask.png', 'overlay.png'):
         want, ok = 'at most 256 x 256', 0 < w <= 256 and 0 < h <= 256
         if name == 'mask.png' and colour != 6:
@@ -478,7 +480,7 @@ def check_theme(tid, files, reader, before=None, overlay=0):
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
             key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover')
-                   or line.startswith(('home mark ', 'playing lock ', 'playing slide '))
+                   or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing icons ', 'playing slide '))
                    or words[0] == 'panel' and len(words) == 3 else words[0])
             if line == 'cover spin':
                 line += ' 33'  # firmware default
@@ -770,6 +772,8 @@ def selftest(reader):
               ({'theme.txt': adding(b'playing centred 1.x')}, listing),
               ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
               ({'theme.txt': adding(b'playing lock left\npage playing_page\nmove slide_indicator1 310 172')}, listing),
+              ({'theme.txt': adding(b'playing left\nplaying lock centred\nplaying bar off\nplaying icons keep\nvolume beside\n'
+                                    b'volume font 0\npage playing_page\nalign scrlabel_title left')}, listing),
               ({'theme.txt': adding(b'playing lock centred\npage playing_page\nsize scroll_lrc 327 160\n'
                                     b'move view_info 24 8\nsize visualizer 327 186')}, listing),
               ({'theme.txt': adding(b'page playing_page\ncolor scroll_lrc #f2f3f5\ncolor view_info #ffffff\n'
@@ -858,6 +862,9 @@ def selftest(reader):
         ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'playing lock centre')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing bar on\nplaying bar off')}, listing, 'paper', 'playing bar again'),
+        ({'theme.txt': adding(b'volume font 7')}, listing, 'paper', 'takes no rule'),
+        ({'theme.txt': adding(b'page playing_page\nalign scrlabel_title middle')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'playing centred 1xx')}, listing, 'paper', 'no line FORMAT.md knows'),
         ({'theme.txt': adding(b'playing left\nplaying centred')}, listing, 'paper', 'playing again'),
         ({'theme.txt': adding(b'playing lock left\nplaying lock centred')}, listing, 'paper', 'playing lock again'),
@@ -950,8 +957,8 @@ def selftest(reader):
         ({'theme.txt': paper, 'select.png': make_png(2, 32)}, level(4), 'paper', 'not 3 to 128 wide'),
         ({'theme.txt': paper, 'select.png': make_png(12, 65)}, level(4), 'paper', 'not 3 to 128 wide'),
         ({'theme.txt': paper, 'select.png': make_png(12, 33)}, level(4), 'paper', 'to 32 high on compact'),
-        ({'theme.txt': paper, 'playing.png': make_png(376, 294)}, level(4), 'paper', 'not at most 375 x 294'),
-        ({'theme.txt': paper, 'playing.png': make_png(375, 295)}, level(4), 'paper', 'not at most 375 x 294'),
+        ({'theme.txt': paper, 'playing.png': make_png(376, 320)}, level(4), 'paper', 'not at most 375 x 320'),
+        ({'theme.txt': paper, 'playing.png': make_png(375, 321)}, level(4), 'paper', 'not at most 375 x 320'),
         ({'theme.txt': paper, 'backdrop.png': make_png(375, 319)}, level(4), 'paper', 'not 375 x 320'),
         ({'theme.txt': paper, 'backdrop.png': make_png(375, 320, alpha=254)}, level(4), 'paper', 'alpha below 255'),
         ({'theme.txt': paper, 'bar.png': make_png(375, 26, short=2)}, level(4), 'paper', 'stb_image refuses'),

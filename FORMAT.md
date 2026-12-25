@@ -59,6 +59,10 @@ Each theme uses the highest level it needs. Level 1 covers colours and rules, le
 | `home split`, `home full` | Home's layout, chosen with the theme: Split, the menu beside the playing song's art, or Full, the menu across the screen. |
 | `playing left`, `playing centred`, `playing centred 1.x` | On Q2 Pod 2.0.6 and later, choose the initial Now Playing layout. The listener can change it in **Appearance**. The 1.x preset starts centred with the status bar visible, a plain background and fixed buttons. |
 | `playing lock left`, `playing lock centred` | On Q2 Pod 2.0.7 and later, keep Now Playing in this layout while the theme is active. The user's saved layout stays intact. The status bar, button fade and background remain adjustable where available. |
+| `playing bar on`, `playing bar off` | On Q2 Pod 2.1.0 and later, show or hide the status bar on Now Playing in both layouts while the theme is active. The user's saved choice stays intact. |
+| `playing icons keep` | On Q2 Pod 2.0.8 and later, keep Return, More, the heart and play mode in place on all four Now Playing pages. |
+| `volume beside` | On Q2 Pod 2.0.9 and later, show speakers in place of the times and a percentage in place of the page dots while the wheel changes the volume. Both times must sit level with the progress bar. |
+| `volume font N` | On Q2 Pod 2.0.9 and later, set the size of Now Playing's volume number from 8 to 28 px. 0 hides the number and keeps the bar. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `home mark prompt` | Draw a 10 × 16 px `>` in the selected text colour on the left of Home’s main menu. It replaces `select.png` there alone. Submenus and other lists keep their usual selection. Earlier builds skip this line. |
 | `list mark none` | Hide the right-hand arrows on Home and in lists. Leave out `home mark` to let `select.png` mark the current row on Home too. Older firmware keeps the arrows. |
@@ -134,6 +138,7 @@ A `page` line naming another page names none, and the rules under it are skipped
 | `size W WIDTH HEIGHT` | Sizes W from its top left, held to its box: the cover a square of the smaller of WIDTH and HEIGHT, from 40 px; text from 12 px. W is then held inside the box as a move is. On a widget that moves but keeps its own size, the WIDTH x HEIGHT area at its top left that it is centred in. |
 | `color W #rrggbb` | Set the text colour of widget W on Now Playing. This is a [level 2](#level-2) rule. |
 | `font W PX` | W's text size, held to 8 to 120 px and to W's height. 0, or W's own size, clears it. |
+| `align W left`, `align W center`, `align W right` | Aligns the text of a Now Playing label that takes a `font` rule. Q2 Pod 2.0.9 and later. |
 | `text W WORDS` | A Home row's words in place of its name. At most 24 characters and 40 bytes, with single ASCII spaces, no other space and no control character; other words give the row none. |
 
 Numbers are whole numbers, `-` allowed, held to ±30,000. For each widget the last rule of a kind wins, and a hide stays. The rules apply once as the page opens, and Home's at each layout.
@@ -150,7 +155,7 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 | | `label_playtime`, `label_ipod_remain` | hide, move, size, font, color |
 | | `slider_play` | hide, move, size |
 | | `slider_vol` | move, size |
-| | `slide_indicator1` | hide on Left, move on either layout |
+| | `slide_indicator1` | hide on Left, move and color on either layout |
 | | `scroll_lrc`, `view_info`, `visualizer` | move, size, color |
 | Lock screen | `view_timeinfo`, `view_playinfo`, `img_slide` | hide, move |
 | | `clock_time`, `clock_date`, `label_battery`, `img_battery`, `scrlabel_title`, `scrlabel_artist` | hide |
@@ -247,7 +252,7 @@ The firmware draws text with stb_truetype, which checks little of a font. `tools
 |---|---|---|
 | `bar.png` | 375 wide, 26 high on `compact`, 30 on `minimal` and `modern` | The status bar's picture. |
 | `select.png` | 3 to 128 wide; 3 to 32 high on `compact`, 3 to 64 on `minimal` and `modern` | A nine-slice tile behind the selected row: [below](#the-selection-tile). |
-| `playing.png` | At most 375 x 294 | Now Playing's picture, drawn under the widgets on the art page. It may have alpha. Use `playing slide` to keep part of it on every page. |
+| `playing.png` | At most 375 x 320, or 375 x 294 before Q2 Pod 2.0.8 | Now Playing's picture, drawn under the widgets on the art page. It may have alpha. Use `playing slide` to keep part of it on every page. |
 | `backdrop.png` | 375 x 320 | A picture under the lists. It is opaque: no alpha channel, or every alpha 255. |
 | `select2.png` | `select.png`'s size, at most 65,536 bytes | `select.png` without its mark, drawn in its place in a blink's off half: [Motion](#motion). |
 | `mask.png` | At most 256 x 256, RGBA | The alpha channel gives the album cover its shape. |

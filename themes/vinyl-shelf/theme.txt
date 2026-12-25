@@ -17,6 +17,22 @@ volume beside
 volume font 12
 playing icons keep
 playing slide 0 0 1 1
+home mark dot #5D4432
+accent #5D4432
+color bg #EFE8DB
+color text #2B1E14
+color muted #6A5645
+color select #D9D3C7
+color select-text #2B1E14
+color bar #E3DCD0
+color bar-text #2B1E14
+color line #D2CCC1
+panel bg #FBF6ED
+panel tile #DFD8CD
+panel tile-on #5D4432
+panel text #2B1E14
+panel accent #5D4432
+icon #62574C
 variant oak Nordic Oak
 variant vienna Vienna Hall
 variant bluenote Blue Note
@@ -49,7 +65,6 @@ size scrlabel_artist 210 20
 font scrlabel_artist 16
 move label_ipod_album 38 284
 size label_ipod_album 210 18
-font label_ipod_album 15
 align scrlabel_title left
 align scrlabel_artist left
 align label_ipod_album left
@@ -68,4 +83,6 @@ font label_ipod_remain 11
 move label_ipod_quality 55 18
 size label_ipod_quality 265 22
 font label_ipod_quality 13
+color slide_indicator1 #5D4432
+color label_ipod_quality #6A5645
 end
