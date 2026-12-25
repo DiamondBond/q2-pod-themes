@@ -1,0 +1,19 @@
+home mark dot #5D4432
+accent #5D4432
+color bg #EFE8DB
+color text #2B1E14
+color muted #6A5645
+color select #D9D3C7
+color select-text #2B1E14
+color bar #E3DCD0
+color bar-text #2B1E14
+color line #D2CCC1
+panel bg #FBF6ED
+panel tile #DFD8CD
+panel tile-on #5D4432
+panel text #2B1E14
+panel accent #5D4432
+icon #62574C
+page playing_page
+color slide_indicator1 #5D4432
+color label_ipod_quality #6A5645

@@ -68,6 +68,29 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.0.8** or l
 | <img src="screenshots/luminous-var/sunlit.png" width="380" alt="Gold Home and Now Playing"> | Gold | 5 | Brown lettering and gold accents on ivory |
 | <img src="screenshots/luminous-var/solar.png" width="380" alt="Solar Home and Now Playing"> | Solar | 5 | Black lettering and a vivid yellow record on amber |
 
+### Vinyl Shelf
+
+By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.0** or later, install **Vinyl Shelf** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among sixteen 3D shelf and wall looks in **Appearance → Variant**. Nordic Oak is the default. Uses `playing bar off` (added in 2.1.0) to keep the full artwork clear of the status bar.
+
+| Screenshot | Variant | Level | Design |
+|---|---|---|---|
+| <img src="screenshots/vinyl-shelf.png" width="380" alt="Nordic Oak Home and Now Playing"> | Nordic Oak | 5 | Warm linen wall, oak shelf and classic black vinyl |
+| <img src="screenshots/vinyl-shelf/vienna.png" width="380" alt="Vienna Hall Home and Now Playing"> | Vienna Hall | 5 | Burgundy French molding, brass shelf and champagne gold vinyl |
+| <img src="screenshots/vinyl-shelf/bluenote.png" width="380" alt="Blue Note Home and Now Playing"> | Blue Note | 5 | Navy vertical slats, brass shelf and dark vinyl |
+| <img src="screenshots/vinyl-shelf/sage.png" width="380" alt="Sage Cafe Home and Now Playing"> | Sage Cafe | 5 | Sage wainscoting, light oak shelf and cream vinyl |
+| <img src="screenshots/vinyl-shelf/city.png" width="380" alt="City Pop Home and Now Playing"> | City Pop | 5 | Cream wall, teal shelf and mint vinyl |
+| <img src="screenshots/vinyl-shelf/sakura.png" width="380" alt="Sakura Paper Home and Now Playing"> | Sakura Paper | 5 | Soft blush wall, dusty rose shelf and pink vinyl |
+| <img src="screenshots/vinyl-shelf/chrome.png" width="380" alt="Y2K Chrome Home and Now Playing"> | Y2K Chrome | 5 | Aluminum panel wall, metal rail and ice-blue CD |
+| <img src="screenshots/vinyl-shelf/walnut.png" width="380" alt="Showa Walnut Home and Now Playing"> | Showa Walnut | 5 | Walnut shiplap planks, dark wood shelf and amber vinyl |
+| <img src="screenshots/vinyl-shelf/brick.png" width="380" alt="Brick Loft Home and Now Playing"> | Brick Loft | 5 | Dark running-bond brick wall, warm wood shelf and amber vinyl |
+| <img src="screenshots/vinyl-shelf/rock.png" width="380" alt="Rock Steel Home and Now Playing"> | Rock Steel | 5 | Corrugated steel wall, L-beam shelf and vermilion vinyl |
+| <img src="screenshots/vinyl-shelf/midnight.png" width="380" alt="Velvet Hex Home and Now Playing"> | Velvet Hex | 5 | Purple acoustic hex wall and magenta vinyl |
+| <img src="screenshots/vinyl-shelf/acid.png" width="380" alt="Acid Club Home and Now Playing"> | Acid Club | 5 | Brutalist concrete slabs and acid-green vinyl |
+| <img src="screenshots/vinyl-shelf/bauhaus.png" width="380" alt="Bauhaus Ochre Home and Now Playing"> | Bauhaus Ochre | 5 | Concrete grey wall, dark Quick Settings panel and ochre yellow vinyl |
+| <img src="screenshots/vinyl-shelf/mist.png" width="380" alt="Glass Mist Home and Now Playing"> | Glass Mist | 5 | Ice-blue wall, frosted shelf and white vinyl |
+| <img src="screenshots/vinyl-shelf/bamboo.png" width="380" alt="Zen Bamboo Home and Now Playing"> | Zen Bamboo | 5 | Ink-green shoji rails, bamboo shelf and jade vinyl |
+| <img src="screenshots/vinyl-shelf/noir.png" width="380" alt="Cinema Noir Home and Now Playing"> | Cinema Noir | 5 | Venetian-blind slate wall and silver vinyl |
+
 ### Unix
 
 On **Q2 Pod 2.0.8** or later, install **Unix** once. Choose **Unix** in **System settings → Appearance → Theme**, then use **Appearance → Variant** to switch between the eleven looks. Summer is the default. An update keeps the selected variant. Older versions of the App Store skip the collection.
