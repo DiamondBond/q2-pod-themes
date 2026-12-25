@@ -1,0 +1,71 @@
+q2theme 1
+name Vinyl Shelf
+version 1
+author wansimon91-eng
+base minimal
+home split
+caps bar
+caps home
+clock on
+color raw
+switch stock
+panel modern
+battery inside
+playing lock centred
+playing bar off
+volume beside
+volume font 12
+playing icons keep
+playing slide 0 0 1 1
+variant oak Nordic Oak
+variant vienna Vienna Hall
+variant bluenote Blue Note
+variant sage Sage Cafe
+variant city City Pop
+variant sakura Sakura Paper
+variant chrome Y2K Chrome
+variant walnut Showa Walnut
+variant brick Brick Loft
+variant rock Rock Steel
+variant midnight Velvet Hex
+variant acid Acid Club
+variant bauhaus Bauhaus Ochre
+variant mist Glass Mist
+variant bamboo Zen Bamboo
+variant noir Cinema Noir
+page playing_page
+move img_cover 87 46
+size img_cover 162 162
+move slide_indicator1 187 309
+move scroll_lrc 26 44
+size scroll_lrc 323 140
+move view_info 26 47
+size view_info 323 150
+move scrlabel_title 38 240
+size scrlabel_title 210 28
+font scrlabel_title 24
+move scrlabel_artist 38 268
+size scrlabel_artist 210 20
+font scrlabel_artist 16
+move label_ipod_album 38 284
+size label_ipod_album 210 18
+font label_ipod_album 15
+align scrlabel_title left
+align scrlabel_artist left
+align label_ipod_album left
+move img_fav 234 233
+move img_playmode 284 233
+move slider_play 78 282
+size slider_play 219 32
+move slider_vol 78 296
+size slider_vol 219 4
+move label_playtime 38 291
+size label_playtime 36 14
+font label_playtime 11
+move label_ipod_remain 301 291
+size label_ipod_remain 36 14
+font label_ipod_remain 11
+move label_ipod_quality 55 18
+size label_ipod_quality 265 22
+font label_ipod_quality 13
+end

@@ -1,0 +1,20 @@
+home mark dot #C9A96E
+boot dark
+accent #C9A96E
+color bg #23332C
+color text #F3F0E6
+color muted #ADBCB2
+color select #3D4B45
+color select-text #F3F0E6
+color bar #1B2822
+color bar-text #F3F0E6
+color line #42504A
+panel bg #32433C
+panel tile #4A5B54
+panel tile-on #C9A96E
+panel text #F3F0E6
+panel accent #C9A96E
+icon #5D7267
+page playing_page
+color slide_indicator1 #C9A96E
+color label_ipod_quality #ADBCB2
