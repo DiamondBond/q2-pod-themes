@@ -62,7 +62,7 @@ Each theme uses the highest level it needs. Level 1 covers colours and rules, le
 | `playing bar on`, `playing bar off` | On Q2 Pod 2.1.0 and later, show or hide the status bar on Now Playing in both layouts while the theme is active. The user's saved choice stays intact. |
 | `playing icons keep` | On Q2 Pod 2.0.8 and later, keep Return, More, the heart and play mode in place on all four Now Playing pages. |
 | `volume beside` | On Q2 Pod 2.0.9 and later, show speakers in place of the times and a percentage in place of the page dots while the wheel changes the volume. Both times must sit level with the progress bar. |
-| `volume font N` | On Q2 Pod 2.0.9 and later, set the size of Now Playing's volume number from 8 to 28 px. 0 hides the number and keeps the bar. |
+| `volume font N` | On Q2 Pod 2.0.9 and later, set the size of Now Playing's volume number from 8 to 28 px. 0 hides the number and keeps the bar. From Q2 Pod 2.1.2 the number takes the colour of `color label_playtime`. |
 | `home mark dot`, `home mark chevron`, `home mark none` | The mark on Home's selected row: a dot, a chevron or neither. A dot or a chevron may take a colour: `home mark dot #rrggbb`. Q2 Pod 2.0.3 and later; an older one skips the line. |
 | `home mark prompt` | Draw a 10 × 16 px `>` in the selected text colour on the left of Home’s main menu. It replaces `select.png` there alone. Submenus and other lists keep their usual selection. Earlier builds skip this line. |
 | `list mark none` | Hide the right-hand arrows on Home and in lists. Leave out `home mark` to let `select.png` mark the current row on Home too. Older firmware keeps the arrows. |
