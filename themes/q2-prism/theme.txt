@@ -1,5 +1,5 @@
 q2theme 1
-name Q2 Prism
+name Prism
 version 1
 author Q2 Pod
 base compact

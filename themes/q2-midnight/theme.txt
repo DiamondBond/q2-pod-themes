@@ -1,5 +1,5 @@
 q2theme 1
-name Q2 Midnight
+name Midnight
 version 1
 author Q2 Pod
 base compact
