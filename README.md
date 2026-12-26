@@ -44,7 +44,9 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/q2-midnight.png" width="380" alt="Q2 Midnight with split Home and the cover on the left in Now Playing"> | Q2 Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 | <img src="screenshots/q2-prism.png" width="380" alt="Q2 Prism showing Split Home and Now Playing with blue glass controls"> | Q2 Prism | 2 | Split Home and twelve accents, with the playing cover’s colours behind smoked glass controls. |
 
-### Q2 Prism
+### Q2 Midnight and Q2 Prism
+
+On Split Home, turn on **Appearance → Home Screen → Full Cover** to fill the right side with album art. Turn it off to bring back the smaller cover with the song title and artist. Midnight and Prism remember this separately. Midnight already fills the panel when **Blur** is off, so it hides the switch then.
 
 Prism opens with the blue accent and the cover on the left. Choose another colour in **Appearance → Accent** or switch to **Centred** in **Now Playing**. Prism remembers those choices separately from Midnight.
 
