@@ -231,6 +231,7 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
+| `material glass` | Give the selection, playback controls, Modern panels and dialogs translucent fills and directional highlights. Reduce Motion turns off the glide, press animation and playhead pulse. Use `controls raised` as well to keep raised controls on older firmware. |
 | `controls raised` | Use rounded tiles and a slider thumb in Modern Quick Settings, outlined dialogs and menus, bold Home labels, a rounded battery and a larger Halo cover. Halo is the initial visualizer until the listener picks one. |
 | `switch stock` | Keep the switch's usual knob and track colours on the selected row. Each half of a pair can choose separately. Older firmware skips this line. |
 | `color bar #rrggbb` | The status bar. |

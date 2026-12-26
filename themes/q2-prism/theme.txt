@@ -1,0 +1,71 @@
+q2theme 1
+name Q2 Prism
+version 1
+author Q2 Pod
+base compact
+home split
+home mark chevron
+clock on
+blur on
+popup blur on
+coverflow blur on
+controls raised
+material glass
+icon color
+corners 13 6 1
+album art inset
+album header
+boot dark
+accent #3988FF
+accent #3988FF Blue
+accent #4761ED Ocean
+accent #6FC9FF Sky
+accent #1AD6CB Lagoon
+accent #21B578 Pine
+accent #AFDA50 Lime
+accent #FFD45B Sun
+accent #FF944F Sunset
+accent #FF4663 Crimson
+accent #FF61AC Rose
+accent #A581FF Violet
+accent #C0CCE0 Silver
+color bg #090B10
+color bar #090B10
+color bar-text #F7F9FF
+color text #F7F9FF
+color muted #B4BBCB
+color line #252B38
+playing left
+volume font 16
+panel modern
+panel bg #141923
+panel tile #3B4457
+panel text #F7F9FF
+page home_page
+font btn_playing 23
+font btn_localmusic 23
+font btn_coverflow 23
+font btn_folder 23
+font btn_rockbox 23
+font btn_pinned 23
+font btn_stream 23
+font btn_settings 23
+page playing_page
+move img_cover 22 3
+size img_cover 156 156
+move scrlabel_title 195 9
+size scrlabel_title 160 30
+font scrlabel_title 25
+move scrlabel_artist 195 45
+size scrlabel_artist 160 24
+font scrlabel_artist 21
+move label_ipod_album 195 71
+size label_ipod_album 160 23
+font label_ipod_album 18
+color label_ipod_album #B4BBCB
+move img_playmode 189 112
+move img_fav 300 112
+color label_ipod_pos #CDD3E0
+font label_playtime 16
+font label_ipod_remain 16
+end
