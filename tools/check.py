@@ -48,6 +48,7 @@ LINES = [
     (1, rf'home mark (?:none|prompt|(?:dot|chevron)(?: {HEX})?)'),
     (1, r'list mark none'),
     (1, r'album art inset'),
+    (1, r'album header'),
     (1, r'playing (?:left|centred(?: 1\.x)?)'),
     (1, r'playing lock (?:left|centred)'),
     (1, r'playing bar (?:on|off)'),
@@ -484,7 +485,7 @@ def check_theme(tid, files, reader, before=None, overlay=0):
                 bad.append(f'line {n}: accent {name} again')
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
-            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover')
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover', 'album')
                    or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing icons ', 'playing slide '))
                    or words[0] == 'panel' and len(words) == 3 else words[0])
             if line == 'cover spin':
@@ -813,6 +814,7 @@ def selftest(reader):
               ({'theme.txt': adding(b'home mark none')}, listing),
               ({'theme.txt': adding(b'list mark none')}, listing),
               ({'theme.txt': adding(b'album art inset')}, listing),
+              ({'theme.txt': adding(b'album art inset\nalbum header')}, listing),
               ({'theme.txt': adding(b'blur on\npopup blur on\ncoverflow blur on')}, listing),
               ({'theme.txt': adding(b'controls raised')}, level(2)),
               ({'theme.txt': adding(b'backdrop menus'), 'backdrop.png': pictures['backdrop.png']}, level(4)),

@@ -13,6 +13,7 @@ controls raised
 icon color
 corners 11 6 0
 album art inset
+album header
 boot dark
 accent #2271E0
 accent #2271E0 Blue
