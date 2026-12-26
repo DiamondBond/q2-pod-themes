@@ -9,6 +9,7 @@ clock on
 blur on
 popup blur on
 coverflow blur on
+full cover on
 controls raised
 material glass
 icon color

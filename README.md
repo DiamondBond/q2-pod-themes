@@ -46,7 +46,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 ### Q2 Midnight and Q2 Prism
 
-On Split Home, turn on **Appearance → Home Screen → Full Cover** to fill the right side with album art. Turn it off to bring back the smaller cover with the song title and artist. Midnight and Prism remember this separately. Midnight already fills the panel when **Blur** is off, so it hides the switch then.
+On Split Home, Prism starts with album art filling the right side, and Midnight with a smaller cover above the song title and artist. Switch either one in **Appearance → Home Screen → Full Cover**. Midnight and Prism remember this separately. Midnight already fills the panel when **Blur** is off, so it hides the switch then.
 
 Prism opens with the blue accent and the cover on the left. Choose another colour in **Appearance → Accent** or switch to **Centred** in **Now Playing**. Prism remembers those choices separately from Midnight.
 
