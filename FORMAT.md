@@ -69,7 +69,7 @@ Each theme uses the highest level it needs. Level 1 covers colours and rules, le
 | `album art inset` | On Compact, centre a 44 px cover and its playing indicator in the 52 px album row. The text and tap area stay put. Older firmware keeps the full-size cover. |
 | `album header` | On Compact, show the cover, artist, year when available and song count above Play All on a single album. Song rows use the track number or the row number. Independent of `album art inset` and Blur. |
 | `blur on` | Start with **Appearance → Blur** on. The playing cover colours the Split Home pane, Now Playing and its visualizer. The listener can change this. |
-| `full cover on` | Start with **Appearance → Home Screen → Full Cover** on. Album art fills the right side of Split Home without captions. The switch appears with Blur or `material glass` and leaves Now Playing unchanged. Older firmware skips this line. |
+| `full cover on`, `full cover off` | Offer **Appearance → Home Screen → Full Cover** and start with it on or off. Album art fills the right side of Split Home without captions. The switch appears only with this line, while Blur is on or with `material glass`, and leaves Now Playing unchanged. Older firmware skips this line. |
 | `popup blur on` | Start with **Popup Blur** on. **Appearance → Blur** shows this choice while enabled and keeps it when switched off. |
 | `coverflow blur on` | Start with **Cover Flow → Blurred Background** on. The background follows the selected album independently of **Blur**. |
 | `icon color`, `icon mono`, `icon #rrggbb` | Show icons in colour, in grey or with a tint. Q2 Pod 2.0.3 and later read this line. Older versions keep the base theme's icons. |

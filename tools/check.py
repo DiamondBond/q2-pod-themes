@@ -56,7 +56,7 @@ LINES = [
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'blur on'),
-    (1, r'full cover on'),
+    (1, r'full cover (?:off|on)'),
     (1, r'popup blur on'),
     (1, r'coverflow blur on'),
     (2, r'controls raised'),
