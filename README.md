@@ -43,6 +43,8 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/q2-midnight.png" width="380" alt="Midnight with split Home and the cover on the left in Now Playing"> | Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 | <img src="screenshots/q2-prism.png" width="380" alt="Prism showing Split Home and Now Playing with blue glass controls"> | Prism | 2 | Split Home and twelve accents, with the playing cover’s colours behind smoked glass controls. |
 | <img src="screenshots/q2-prism-light.png" width="380" alt="Prism Light showing Split Home and Now Playing with a pale page and blue selection"> | Prism Light | 2 | Prism’s light half |
+| <img src="screenshots/monodeck-neg.png" width="380" alt="Monodeck Negative: Home and Now Playing"> | Monodeck Negative | 4 | Monochrome pixel player with Departure Mono, a spinning optical disc and an EQ L/R meter, by wansimon91-eng |
+| <img src="screenshots/monodeck-pos.png" width="380" alt="Monodeck Positive: Home and Now Playing"> | Monodeck Positive | 4 | Reflective silver LCD light half of Monodeck Negative |
 
 ### Midnight and Prism
 
@@ -163,6 +165,8 @@ Install both **Neo** and **Neo Light** to switch between them with **Appearance 
 Choose **Appearance → Now Playing → Layout → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read. Version 2 gives this line more room in both themes.
 
 The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
+
+**Monodeck Negative** and **Monodeck Positive** are a monochrome retro Light/Dark pair built on `base compact` with a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, `Departure Mono` (SIL OFL 1.1) and a 52 px touch target on the progress bar. Install both halves and pick either one to switch with **Appearance → Light Mode** (or **Auto**).
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Appearance → Status Bar → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
