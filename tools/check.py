@@ -610,16 +610,25 @@ def package_errors(tid, files):
         if len(parts) == 2 and bundle and parts[0] in MODES:
             if parts[1] not in ('theme.txt', *PICTURES):
                 bad.append(f'{path}: a mode holds only a palette and pictures')
+            elif parts[1] == 'theme.txt' and body and b'end' in body.splitlines():
+                bad.append(f'{path}: expected a palette fragment without end')
         elif len(parts) > 1 and (len(parts) != 3 or parts[0] != 'variants' or parts[1] not in variants):
             bad.append(f'{path}: expected variants/<declared id>/<file> or a bundle mode')
         if not body or parts[-1] not in FILES:
             bad.append(f'{path}: expected a theme file')
         elif bundle and path.startswith('variants/') and parts[-1] == 'theme.txt' and setting(body, 'boot') is not None:
             bad.append(f'{path}: a bundle cannot set boot')
-        groups.setdefault('/'.join(parts[:-1]), []).append(body or b'')
+        groups.setdefault('/'.join(parts[:-1]), {})[parts[-1]] = body or b''
     for group, data in groups.items():
-        if len(data) > FOLDER_MAX or sum(map(len, data)) > UNPACK_MAX:
+        if len(data) > FOLDER_MAX or sum(map(len, data.values())) > UNPACK_MAX:
             bad.append(f'{group or tid}: over {FOLDER_MAX} files or {UNPACK_MAX:,} bytes')
+    if bundle:
+        for mode in MODES:
+            shared = groups.get('', {}).keys() | groups.get(mode, {}).keys()
+            for vid in ['', *sorted(variants)]:
+                names = shared | groups.get(f'variants/{vid}', {}).keys()
+                if len(names) > FOLDER_MAX:
+                    bad.append(f'{mode} {vid or tid}: over {FOLDER_MAX} files after merging')
     return bad
 
 
@@ -949,6 +958,9 @@ def selftest(reader):
         ({**bundle, 'light/theme.txt': b''}, level(6), 'paper', 'missing or empty'),
         ({**bundle, 'light/theme.txt': bundle['dark/theme.txt']}, level(6), 'paper', 'light color bg'),
         ({**bundle, 'dark/theme.txt': bundle['dark/theme.txt'] + b'home split\n'}, level(6), 'paper', 'only palette'),
+        ({**bundle, 'light/theme.txt': b'q2theme 1\ncolor bg #ffffff\nend\n'}, level(6), 'paper', 'palette fragment'),
+        ({**bundle, **{f'{p}.png': b'x' for p in ('bar', 'playing', 'mask', 'marks', 'select', 'overlay', 'backdrop')},
+          'light/motion.png': b'x'}, level(6), 'paper', 'files after merging'),
         ({**bundle, 'light/theme.txt': b'color bg #fffaff\naccent #445566 Sky\n'}, level(6), 'paper', 'same accent'),
         ({**bundle, 'dark/bold.ttf': font}, level(6), 'paper', 'only a palette and pictures'),
         ({**bundle, 'dark/bar.png': b'broken'}, level(6), 'paper', 'bar.png'),
