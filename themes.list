@@ -6,22 +6,16 @@ cassette      5  4  Cassette
 bunny-bow     5  4  Bunny Bow
 winamp        3  4  Winamp
 luna-xp       2  3  Luna XP
-dial          2  4  Dial
-dial-ink      2  4  Dial Ink
+dial          3  6  Dial
 terminus      3  4  Terminus
 oled          3  3  OLED
-neo           2  4  Neo
-neo-light     2  4  Neo Light
-cd-noir       1  4  CD Noir
-cd-discman    1  4  CD Discman
-vinyl-strobe  2  4  Vinyl Strobe
-vinyl-light   2  4  Vinyl Light
+neo           3  6  Neo
+cd-noir       2  6  CD Noir
+vinyl-strobe  3  6  Vinyl Strobe
 unix          1  5  Unix
 luminous-var  3  5  Luminous
-cupertino       5  4  Cupertino
-cupertino-dark  5  4  Cupertino Dark
-cupertino-32    4  4  Cupertino Compact
-cupertino-32d   5  5  Cupertino Compact Dark
+cupertino       6  6  Cupertino
+cupertino-32    6  6  Cupertino Compact
 atelier       1  4  Atelier
 sorbet        1  5  Sorbet
 marquee       1  4  Marquee
@@ -29,5 +23,4 @@ carbon        1  4  Carbon
 after         2  4  After
 vinyl-shelf   1  5  Vinyl Shelf
 q2-midnight   1  2  Midnight
-q2-prism      2  2  Prism
-q2-prism-light  1  2  Prism Light
+q2-prism      3  6  Prism

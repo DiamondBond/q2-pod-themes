@@ -3,33 +3,34 @@
 
 python3 tools/pack.py [ID ...]    (no ID: every theme)
 
-Every file of the folder and its variants (including fonts, pictures and licences), in name order,
+Every file of the folder, modes and variants (including fonts, pictures and licences), in name order,
 with a fixed date and mode, deflated at level 9: the same files give the same zip with the same zlib."""
 import pathlib
 import sys
 import zipfile
+
+if __package__:
+    from .check import ID, package_errors, theme_files
+else:
+    from check import ID, package_errors, theme_files
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def pack(tid):
     folder = ROOT/'themes'/tid
-    if not (folder/'theme.txt').is_file():
+    if not ID.fullmatch(tid) or len(tid) > 15 or not (folder/'theme.txt').is_file():
         sys.exit(f'No theme {tid!r}: no themes/{tid}/theme.txt')
+    files = theme_files(folder)
+    if errors := package_errors(tid, files):
+        sys.exit(f'{tid}: ' + '; '.join(errors))
     out = ROOT/'dist'/f'{tid}.zip'
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, 'w') as z:
-        for f in sorted(folder.rglob('*')):
-            if f.is_symlink():
-                sys.exit(f'{f}: a theme cannot contain a symlink')
-            if not f.is_file():
-                continue
-            path = f.relative_to(folder)
-            if len(path.parts) != 1 and (len(path.parts) != 3 or path.parts[0] != 'variants'):
-                sys.exit(f'{f}: expected variants/<id>/<file>')
-            info = zipfile.ZipInfo(f'Q2Pod/themes/{tid}/{path.as_posix()}', (1980, 1, 1, 0, 0, 0))
+        for path, data in sorted(files.items()):
+            info = zipfile.ZipInfo(f'Q2Pod/themes/{tid}/{path}', (1980, 1, 1, 0, 0, 0))
             info.create_system, info.external_attr, info.compress_type = 3, 0o644 << 16, zipfile.ZIP_DEFLATED
-            z.writestr(info, f.read_bytes(), compresslevel=9)
+            z.writestr(info, data, compresslevel=9)
     print(out.relative_to(ROOT))
 
 

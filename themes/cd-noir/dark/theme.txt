@@ -1,0 +1,8 @@
+home mark dot #ECEAE0
+accent #B8BEC8
+color bg #1F2227
+color text #F2F3F5
+color muted #9EA4AE
+color bar #1F2227
+color bar-text #F2F3F5
+color line #2E333B

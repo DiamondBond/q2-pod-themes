@@ -1,0 +1,9 @@
+accent #E8541E
+color bg #F4EFE6
+color text #1D1B18
+color muted #5F594F
+color select #EAE2D2
+color select-text #1D1B18
+color bar #F4EFE6
+color bar-text #1D1B18
+color line #D9CFB9

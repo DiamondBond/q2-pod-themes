@@ -1,21 +1,13 @@
 q2theme 1
 name Vinyl Strobe
-version 2
+version 3
 author wansimon91-eng
 base minimal
-pair vinyl-light
+bundle vinyl-strobe
+replaces vinyl-light
 home split
-home mark dot #E86A24
 caps home
 clock on
-boot dark
-accent #E2641E
-color bg #212327
-color text #F2F3F5
-color muted #9A9DA6
-color bar #212327
-color bar-text #F2F3F5
-color line #2F3238
 battery inside
 icon mono
 cover spin 53

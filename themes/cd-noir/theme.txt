@@ -1,21 +1,13 @@
 q2theme 1
 name CD Noir
-version 1
+version 2
 author wansimon91-eng
 base minimal
-pair cd-discman
+bundle cd-noir
+replaces cd-discman
 home split
-home mark dot #ECEAE0
 caps home
 clock on
-boot dark
-accent #B8BEC8
-color bg #1F2227
-color text #F2F3F5
-color muted #9EA4AE
-color bar #1F2227
-color bar-text #F2F3F5
-color line #2E333B
 battery inside
 icon mono
 cover spin 53

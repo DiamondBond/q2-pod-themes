@@ -1,0 +1,21 @@
+home mark chevron #ffffff
+accent #428ad6
+accent #428ad6 Blue
+accent #d63839 Red
+accent #c9a816 Yellow
+accent #39ae63 Green
+accent #31a6a5 Teal
+accent #9c59ce Purple
+accent #d64a8a Pink
+accent #d96826 Orange
+accent #b08b57 Desert
+accent #768f3f Olive
+accent #5b8fa8 Glacier
+accent #3e54a3 Deep Blue
+accent #9e324b Burgundy
+color bg #ffffff
+color text #141414
+color muted #5a5c62
+color bar #ffffff
+color bar-text #141414
+color line #e6e7ef
