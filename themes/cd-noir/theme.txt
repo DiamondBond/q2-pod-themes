@@ -4,7 +4,6 @@ version 2
 author wansimon91-eng
 base minimal
 bundle cd-noir
-replaces cd-discman
 home split
 caps home
 clock on

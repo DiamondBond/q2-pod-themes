@@ -13,13 +13,13 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 ### One download for both modes
 
-**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino** and **Cupertino Compact** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected.
+**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact** and **Monodeck** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
 
-Upgrading from two folders? Install or update the single listing and restart once if the theme is active. The player recognises either previous selection. The Store saves the folder it replaces in `.q2/store/<id>.theme-legacy` and leaves the other folder on the card. You can still use the old separate themes on their own. Firmware that reads up to level 5 skips the new listings.
+Upgrading from two folders? Install or update the single listing and restart once if the theme is active. If you use the half that is no longer listed, such as CD Discman, Dial Ink, Neo Light or Prism Light, choose the combined theme once. The old folder stays on the card and still works on its own. Firmware that reads up to level 5 skips the new listings.
 
 ## Themes
 
-The catalogue has 27 themes. Where two previews share a row, the dark mode is above the light mode.
+The catalogue has 26 themes. Where two previews share a row, the dark mode is above the light mode.
 
 | Screenshot | Theme | Level | From |
 |---|---|---|---|
@@ -30,22 +30,21 @@ The catalogue has 27 themes. Where two previews share a row, the dark mode is ab
 | <img src="screenshots/bunny-bow.png" width="380" alt="Bunny Bow: Home and Now Playing"> | Bunny Bow | 4 | Y2 Reborn's Bunny Bow |
 | <img src="screenshots/winamp.png" width="380" alt="Winamp: Home and Now Playing"> | Winamp | 4 | Y2 Reborn's Winamp |
 | <img src="screenshots/luna-xp.png" width="380" alt="Luna XP: Home and Now Playing"> | Luna XP | 3 | Y2 Reborn's Luna XP, by eNKay |
-| <img src="screenshots/dial.png" width="380" alt="Dial Ink in dark mode, Home and Now Playing"><br><img src="screenshots/dial/light.png" width="380" alt="Dial in light mode, Home and Now Playing"> | Dial | 6 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
+| <img src="screenshots/dial.png" width="380" alt="Dial in dark mode, Home and Now Playing"><br><img src="screenshots/dial/light.png" width="380" alt="Dial in light mode, Home and Now Playing"> | Dial | 6 | Inspired by BasilSkyWalk's [NeoDial](https://github.com/BasilSkyWalk/NeoDial) |
 | <img src="screenshots/terminus.png" width="380" alt="Terminus Home and Now Playing"> | Terminus | 4 | Q2 Pod, with pixel lettering based on Terminus Font |
 | <img src="screenshots/oled.png" width="380" alt="OLED Home and Now Playing"> | OLED | 3 | Q2 Pod, with typography inspired by [q2-coda](https://github.com/312-dev/q2-coda/blob/main/docs/oled-design.md) |
-| <img src="screenshots/neo.png" width="380" alt="Neo in dark mode, Home and Now Playing"><br><img src="screenshots/neo/light.png" width="380" alt="Neo Light in light mode, Home and Now Playing"> | Neo | 6 | The look of jackngzx's [Q2 Neo](https://github.com/jackngzx/q2-neo) |
-| <img src="screenshots/cd-noir.png" width="380" alt="CD Noir in dark mode, Home and Now Playing"><br><img src="screenshots/cd-noir/light.png" width="380" alt="CD Discman in light mode, Home and Now Playing"> | CD Noir | 6 | Gunmetal CD player and cream CD Discman, by wansimon91-eng |
-| <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe in dark mode, Home and Now Playing"><br><img src="screenshots/vinyl-strobe/light.png" width="380" alt="Vinyl Light in light mode, Home and Now Playing"> | Vinyl Strobe | 6 | Dark and ivory turntables inspired by FiiO Music App, by wansimon91-eng |
-| <img src="screenshots/cupertino.png" width="380" alt="Cupertino Dark in dark mode, Home and Now Playing"><br><img src="screenshots/cupertino/light.png" width="380" alt="Cupertino in light mode, Home and Now Playing"> | Cupertino | 6 | Q2 Pod, with Inter, 16 accents and centred artwork |
-| <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact Dark in dark mode, Home and Now Playing"><br><img src="screenshots/cupertino-32/light.png" width="380" alt="Cupertino Compact in light mode, Home and Now Playing"> | Cupertino Compact | 6 | Cupertino with Classic’s 32 px menu rows and [Follow Accent and Wine](#cupertino-compact) |
+| <img src="screenshots/neo.png" width="380" alt="Neo in dark mode, Home and Now Playing"><br><img src="screenshots/neo/light.png" width="380" alt="Neo in light mode, Home and Now Playing"> | Neo | 6 | The look of jackngzx's [Q2 Neo](https://github.com/jackngzx/q2-neo) |
+| <img src="screenshots/cd-noir.png" width="380" alt="CD Noir in dark mode, Home and Now Playing"><br><img src="screenshots/cd-noir/light.png" width="380" alt="CD Noir in light mode, Home and Now Playing"> | CD Noir | 6 | CD player in gunmetal or cream, by wansimon91-eng |
+| <img src="screenshots/vinyl-strobe.png" width="380" alt="Vinyl Strobe in dark mode, Home and Now Playing"><br><img src="screenshots/vinyl-strobe/light.png" width="380" alt="Vinyl Strobe in light mode, Home and Now Playing"> | Vinyl Strobe | 6 | Dark and ivory turntables inspired by FiiO Music App, by wansimon91-eng |
+| <img src="screenshots/cupertino.png" width="380" alt="Cupertino in dark mode, Home and Now Playing"><br><img src="screenshots/cupertino/light.png" width="380" alt="Cupertino in light mode, Home and Now Playing"> | Cupertino | 6 | Q2 Pod, with Inter, 16 accents and centred artwork |
+| <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact in dark mode, Home and Now Playing"><br><img src="screenshots/cupertino-32/light.png" width="380" alt="Cupertino Compact in light mode, Home and Now Playing"> | Cupertino Compact | 6 | Cupertino with Classic’s 32 px menu rows and [Follow Accent and Wine](#cupertino-compact) |
 | <img src="screenshots/atelier.png" width="380" alt="Atelier Home and Now Playing"> | Atelier | 4 | Space Grotesk on warm paper with a vermilion tab and a geometric print |
 | <img src="screenshots/marquee.png" width="380" alt="Marquee Home and Now Playing"> | Marquee | 4 | Large, high-contrast Atkinson Hyperlegible text with full-width song details in place of cover art |
 | <img src="screenshots/carbon.png" width="380" alt="Carbon Home and Now Playing"> | Carbon | 4 | A dot matrix record, Doto titles and a red play or pause symbol |
 | <img src="screenshots/after.png" width="380" alt="After Home and Now Playing"> | After | 4 | Inspired by [After’s music page](https://after.band/music/), with five photo portholes, torn paper and a brushed steel CD player |
 | <img src="screenshots/q2-midnight.png" width="380" alt="Midnight with split Home and the cover on the left in Now Playing"> | Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
-| <img src="screenshots/q2-prism.png" width="380" alt="Prism in dark mode, Home and Now Playing"><br><img src="screenshots/q2-prism/light.png" width="380" alt="Prism Light in light mode, Home and Now Playing"> | Prism | 6 | Split Home, twelve accents and [Classic Modern’s Cover Flow popup](#midnight-and-prism) |
-| <img src="screenshots/monodeck-neg.png" width="380" alt="Monodeck Negative: Home and Now Playing"> | Monodeck Negative | 4 | Monochrome pixel player with Departure Mono, a spinning optical disc and an EQ L/R meter, by wansimon91-eng |
-| <img src="screenshots/monodeck-pos.png" width="380" alt="Monodeck Positive: Home and Now Playing"> | Monodeck Positive | 4 | Reflective silver LCD light half of Monodeck Negative |
+| <img src="screenshots/q2-prism.png" width="380" alt="Prism in dark mode, Home and Now Playing"><br><img src="screenshots/q2-prism/light.png" width="380" alt="Prism in light mode, Home and Now Playing"> | Prism | 6 | Split Home, twelve accents and [Classic Modern’s Cover Flow popup](#midnight-and-prism) |
+| <img src="screenshots/monodeck.png" width="380" alt="Monodeck in dark mode, Home and Now Playing"><br><img src="screenshots/monodeck/light.png" width="380" alt="Monodeck in light mode, Home and Now Playing"> | Monodeck | 6 | Monochrome pixel player with Departure Mono, a spinning optical disc and an EQ L/R meter, by wansimon91-eng |
 
 ### Midnight and Prism
 
@@ -53,7 +52,7 @@ On Split Home, Prism starts with album art filling the right side, and Midnight 
 
 Prism opens with the blue accent and the cover on the left. Choose another colour in **Appearance → Accent** or switch to **Centred** in **Now Playing**. Prism remembers those choices separately from Midnight.
 
-Prism Light uses deeper versions of the same twelve accents for white lettering. Active controls take the accent. Press a button to see the face sink and the edge reverse. Disabled controls stay visible with a muted face.
+Light mode uses deeper versions of the same twelve accents for white lettering. Active controls take the accent. Press a button to see the face sink and the edge reverse. Disabled controls stay visible with a muted face.
 
 Both modes use Classic Modern’s transitions. In Cover Flow, tap the middle cover or press Centre to turn it over. Turn the wheel to choose a song, then press Centre to play it or Return to close the list.
 
@@ -141,7 +140,7 @@ Select **Cupertino Compact** in **Settings → System → Appearance → Theme**
 - **Follow Accent** is the default. The menu and Quick Settings use your choice of 16 colours in **Appearance → Accent**. **Accent → Wine** uses white text.
 - **Wine** restores the original flat burgundy highlight with pale pink text and a matching arrow. The menu and Quick Settings stay Wine in either mode. **Accent** still changes playback progress and switches.
 
-![Cupertino Compact Dark with the Wine variant and Rose progress bar](screenshots/cupertino-32/wine.png)
+![Cupertino Compact in dark mode with the Wine variant and Rose progress bar](screenshots/cupertino-32/wine.png)
 
 For earlier firmware, [version 4](https://github.com/DiamondBond/q2-pod-themes/releases/tag/cupertino-32d-4) has all 16 accents.
 
@@ -155,23 +154,23 @@ For earlier firmware, [version 4](https://github.com/DiamondBond/q2-pod-themes/r
 
 **Appearance → Accent** offers 16 colours in both layouts. Rose (formerly Music), Blue, Indigo, Mint and Graphite keep their places. The other choices are Magenta, Red, Orange, Yellow, Green, Teal, Cyan, Purple, Pink, Wine and Grey. Your choice applies immediately to playback progress and system controls. The menu highlight and Quick Settings follow it unless you choose the [Wine variant](#cupertino-compact).
 
-**Rose** is the default accent. **Accent → Wine** brings back the original Cupertino Dark highlight with white lettering. Choose **Magenta** for a stronger contrast between active controls and the dark background.
+**Rose** is the default accent. **Accent → Wine** brings back the original burgundy highlight with white lettering. Choose **Magenta** for a stronger contrast between active controls and the dark background.
 
 On first use, **Cupertino Compact** puts the artwork on the **Left** and shows the track number and queue length above it. **Cupertino** starts **Centred**. Updates keep your saved layout. To switch, choose **Appearance → Now Playing → Layout** and reopen Now Playing. For the centred previews, turn off **Coloured Background** and **Fade Buttons**.
 
-**CD Noir** spins the album cover like a CD. Switch to light mode for CD Discman. **Vinyl Strobe** spins the cover as the label on a record, with an ivory finish in light mode. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork.
+**CD Noir** spins the album cover like a CD. Light mode has a cream player. **Vinyl Strobe** spins the cover as the label on a record, with an ivory finish in light mode. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork.
 
 Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Appearance → Now Playing → Layout → Left**. The quality line shows the audio details the player can read from the track.
 
 OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, including when Light Mode is on or set to Auto. Your custom boot logo still takes priority.
 
-**Neo** turns on rounded selections and adds thirteen colours to **Accent**. Choose **Light Mode → On** for Neo Light.
+**Neo** turns on rounded selections and adds thirteen colours to **Accent**. Choose **Light Mode → On** for its light look.
 
 Choose **Appearance → Now Playing → Layout → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read.
 
 The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
 
-**Monodeck Negative** and **Monodeck Positive** are a monochrome retro Light/Dark pair built on `base compact` with a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, [Departure Mono](themes/monodeck-neg/LICENSE.txt) (SIL OFL 1.1) and a 52 px touch target on the progress bar. Install both halves and pick either one to switch with **Appearance → Light Mode** (or **Auto**).
+**Monodeck** is a monochrome retro player, white on black or dark ink on a silver LCD. It has a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, [Departure Mono](themes/monodeck/LICENSE.txt) (SIL OFL 1.1) and a 52 px touch target on the progress bar. Switch looks with **Appearance → Light Mode**.
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Appearance → Status Bar → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 

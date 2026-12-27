@@ -4,7 +4,6 @@ version 6
 author Q2 Pod
 base compact
 bundle cupertino-32
-replaces cupertino-32d
 variant accent Follow Accent
 variant wine Wine
 home mark chevron

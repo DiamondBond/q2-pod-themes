@@ -4,7 +4,6 @@ version 6
 author Q2 Pod
 base modern
 bundle cupertino
-replaces cupertino-dark
 home mark chevron
 home full
 clock off

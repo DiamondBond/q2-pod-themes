@@ -1,4 +1,4 @@
-Dial and Dial Ink, themes for Q2 Pod. Their pictures (select.png, select2.png, playing.png, motion.png,
+Dial, a theme for Q2 Pod. Its pictures (select.png, select2.png, playing.png, motion.png,
 backdrop.png) are drawn by tools/make.py. Inspired by NeoDial by BasilSkyWalk (https://github.com/BasilSkyWalk/NeoDial):
 paper and ink with one signal-orange accent, and a pointer over a dial. No NeoDial code or files are used.
 

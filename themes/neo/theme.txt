@@ -4,7 +4,6 @@ version 3
 author Q2 Pod
 base compact
 bundle neo
-replaces neo-light
 home split
 icon mono
 clock on

@@ -4,7 +4,6 @@ version 3
 author wansimon91-eng
 base minimal
 bundle vinyl-strobe
-replaces vinyl-light
 home split
 caps home
 clock on

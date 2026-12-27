@@ -1,8 +1,8 @@
 q2theme 1
-name Monodeck Positive
+name Monodeck
 version 1
 author wansimon91-eng
-pair monodeck-neg
+bundle monodeck
 base compact
 caps bar
 home full
@@ -22,22 +22,7 @@ volume font 13
 fade 60
 grow 2
 playing slide 0 40 375 186
-accent #141814
-color bg #c6ccc4
-color text #141814
-color muted #3e463e
-color select #141814
-color select-text #c6ccc4
-color bar #bac0b8
-color bar-text #141814
-color line #a6aca4
 panel modern
-panel bg #d4dad2
-panel tile #b4bab2
-panel tile-on #141814
-panel text #141814
-panel accent #141814
-icon #282e28
 page home_page
 font btn_playing 19
 font btn_localmusic 19

@@ -4,7 +4,6 @@ version 3
 author Q2 Pod
 base compact
 bundle q2-prism
-replaces q2-prism-light
 home split
 home mark chevron
 clock on

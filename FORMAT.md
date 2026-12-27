@@ -1,6 +1,6 @@
 # The theme format
 
-A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and nine pictures. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
+A theme is a folder: `themes/<id>/` in this repo, `Q2Pod/themes/<id>/` on the card. It holds `theme.txt` and, where it needs them, files with fixed names: two fonts and nine pictures. A [bundle](#level-6) also has a `dark` and a `light` folder. No line of `theme.txt` names a file, so a theme can't make the firmware open a path of its own choosing.
 
 `theme.txt` is Q2 Pod's card theme format, `q2theme 1`, the format of Q2 Theme Studio's `/Q2Pod/theme.txt`, with the lines below. A theme from this repo works as that file too, for the lines the firmware reads there.
 
@@ -19,7 +19,7 @@ The firmware reserves `coverflow`, `downpic`, `q2`, `sldp` and `tidal` for card 
 | `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png`, `mask.png`, `overlay.png`, `marks.png` | 4 | The pictures: [Level 4](#level-4). |
 | `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
-Only `theme.txt` is required. Use at most eight files and 1 MiB in the folder. A [collection](#level-5) can also have a `variants` folder. A [bundle](#level-6) has `dark` and `light` folders and can include variants. Keep review screenshots in `screenshots/` so the ZIP holds only what the card needs.
+Only `theme.txt` is required, with a palette for each mode in a bundle. Use at most eight files and 1 MiB in the folder. A [collection](#level-5) can also have a `variants` folder. A [bundle](#level-6) has `dark` and `light` folders and can include variants. Keep review screenshots in `screenshots/` so the ZIP holds only what the card needs.
 
 ## theme.txt
 
@@ -233,8 +233,8 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
 | `material glass` | Give the selection and controls translucent faces and a bevel. Pressing reverses the edge and strengthens the fill. Active controls take the accent and disabled controls are muted. Reduce Motion keeps instant press feedback and skips the glide, compression and pulse. Include `controls raised` for older players. |
-| `transitions classic` | Use Classic Modern’s page, list, wheel and Cover Flow motion. The selection moves directly to the next row. Keep the base theme’s layout and colours. |
-| `coverflow popup` | Turn a cover over to Classic Modern’s compact track panel with its fonts and row spacing. Combine with `transitions classic` for the animation to Now Playing and back. Reduce Motion opens and closes the panel immediately. |
+| `transitions classic` | Use Classic Modern’s page, list, wheel and Cover Flow motion. The selection moves directly to the next row. Keep the base theme’s layout and colours. Older firmware skips this line. |
+| `coverflow popup` | Turn a cover over to Classic Modern’s compact track panel with its fonts and row spacing. Combine with `transitions classic` for the animation to Now Playing and back when the artwork fits. Reduce Motion opens and closes the panel immediately. Older firmware skips this line. |
 | `controls raised` | Use rounded tiles and a slider thumb in Modern Quick Settings, outlined dialogs and menus, bold Home labels, a rounded battery and a larger Halo cover. Halo is the initial visualizer until the listener picks one. |
 | `switch stock` | Keep the switch's usual knob and track colours on the selected row. Each half of a pair can choose separately. Older firmware skips this line. |
 | `color bar #rrggbb` | The status bar. |
@@ -339,7 +339,6 @@ name Slate
 version 2
 base compact
 bundle slate
-replaces slate-day
 home split
 end
 ```
@@ -354,8 +353,8 @@ end
 
 - Write each palette without a header or final `end`. Include exactly one `color bg` in the correct [half](#light-and-dark-pairs). Use only colour settings for text, selections, the bar, separators, panels, icons and the Home mark, plus accents. List the same accent names in the same order. The colours can differ.
 - The player combines the root, then the mode, then the chosen variant. A picture comes from the variant first, then the mode, then the root. Keep the dimensions and frame layout compatible. Use one shared layout, font set and variant list. Keep each merged text within 16,384 bytes including the saved variant id.
-- For an upgrade, keep one existing id, increase its version and put the other id in `replaces`. Omit this optional line for a new theme. An existing partner with a reciprocal link and the same base is folded into the bundle’s picker row. Its folder stays on the card. The first Store conversion saves the folder it replaces under `.q2/store/<id>.theme-legacy`.
-- Keep each folder and each merged look within eight files and 1 MiB. With both modes and sixteen variants, the archive can hold at most 152 files and 19 MiB unpacked. Earlier firmware skips level 6 rows.
+- To combine a published pair, keep one of the ids and increase its version. Take the other id out of `themes.list`. Someone who uses that half keeps it until they choose the combined theme.
+- Keep each folder and each merged look within eight files and 1 MiB. `tools/pack.py` refuses a folder or a file over its limit, as the player doesn't check them. With both modes and sixteen variants, the archive can hold at most 152 files and 19 MiB unpacked. Earlier firmware skips level 6 rows.
 - Use `screenshots/<id>.png` for dark and `screenshots/<id>/light.png` for light. Include previews of additional variants as for level 5.
 
 ## themes.list

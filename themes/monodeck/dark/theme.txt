@@ -1,0 +1,15 @@
+color bg #000000
+accent #f0f0f0
+color text #f0f0f0
+color muted #94989e
+color select #f0f0f0
+color select-text #000000
+color bar #000000
+color bar-text #f0f0f0
+color line #000000
+panel bg #121417
+panel tile #24282e
+panel tile-on #f0f0f0
+panel text #f0f0f0
+panel accent #f0f0f0
+icon #595d65

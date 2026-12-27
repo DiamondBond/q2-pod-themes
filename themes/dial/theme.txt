@@ -4,7 +4,6 @@ version 3
 author js-surya, inspired by NeoDial by BasilSkyWalk
 base compact
 bundle dial
-replaces dial-ink
 home split
 clock on
 list mark none
