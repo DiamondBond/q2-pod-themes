@@ -19,7 +19,7 @@ Upgrading from two folders? Install or update the single listing and restart onc
 
 ## Themes
 
-The catalogue has 25 themes. Where two previews share a row, the dark mode is above the light mode.
+The catalogue has 27 themes. Where two previews share a row, the dark mode is above the light mode.
 
 | Screenshot | Theme | Level | From |
 |---|---|---|---|
@@ -44,6 +44,8 @@ The catalogue has 25 themes. Where two previews share a row, the dark mode is ab
 | <img src="screenshots/after.png" width="380" alt="After Home and Now Playing"> | After | 4 | Inspired by [After’s music page](https://after.band/music/), with five photo portholes, torn paper and a brushed steel CD player |
 | <img src="screenshots/q2-midnight.png" width="380" alt="Midnight with split Home and the cover on the left in Now Playing"> | Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 | <img src="screenshots/q2-prism.png" width="380" alt="Prism in dark mode, Home and Now Playing"><br><img src="screenshots/q2-prism/light.png" width="380" alt="Prism Light in light mode, Home and Now Playing"> | Prism | 6 | Split Home, twelve accents and [Classic Modern’s Cover Flow popup](#midnight-and-prism) |
+| <img src="screenshots/monodeck-neg.png" width="380" alt="Monodeck Negative: Home and Now Playing"> | Monodeck Negative | 4 | Monochrome pixel player with Departure Mono, a spinning optical disc and an EQ L/R meter, by wansimon91-eng |
+| <img src="screenshots/monodeck-pos.png" width="380" alt="Monodeck Positive: Home and Now Playing"> | Monodeck Positive | 4 | Reflective silver LCD light half of Monodeck Negative |
 
 ### Midnight and Prism
 
@@ -168,6 +170,8 @@ OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, inclu
 Choose **Appearance → Now Playing → Layout → Left** to see the file format, bit depth and sample rate below the album. For MP3 and AAC, the player shows bitrate in place of bit depth. It skips details it can't read.
 
 The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
+
+**Monodeck Negative** and **Monodeck Positive** are a monochrome retro Light/Dark pair built on `base compact` with a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, [Departure Mono](themes/monodeck-neg/LICENSE.txt) (SIL OFL 1.1) and a 52 px touch target on the progress bar. Install both halves and pick either one to switch with **Appearance → Light Mode** (or **Auto**).
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Appearance → Status Bar → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 
