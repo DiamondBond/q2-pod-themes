@@ -37,18 +37,20 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 | <img src="screenshots/cupertino-32.png" width="380" alt="Cupertino Compact split Home and Now Playing"> | Cupertino Compact | 4 | Cupertino with Classic’s 32 px menu rows |
 | <img src="screenshots/cupertino-32d.png" width="380" alt="Cupertino Compact Dark with the default Rose accent"> | Cupertino Compact Dark | 5 | Classic’s 32 px menu rows with [Follow Accent and Wine](#cupertino-compact-dark) |
 | <img src="screenshots/atelier.png" width="380" alt="Atelier Home and Now Playing"> | Atelier | 4 | Space Grotesk on warm paper with a vermilion tab and a geometric print |
-| <img src="screenshots/studio.png" width="380" alt="Studio Home and Now Playing"> | Studio | 4 | A split menu, graphite panels and cyan timing. Now Playing shows the track’s audio quality when available. |
 | <img src="screenshots/marquee.png" width="380" alt="Marquee Home and Now Playing"> | Marquee | 4 | Large, high-contrast Atkinson Hyperlegible text with full-width song details in place of cover art |
 | <img src="screenshots/carbon.png" width="380" alt="Carbon Home and Now Playing"> | Carbon | 4 | A dot matrix record, Doto titles and a red play or pause symbol |
 | <img src="screenshots/after.png" width="380" alt="After Home and Now Playing"> | After | 4 | Inspired by [After’s music page](https://after.band/music/), with five photo portholes, torn paper and a brushed steel CD player |
 | <img src="screenshots/q2-midnight.png" width="380" alt="Midnight with split Home and the cover on the left in Now Playing"> | Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 | <img src="screenshots/q2-prism.png" width="380" alt="Prism showing Split Home and Now Playing with blue glass controls"> | Prism | 2 | Split Home and twelve accents, with the playing cover’s colours behind smoked glass controls. |
+| <img src="screenshots/q2-prism-light.png" width="380" alt="Prism Light showing Split Home and Now Playing with a pale page and blue selection"> | Prism Light | 2 | Prism’s light half |
 
 ### Midnight and Prism
 
 On Split Home, Prism starts with album art filling the right side, and Midnight with a smaller cover above the song title and artist. Switch either one in **Appearance → Home Screen → Full Cover**. Midnight and Prism remember this separately. Midnight already fills the panel when **Blur** is off, so it hides the switch then.
 
 Prism opens with the blue accent and the cover on the left. Choose another colour in **Appearance → Accent** or switch to **Centred** in **Now Playing**. Prism remembers those choices separately from Midnight.
+
+Install **Prism Light** beside Prism and **Appearance → Light Mode** switches between the two, including on **Auto**. Both list the same twelve accents, deeper in Prism Light so white text stays readable on the selection.
 
 **Blur** colours Home and Now Playing with the album art. **Popup Blur** uses the screen behind a menu, and **Cover Flow → Blurred Background** follows the album in front. Turn on **Reduce Motion** to move the highlight immediately and keep the playhead steady. Firmware without [`material glass`](FORMAT.md#level-2) uses the raised controls it supports.
 
@@ -136,7 +138,7 @@ For earlier firmware, [version 4](https://github.com/DiamondBond/q2-pod-themes/r
 
 ### Layouts and pairs
 
-**Atelier**, **Studio**, **Sorbet**, **Marquee**, **Carbon** and **After** keep Now Playing in the Left layout while selected. For the Home layouts shown here, use **Split** for Studio and **Full** for the others. Studio and After show the track’s format, bit depth or bitrate and sample rate when the player has them. The emulator used for these captures leaves the audio details blank and playback time at zero.
+**Atelier**, **Sorbet**, **Marquee**, **Carbon** and **After** keep Now Playing in the Left layout while selected. For the Home layouts shown here, use **Full**. After shows the track’s format, bit depth or bitrate and sample rate when the player has them. The emulator used for these captures leaves the audio details blank and playback time at zero.
 
 **After** spins your album cover on the CD during playback. Turn on **Reduce Motion** to keep the cover upright. The five pictures on Home and the Library menu were generated for this theme. The headings use [After Serif](themes/after/LICENSE.txt), adapted from Liberation Serif.
 

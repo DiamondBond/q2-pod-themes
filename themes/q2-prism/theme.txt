@@ -1,8 +1,9 @@
 q2theme 1
 name Prism
-version 1
+version 2
 author Q2 Pod
 base compact
+pair q2-prism-light
 home split
 home mark chevron
 clock on
@@ -63,10 +64,8 @@ font scrlabel_artist 21
 move label_ipod_album 195 71
 size label_ipod_album 160 23
 font label_ipod_album 18
-color label_ipod_album #B4BBCB
 move img_playmode 189 112
 move img_fav 300 112
-color label_ipod_pos #CDD3E0
 font label_playtime 16
 font label_ipod_remain 16
 end

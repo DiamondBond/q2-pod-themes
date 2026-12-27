@@ -23,11 +23,11 @@ cupertino-dark  5  4  Cupertino Dark
 cupertino-32    4  4  Cupertino Compact
 cupertino-32d   5  5  Cupertino Compact Dark
 atelier       1  4  Atelier
-studio        1  4  Studio
 sorbet        1  5  Sorbet
 marquee       1  4  Marquee
 carbon        1  4  Carbon
 after         2  4  After
 vinyl-shelf   1  5  Vinyl Shelf
 q2-midnight   1  2  Midnight
-q2-prism      1  2  Prism
+q2-prism      2  2  Prism
+q2-prism-light  1  2  Prism Light
