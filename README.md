@@ -166,7 +166,7 @@ Choose **Appearance → Now Playing → Layout → Left** to see the file format
 
 The Neo previews use QEMU with the sample FLAC's audio details supplied to the player because the emulator can't play the file.
 
-**Monodeck Negative** and **Monodeck Positive** are a monochrome retro Light/Dark pair built on `base compact` with a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, `Departure Mono` (SIL OFL 1.1) and a 52 px touch target on the progress bar. Install both halves and pick either one to switch with **Appearance → Light Mode** (or **Auto**).
+**Monodeck Negative** and **Monodeck Positive** are a monochrome retro Light/Dark pair built on `base compact` with a stepped pixel cover mask, a spinning optical disc, an eight-band peak-hold L/R spectrum meter, [Departure Mono](themes/monodeck-neg/LICENSE.txt) (SIL OFL 1.1) and a 52 px touch target on the progress bar. Install both halves and pick either one to switch with **Appearance → Light Mode** (or **Auto**).
 
 OLED has a plain black status bar. Terminus keeps the thin line beneath it. Both follow your choice in **Appearance → Status Bar → Battery**. Q2 Pod 2.0.4 makes the delete mark visible on the white selection in Search history for both themes.
 

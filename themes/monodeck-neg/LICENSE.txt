@@ -1,3 +1,6 @@
+Departure Mono v1.500 (https://github.com/rektdeckard/departure-mono/releases/tag/v1.500)
+Converted from OpenType CFF to TrueType glyf and subsetted for Q2 Pod.
+
 Copyright 2022–2024 Helena Zhang (helenazhang.com).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
