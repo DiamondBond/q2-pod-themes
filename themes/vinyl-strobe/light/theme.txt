@@ -1,0 +1,10 @@
+home mark dot #C45520
+accent #C45520
+color bg #F0EDE5
+color text #1E1F22
+color muted #6B6862
+color select #E4DFD4
+color select-text #1E1F22
+color bar #F0EDE5
+color bar-text #1E1F22
+color line #D5D0C5

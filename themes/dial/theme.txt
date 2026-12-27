@@ -1,20 +1,12 @@
 q2theme 1
 name Dial
-version 2
+version 3
 author js-surya, inspired by NeoDial by BasilSkyWalk
 base compact
-pair dial-ink
+bundle dial
+replaces dial-ink
 home split
 clock on
-accent #E8541E
-color bg #F4EFE6
-color text #1D1B18
-color muted #5F594F
-color select #EAE2D2
-color select-text #1D1B18
-color bar #F4EFE6
-color bar-text #1D1B18
-color line #D9CFB9
 list mark none
 fade 120
 blink 900

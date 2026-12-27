@@ -36,6 +36,8 @@ LINES = [
     (1, rf'version {NUMBER}'),
     (1, rf'author {WORDS}'),
     (1, rf'pair {ID.pattern}'),
+    (6, rf'bundle {ID.pattern}'),
+    (6, rf'replaces {ID.pattern}'),
     (5, rf'variant {ID.pattern} {WORDS}'),
     (1, r'(?i:base (?:minimal|modern|compact))'),
     (1, r'caps (?:bar|home)'),
@@ -61,6 +63,8 @@ LINES = [
     (1, r'coverflow blur on'),
     (2, r'controls raised'),
     (2, r'material glass'),
+    (2, r'transitions classic'),
+    (2, r'coverflow popup'),
     (1, r'boot dark'),
     (2, rf'color (?:text|muted|select|select-text|bar|bar-text|line) {HEX}'),
     (2, r'switch stock'),
@@ -96,9 +100,9 @@ FILES = ('theme.txt', 'regular.ttf', 'bold.ttf', 'LICENSE.txt', *PICTURES)
 BAR = {'minimal': 30, 'modern': 30, 'compact': 26}  # the status bar's height (assets/themes/*/theme.xml, tools/ipod.py)
 FILE_MAX = 131072  # a font, a picture
 SMALL_MAX = 65536  # motion.png, select2.png, marks.png: CT_SMALL_MAX, patch/navigation.h
-FOLDER_MAX = 8  # TH_FILES, patch/netupdate.c
+FOLDER_MAX = 8  # TH_FILES, patch/peq.h
 LICENSE_MAX = 32768
-UNPACK_MAX = 1 << 20  # the most a theme's zip unpacks to: TH_UNPACK_MAX, patch/netupdate.c
+UNPACK_MAX = 1 << 20  # per folder: TH_UNPACK_MAX, patch/peq.h
 VERSION_WINDOW = 510  # what the store reads of an installed theme.txt, to tell INSTALLED from UPDATE
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 
@@ -125,6 +129,11 @@ class Reader:
             self.used = lib.card_rules_used
             self._valid, self._listed, self._head = lib.valid_id, lib.shelf_themes_read, lib.card_theme_head
             self._sfnt = lib.sfnt_whole
+            if not hasattr(lib, 'card_theme_palette') or not hasattr(lib, 'card_theme_modes'):
+                sys.exit('Use --firmware with a Q2 Pod checkout that supports level 6 theme bundles')
+            self.palette, self.modes = lib.card_theme_palette, lib.card_theme_modes
+            self.palette.argtypes = [ctypes.c_char_p, ctypes.c_int]
+            self.modes.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
             self._pair = lib.card_theme_pair
             self._pair.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
             base = ctypes.addressof(ctypes.c_char.in_dll(lib, 'card_theme__ct'))
@@ -465,7 +474,7 @@ def check_theme(tid, files, reader, before=None, overlay=0):
                        f'line {n}: {line!r} is no line FORMAT.md knows')
             continue
         level, words = max(level, lv), line.split(' ')
-        if overlay and n >= overlay and words[0] in ('name', 'version', 'author', 'base', 'pair', 'variant'):
+        if overlay and n >= overlay and words[0] in ('name', 'version', 'author', 'base', 'pair', 'bundle', 'replaces', 'variant'):
             bad.append(f'line {n}: only the root can set {words[0]}')
         elif words[0] == 'variant':
             vid, label = line.split(' ', 2)[1:]
@@ -487,7 +496,7 @@ def check_theme(tid, files, reader, before=None, overlay=0):
                 bad.append(f'line {n}: accent {name} again')
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
-            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover', 'album')
+            key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover', 'album', 'coverflow')
                    or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing icons ', 'playing slide '))
                    or words[0] == 'panel' and len(words) == 3 else words[0])
             if line == 'cover spin':
@@ -578,7 +587,78 @@ def check_theme(tid, files, reader, before=None, overlay=0):
                  'variants': variants}
 
 
+MODES = ('dark', 'light')
+
+
+def package_errors(tid, files):
+    """The folder rules shared by the checker and the standalone packer."""
+    root = files.get('theme.txt') or b''
+    bundle, old = setting(root, 'bundle'), setting(root, 'replaces')
+    bad = [] if root else ['missing or empty theme.txt']
+    if old is not None and (not bundle or not ID.fullmatch(old) or len(old) > 15 or old == tid):
+        bad.append('replaces needs a bundle and a different valid id')
+    if bundle is not None:
+        if bundle != tid or setting(root, 'pair') is not None or setting(root, 'boot') is not None:
+            bad.append('bundle must name its own folder and cannot set pair or boot')
+        for mode in MODES:
+            if not files.get(f'{mode}/theme.txt'):
+                bad.append(f'{mode}/theme.txt: missing or empty palette')
+    variants = set(re.findall(r'^variant (\S+) ', root.decode('utf-8', 'replace'), re.M))
+    groups = {}
+    for path, body in files.items():
+        parts = path.split('/')
+        if len(parts) == 2 and bundle and parts[0] in MODES:
+            if parts[1] not in ('theme.txt', *PICTURES):
+                bad.append(f'{path}: a mode holds only a palette and pictures')
+        elif len(parts) > 1 and (len(parts) != 3 or parts[0] != 'variants' or parts[1] not in variants):
+            bad.append(f'{path}: expected variants/<declared id>/<file> or a bundle mode')
+        if not body or parts[-1] not in FILES:
+            bad.append(f'{path}: expected a theme file')
+        elif bundle and path.startswith('variants/') and parts[-1] == 'theme.txt' and setting(body, 'boot') is not None:
+            bad.append(f'{path}: a bundle cannot set boot')
+        groups.setdefault('/'.join(parts[:-1]), []).append(body or b'')
+    for group, data in groups.items():
+        if len(data) > FOLDER_MAX or sum(map(len, data)) > UNPACK_MAX:
+            bad.append(f'{group or tid}: over {FOLDER_MAX} files or {UNPACK_MAX:,} bytes')
+    return bad
+
+
 def check_collection(tid, files, reader, before):
+    """For a bundle, apply each mode before checking the variants over it."""
+    bad = package_errors(tid, files)
+    root = files.get('theme.txt') or b''
+    if setting(root, 'bundle') is None:
+        errors, info = check_variants(tid, files, reader, before)
+        return bad + errors, info
+    if bad:
+        return bad, {}
+    old = setting(root, 'replaces')
+    if old and not reader.valid(old):
+        bad.append(f'replaces {old}: invalid id')
+    if not root.rstrip(b'\r\n').endswith(b'\nend'):
+        return bad + ['bundle needs a complete root theme.txt'], {}
+    common = {key: data for key, data in files.items() if '/' not in key or key.startswith('variants/')}
+    texts, info = [], {}
+    for half, mode in enumerate(MODES, 1):
+        extra = {key.split('/')[1]: data for key, data in files.items() if key.startswith(mode + '/')}
+        palette = extra['theme.txt'].removeprefix(b'\xef\xbb\xbf').rstrip(b'\r\n') + b'\n'
+        if not reader.palette(palette, half):
+            bad.append(f'{mode}/theme.txt: expected only palette colours and one {mode} color bg')
+        text = root.rstrip(b'\r\n')[:-3] + palette + b'end\n'
+        texts.append(text)
+        errors, result = check_variants(tid, {**common, **extra, 'theme.txt': text}, reader, before)
+        bad.extend(f'{mode}: {error}' for error in errors)
+        if result:
+            info = {**result, 'warn': info.get('warn', []) + [f'{mode}: {msg}' for msg in result['warn']]}
+    for vid in [None, *info.get('variants', {})]:
+        body = files.get(f'variants/{vid}/theme.txt') if vid else None
+        views = [text[:-4] + (body or b'').removeprefix(b'\xef\xbb\xbf') + b'\nend\n' for text in texts]
+        if not reader.modes(*views):
+            bad.append(f'{vid or tid}: modes need opposite pages and the same accent names in order')
+    return bad, info
+
+
+def check_variants(tid, files, reader, before):
     """Check the root and each look as the picker reads it, with missing files inherited individually."""
     root = {key: data for key, data in files.items() if '/' not in key}
     bad, info = check_theme(tid, root, reader, before)
@@ -634,9 +714,9 @@ def check_all(themes, listing, reader, before=None):
         elif fields[0] in rows:
             list_bad.append(f'line {n}: {fields[0]} again')
         elif (len(fields[0].encode()) > 15 or not re.fullmatch(NUMBER, fields[1]) or len(fields[1]) > 7
-              or fields[2] not in ('1', '2', '3', '4', '5') or len(fields[3].encode()) > 27):
+              or fields[2] not in ('1', '2', '3', '4', '5', '6') or len(fields[3].encode()) > 27):
             list_bad.append(f'line {n}: {line!r}: an id is at most 15 bytes, a version a number of at most 7, a level '
-                            '1 to 5 and a name at most 27 bytes')
+                            '1 to 6 and a name at most 27 bytes')
         else:
             rows[fields[0]] = fields[1:]
             if not reader.lists(line):
@@ -644,9 +724,14 @@ def check_all(themes, listing, reader, before=None):
                                 "(valid_id: none of the firmware's own card folders), level or name (no control byte)")
     if len(rows) > 32:
         list_bad.append(f'{len(rows)} themes: the firmware reads 32')
+    retired = {}
     for tid, files in sorted(themes.items()):
         bad, info = check_collection(tid, files, reader, (before or {}).get(tid))
         data = files.get('theme.txt')
+        if data and (old := setting(data, 'replaces')):
+            if old in rows or old in retired:
+                bad.append(f'{old}: a retired id cannot also be listed or replaced twice')
+            retired[old] = tid
         if data and (other := setting(data, 'pair')):
             partner = themes.get(other, {}).get('theme.txt')
             pair = reader.pair(data)
@@ -764,7 +849,15 @@ def selftest(reader):
     assert reader.read(paper) == (1 << 24 | 0x161513, 1 << 24 | 0xf3efe6, 0)
     choices = b'variant white White\nvariant ink India Ink'
     collection = {'theme.txt': adding(choices), 'variants/ink/theme.txt': b'color bg #101010\n'}
+    shared = paper.split(b'accent #')[0] + b'bundle paper\nreplaces ink\ntransitions classic\ncoverflow popup\nend\n'
+    bundle = {'theme.txt': shared, 'dark/theme.txt': b'color bg #151515\naccent #6688aa Blue\n',
+              'light/theme.txt': b'color bg #fffaff\naccent #336699 Blue\n'}
+    both = {**bundle, 'theme.txt': shared.replace(b'end\n', choices + b'\nend\n'),
+            'variants/ink/theme.txt': b'color select #101010\ncolor select-text #f0f0f0\n'}
     passes = [({'theme.txt': paper}, listing),
+              (bundle, level(6)), (both, level(6)),
+              ({**bundle, 'dark/bar.png': pictures['bar.png'], 'light/select.png': pictures['select.png']}, level(6)),
+              ({'theme.txt': adding(b'transitions classic\ncoverflow popup\ncoverflow blur on')}, level(2)),
               (collection, level(5)),
               ({'theme.txt': adding(choices), 'variants/ink/bar.png': pictures['bar.png']}, level(5)),
               ({**collection, 'variants/white/theme.txt': b'color raw\npanel modern\npanel bg #ffffff\npanel tile #eeeeee'},
@@ -849,6 +942,20 @@ def selftest(reader):
         got = [w for _, _, info in check_all({'paper': files}, level(2), reader) for w in info.get('warn', [])]
         assert problems(files, level(2)) == [] and len(got) == warns, (lines, got)
     refused = [
+        (bundle, level(5), 'paper', 'themes.list has level'),
+        ({**bundle, 'theme.txt': shared.replace(b'bundle paper', b'bundle ink')}, level(6), 'paper', 'own folder'),
+        ({**bundle, 'theme.txt': shared.replace(b'ink', b'paper')}, level(6), 'paper', 'different valid id'),
+        ({**bundle, 'theme.txt': shared.replace(b'end\n', b'pair ink\nend\n')}, level(6), 'paper', 'cannot set pair'),
+        ({**bundle, 'light/theme.txt': b''}, level(6), 'paper', 'missing or empty'),
+        ({**bundle, 'light/theme.txt': bundle['dark/theme.txt']}, level(6), 'paper', 'light color bg'),
+        ({**bundle, 'dark/theme.txt': bundle['dark/theme.txt'] + b'home split\n'}, level(6), 'paper', 'only palette'),
+        ({**bundle, 'light/theme.txt': b'color bg #fffaff\naccent #445566 Sky\n'}, level(6), 'paper', 'same accent'),
+        ({**bundle, 'dark/bold.ttf': font}, level(6), 'paper', 'only a palette and pictures'),
+        ({**bundle, 'dark/bar.png': b'broken'}, level(6), 'paper', 'bar.png'),
+        ({**bundle, 'dark/icons/bar.png': pictures['bar.png']}, level(6), 'paper', 'expected variants'),
+        ({**both, 'variants/ink/theme.txt': b'color bg #111111'}, level(6), 'paper', 'opposite pages'),
+        ({**both, 'variants/ink/theme.txt': b'replaces other'}, level(6), 'paper', 'only the root'),
+        ({**both, 'variants/ink/theme.txt': b'boot dark'}, level(6), 'paper', 'cannot set boot'),
         (collection, level(4), 'paper', 'themes.list has level'),
         ({'theme.txt': adding(choices)}, level(5), 'paper', 'missing variant files'),
         ({'theme.txt': adding(b'variant ink Ink')}, level(5), 'paper', '2 to 16 variants'),
@@ -985,7 +1092,7 @@ def selftest(reader):
         ({'theme.txt': paper}, listing + 'ghost  1  1  Ghost\n', 'paper', 'no folder themes/ghost'),
         ({'theme.txt': paper}, '', 'paper', 'no line in themes.list'),
         ({'theme.txt': paper}, listing.replace('Paper', 'N' * 28), 'paper', 'a name at most 27 bytes'),
-        ({'theme.txt': paper}, listing.replace('1  1', '1  6'), 'paper', 'a level 1 to 5'),
+        ({'theme.txt': paper}, listing.replace('1  1', '1  7'), 'paper', 'a level 1 to 6'),
         ({'theme.txt': paper}, listing.replace('1  1', '12345678  1'), 'paper', 'a version a number of at most 7'),
         ({'theme.txt': paper}, listing + 'coverflow  1  1  Cover Flow\n', 'paper', 'a line the Q2 skips'),
         ({'theme.txt': paper}, listing.replace('Paper', 'Pa\x01per'), 'paper', 'a line the Q2 skips'),
@@ -1069,7 +1176,8 @@ def theme_files(folder):
     files = {}
     if folder.is_dir() and not folder.is_symlink():
         for f in folder.rglob('*'):
-            if not f.is_symlink() and f.is_dir() and (f == folder/'variants' or f.parent == folder/'variants') and any(f.iterdir()):
+            known = f.parent == folder and f.name in ('variants', *MODES) or f.parent == folder/'variants'
+            if known and not f.is_symlink() and f.is_dir() and any(f.iterdir()):
                 continue
             files[f.relative_to(folder).as_posix()] = f.read_bytes() if not f.is_symlink() and f.is_file() else None
     return files

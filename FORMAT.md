@@ -19,7 +19,7 @@ The firmware reserves `coverflow`, `downpic`, `q2`, `sldp` and `tidal` for card 
 | `bar.png`, `select.png`, `select2.png`, `playing.png`, `motion.png`, `backdrop.png`, `mask.png`, `overlay.png`, `marks.png` | 4 | The pictures: [Level 4](#level-4). |
 | `LICENSE.txt` | | The licences of what the theme copies or is rebuilt from: UTF-8 text, at most 32,768 bytes, no NUL. Required when the theme holds a font, as the OFL and DejaVu's licence ask that their text goes with the font. A theme rebuilt from a Y2 Reborn skin carries Y2 Reborn's MIT notice. |
 
-Only `theme.txt` is required. Use at most eight files and 1 MiB in the folder. A [collection](#level-5) can also have a `variants` folder. Keep review screenshots in `screenshots/` so the ZIP holds only what the card needs.
+Only `theme.txt` is required. Use at most eight files and 1 MiB in the folder. A [collection](#level-5) can also have a `variants` folder. A [bundle](#level-6) has `dark` and `light` folders and can include variants. Keep review screenshots in `screenshots/` so the ZIP holds only what the card needs.
 
 ## theme.txt
 
@@ -38,7 +38,7 @@ It skips a line it doesn't know, and a line it knows written another way (a tab,
 
 ## Levels
 
-Each theme uses the highest level it needs. Level 1 covers colours and rules, level 2 text and selection colours, level 3 fonts, level 4 pictures and motion, and level 5 collections with variants. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
+Each theme uses the highest level it needs. Level 1 covers colours and rules, level 2 text and selection colours, level 3 fonts, level 4 pictures and motion, level 5 collections with variants and level 6 bundled light and dark modes. The App Store hides a theme whose level is above the firmware's, so a theme never half-applies.
 
 ### Level 1
 
@@ -121,7 +121,7 @@ Contrast is WCAG's: the ratio of the two colours' relative luminance, each plus 
 
 #### Light and dark pairs
 
-Keep two complete themes, each with its own folder and listing. For example, put `pair ink` in `themes/paper/theme.txt` and `pair paper` in `themes/ink/theme.txt`, each on a line before `end`. Give both the same `base` and a `color bg`, one light and one dark by the rule above.
+For new listings, use a [level 6 bundle](#level-6). Older pairs keep two complete themes, each with its own folder and listing. For example, put `pair ink` in `themes/paper/theme.txt` and `pair paper` in `themes/ink/theme.txt`, each on a line before `end`. Give both the same `base` and a `color bg`, one light and one dark by the rule above.
 
 Keep the layout, fonts, motion and slide rules the same. The Q2 keeps those from the theme you pick and switches the colours, icons, Home mark and PNGs together. Use the same dimensions and frame layout for corresponding pictures.
 
@@ -232,7 +232,9 @@ So a widget's top left on the screen is its box's plus X, Y: `move img_cover 16 
 | `color muted #rrggbb` | The quieter text: details, counts, times. |
 | `color select #rrggbb` | The selected row. |
 | `color select-text #rrggbb` | The selected row's text. |
-| `material glass` | Give the selection, playback controls, Modern panels and dialogs translucent fills and directional highlights. Reduce Motion turns off the glide, press animation and playhead pulse. Use `controls raised` as well to keep raised controls on older firmware. |
+| `material glass` | Give the selection and controls translucent faces and a bevel. Pressing reverses the edge and strengthens the fill. Active controls take the accent and disabled controls are muted. Reduce Motion keeps instant press feedback and skips the glide, compression and pulse. Include `controls raised` for older players. |
+| `transitions classic` | Use Classic Modern’s page, list, wheel and Cover Flow motion. The selection moves directly to the next row. Keep the base theme’s layout and colours. |
+| `coverflow popup` | Turn a cover over to Classic Modern’s compact track panel with its fonts and row spacing. Combine with `transitions classic` for the animation to Now Playing and back. Reduce Motion opens and closes the panel immediately. |
 | `controls raised` | Use rounded tiles and a slider thumb in Modern Quick Settings, outlined dialogs and menus, bold Home labels, a rounded battery and a larger Halo cover. Halo is the initial visualizer until the listener picks one. |
 | `switch stock` | Keep the switch's usual knob and track colours on the selected row. Each half of a pair can choose separately. Older firmware skips this line. |
 | `color bar #rrggbb` | The status bar. |
@@ -325,6 +327,37 @@ variant ink India Ink
 - Each look including inherited files must fit the same eight files and 1 MiB as a single theme. Include the licence for every font. The Store accepts at most 136 files and 17 MiB for the root and all sixteen folders together.
 - Use `screenshots/<id>.png` for the default and `screenshots/<id>/<variant>.png` for other looks. Each preview places Home and Now Playing side by side with an 8 px gap.
 
+### Level 6
+
+A bundle has one id, folder, version, catalogue row and download. **Appearance → Light Mode** changes palettes and pictures in place. Off selects `dark`, On selects `light` and Auto uses the player’s schedule. Choosing a bundle leaves that setting alone.
+
+For example, a theme in `themes/slate/` can use this root `theme.txt`.
+
+```text
+q2theme 1
+name Slate
+version 2
+base compact
+bundle slate
+replaces slate-day
+home split
+end
+```
+
+| Path under the theme folder | Contents |
+|---|---|
+| `theme.txt` | Shared identity, base, layout, motion, fonts and optional variant declarations. `bundle` must match the folder id. Omit `pair` and `boot`. |
+| `dark/theme.txt` | Required palette fragment. For example, `color bg #10131A` followed by `accent #427CD0 Blue` on a new line. |
+| `light/theme.txt` | Required palette fragment. For example, `color bg #F2F4FA` followed by `accent #0053BC Blue` on a new line. |
+| `dark/*.png`, `light/*.png` | Optional [pictures](#level-4) for each mode. Shared pictures, fonts and licences go in the root. |
+| `variants/<id>/` | Optional [variant](#level-5) files applied to both modes. A variant can change the selection while leaving the playback accent independent, as Wine does in Cupertino Compact. |
+
+- Write each palette without a header or final `end`. Include exactly one `color bg` in the correct [half](#light-and-dark-pairs). Use only colour settings for text, selections, the bar, separators, panels, icons and the Home mark, plus accents. List the same accent names in the same order. The colours can differ.
+- The player combines the root, then the mode, then the chosen variant. A picture comes from the variant first, then the mode, then the root. Keep the dimensions and frame layout compatible. Use one shared layout, font set and variant list. Keep each merged text within 16,384 bytes including the saved variant id.
+- For an upgrade, keep one existing id, increase its version and put the other id in `replaces`. Omit this optional line for a new theme. An existing partner with a reciprocal link and the same base is folded into the bundle’s picker row. Its folder stays on the card. The first Store conversion saves the folder it replaces under `.q2/store/<id>.theme-legacy`.
+- Keep each folder and each merged look within eight files and 1 MiB. With both modes and sixteen variants, the archive can hold at most 152 files and 19 MiB unpacked. Earlier firmware skips level 6 rows.
+- Use `screenshots/<id>.png` for dark and `screenshots/<id>/light.png` for light. Include previews of additional variants as for level 5.
+
 ## themes.list
 
 The catalogue. Only firmware with the Themes tab fetches it. A line starting with `#` is a comment, and an empty line is skipped. Each other line is a theme:
@@ -334,7 +367,7 @@ The catalogue. Only firmware with the Themes tab fetches it. A line starting wit
 paper  1  4  Paper
 ```
 
-Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). Use the theme’s [level](#levels), including level 5 for any collection. An id is listed once. The list holds at most 32 themes.
+Fields are separated by two or more spaces, never a tab, so a name can hold single spaces. The id is the theme's folder, at most 15 bytes; the version, the level and the name are its `version` (at most 7 bytes), its level and its `name` (at most 27 bytes). Use the theme’s [level](#levels), including level 5 for collections and level 6 for bundles with or without variants. An id is listed once. The list holds at most 32 themes.
 
 A theme's version is a release of this repo: tag `<id>-<version>`, asset `<id>.zip`. The firmware fixes both addresses: it fetches `themes.list` from `https://raw.githubusercontent.com/DiamondBond/q2-pod-themes/main/themes.list` and builds the zip's address, `https://github.com/DiamondBond/q2-pod-themes/releases/download/<id>-<version>/<id>.zip`, from the list line.
 
