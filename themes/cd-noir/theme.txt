@@ -29,9 +29,9 @@ size label_ipod_album 142 19
 font label_ipod_album 14
 move img_playmode 220 128
 move img_fav 285 128
-move slider_play 40 233
-size slider_play 295 44
-move slider_vol 40 253
-size slider_vol 295 4
+move slider_play 33 233
+size slider_play 309 44
+move slider_vol 33 253
+size slider_vol 309 4
 hide slide_indicator1
 end
