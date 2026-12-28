@@ -63,8 +63,8 @@ align scrlabel_artist left
 align label_ipod_album left
 move img_fav 236 217
 move img_playmode 286 214
-move slider_play 80 254
-size slider_play 215 64
+move slider_play 80 252
+size slider_play 215 68
 move slider_vol 84 284
 size slider_vol 207 4
 move label_playtime 38 279

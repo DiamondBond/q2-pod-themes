@@ -32,7 +32,7 @@ move scrlabel_artist 210 64
 size scrlabel_artist 140 23
 move label_ipod_album 210 91
 size label_ipod_album 140 22
-move slider_play 33 232
-size slider_play 309 44
+move slider_play 33 218
+size slider_play 309 72
 move slider_vol 33 252
 size slider_vol 309 4
