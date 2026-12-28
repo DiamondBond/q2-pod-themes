@@ -171,6 +171,10 @@ The widgets, as Q2 Theme Studio names them (Q2 Pod's `patch/card_widgets.inc`):
 
 For movable icons with a fixed size, `size` centres the widget in the specified area. The page dots use only their `move` coordinates. The volume bar follows the progress bar’s thickness even when `size slider_vol` sets its width.
 
+On Q2 Pod 2.1.4 and later, a thin `slider_play` takes taps and drags above and below the line. For the usual 44 px touch area, leave 22 px above and below the centre of the track. The player adds equal space on both sides without moving or thickening the line. A track below the sliding pages leaves their swipe area clear.
+
+For example, Luminous uses `move slider_play 33 252` and `size slider_play 309 4`. Counting from the top of the Now Playing window, the line occupies rows 252–255 and touches work on rows 232–275. On earlier firmware only the four rows of the line respond.
+
 `font btn_settings N` also sizes the Settings page's two rows, Playback and System, which an older firmware leaves at 20 px.
 
 `label_ipod_quality` is Q2 Pod's own, not one of Q2 Theme Studio's: the song's quality in one line, its format, then its bit depth for a lossless PCM format (FLAC, ALAC, APE, WAV, AIFF, TAK) or else its bitrate, then its sample rate, such as `FLAC · 24-bit · 96 kHz` or `MP3 · 320 kbps · 44.1 kHz`, leaving out what the Q2 doesn't know. It is 18 px, in the album's colour, and hidden until a `move` or `size` places it; it takes no `hide`.
