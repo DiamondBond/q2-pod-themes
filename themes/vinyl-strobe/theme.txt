@@ -32,6 +32,8 @@ size label_ipod_quality 124 18
 font label_ipod_quality 11
 move img_playmode 230 142
 move img_fav 294 142
+move slider_play 33 233
+size slider_play 309 44
 move slider_vol 33 253
 size slider_vol 309 4
 hide slide_indicator1
