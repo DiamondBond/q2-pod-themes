@@ -2,9 +2,15 @@ home mark dot #222224
 accent #222224
 color bg #DCD9D0
 color text #1E1F22
-color muted #5B5953
+color muted #53514B
 color select #D2CFC7
 color select-text #1E1F22
 color bar #DCD9D0
 color bar-text #1E1F22
 color line #C0BCB0
+panel bg #ECEAE2
+panel tile #D6D3CA
+panel tile-on #222224
+panel text #1E1F22
+panel accent #222224
+icon #4A4944

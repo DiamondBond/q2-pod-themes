@@ -14,12 +14,12 @@ color bar #E0A41C
 color bar-text #1E0B00
 color line #C48A0D
 panel modern
-panel bg #F5B82E
-panel tile #D99912
+panel bg #FFD966
+panel tile #EAB530
 panel tile-on #8C2900
 panel text #1F0B00
 panel accent #8C2900
-icon #2B1200
+icon #852B00
 playing lock left
 page playing_page
 hide slide_indicator1

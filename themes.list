@@ -10,10 +10,10 @@ dial          3  6  Dial
 terminus      3  4  Terminus
 oled          3  3  OLED
 neo           3  6  Neo
-cd-noir       2  6  CD Noir
-vinyl-strobe  3  6  Vinyl Strobe
+cd-noir       3  6  CD Noir
+vinyl-strobe  4  6  Vinyl Strobe
 unix          1  5  Unix
-luminous-var  3  5  Luminous
+luminous-var  4  5  Luminous
 cupertino       6  6  Cupertino
 cupertino-32    6  6  Cupertino Compact
 atelier       1  4  Atelier
@@ -25,3 +25,4 @@ vinyl-shelf   1  5  Vinyl Shelf
 q2-midnight   1  2  Midnight
 q2-prism      3  6  Prism
 monodeck      1  6  Monodeck
+liquid-disc   1  6  Liquid Disc

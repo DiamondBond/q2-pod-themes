@@ -1,14 +1,16 @@
 q2theme 1
 name CD Noir
-version 2
+version 3
 author wansimon91-eng
 base minimal
 bundle cd-noir
 home split
 caps home
 clock on
+color raw
+switch stock
+panel modern
 battery inside
-icon mono
 cover spin 53
 playing slide 0 30 375 218
 motion cell 16
@@ -27,5 +29,7 @@ size label_ipod_album 142 19
 font label_ipod_album 14
 move img_playmode 220 128
 move img_fav 285 128
+move slider_vol 33 253
+size slider_vol 309 4
 hide slide_indicator1
 end
