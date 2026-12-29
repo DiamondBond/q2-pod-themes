@@ -3,6 +3,14 @@ accent #E2641E
 color bg #212327
 color text #F2F3F5
 color muted #9A9DA6
+color select #262930
+color select-text #F2F3F5
 color bar #212327
 color bar-text #F2F3F5
 color line #2F3238
+panel bg #2C2F36
+panel tile #404550
+panel tile-on #B84F16
+panel text #F2F3F5
+panel accent #B84F16
+icon #B84F16

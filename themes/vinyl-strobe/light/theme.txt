@@ -2,9 +2,15 @@ home mark dot #C45520
 accent #C45520
 color bg #F0EDE5
 color text #1E1F22
-color muted #6B6862
+color muted #5E5B55
 color select #E4DFD4
 color select-text #1E1F22
 color bar #F0EDE5
 color bar-text #1E1F22
 color line #D5D0C5
+panel bg #FAF8F2
+panel tile #E6E1D6
+panel tile-on #B84B18
+panel text #1E1F22
+panel accent #B84B18
+icon #7D3F1E

@@ -13,13 +13,13 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 ### One download for both modes
 
-**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact** and **Monodeck** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
+**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact**, **Monodeck** and **Liquid Disc** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
 
 Upgrading from two folders? Install or update the single listing and restart once if the theme is active. If you use the half that is no longer listed, such as CD Discman, Dial Ink, Neo Light or Prism Light, choose the combined theme once. The old folder stays on the card and still works on its own. Firmware that reads up to level 5 skips the new listings.
 
 ## Themes
 
-The catalogue has 26 themes. Where two previews share a row, the dark mode is above the light mode.
+The catalogue has 27 themes. Where two previews share a row, the dark mode is above the light mode.
 
 | Screenshot | Theme | Level | From |
 |---|---|---|---|
@@ -45,6 +45,7 @@ The catalogue has 26 themes. Where two previews share a row, the dark mode is ab
 | <img src="screenshots/q2-midnight.png" width="380" alt="Midnight with split Home and the cover on the left in Now Playing"> | Midnight | 2 | Inspired by Netrunner’s Q2 Core Neo. Twelve accents carry from the charcoal menus into Quick Settings. |
 | <img src="screenshots/q2-prism.png" width="380" alt="Prism in dark mode, Home and Now Playing"><br><img src="screenshots/q2-prism/light.png" width="380" alt="Prism in light mode, Home and Now Playing"> | Prism | 6 | Split Home, twelve accents and [Classic Modern’s Cover Flow popup](#midnight-and-prism) |
 | <img src="screenshots/monodeck.png" width="380" alt="Monodeck in dark mode, Home and Now Playing"><br><img src="screenshots/monodeck/light.png" width="380" alt="Monodeck in light mode, Home and Now Playing"> | Monodeck | 6 | Monochrome pixel player with Departure Mono, a spinning optical disc and an EQ L/R meter, by wansimon91-eng |
+| <img src="screenshots/liquid-disc.png" width="380" alt="Liquid Disc in dark mode, Home and Now Playing"><br><img src="screenshots/liquid-disc/light.png" width="380" alt="Liquid Disc in light mode, Home and Now Playing"> | Liquid Disc | 6 | Translucent Liquid Glass rainbow CD with a clear polycarbonate hub, breathing light rim and 16 paired accents, by wansimon91-eng |
 
 ### Midnight and Prism
 

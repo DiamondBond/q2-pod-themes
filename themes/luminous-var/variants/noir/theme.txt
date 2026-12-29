@@ -15,12 +15,12 @@ color bar #131417
 color bar-text #D4D7E0
 color line #41434D
 panel modern
-panel bg #1F2026
-panel tile #353740
+panel bg #34363E
+panel tile #494C57
 panel tile-on #E4E6ED
 panel text #F5F6FA
 panel accent #E4E6ED
-icon #494C57
+icon #585C6B
 playing lock left
 page playing_page
 hide slide_indicator1
@@ -33,7 +33,7 @@ move scrlabel_artist 210 64
 size scrlabel_artist 140 23
 move label_ipod_album 210 91
 size label_ipod_album 140 22
-move slider_play 33 252
-size slider_play 309 4
+move slider_play 33 218
+size slider_play 309 72
 move slider_vol 33 252
 size slider_vol 309 4

@@ -1,14 +1,16 @@
 q2theme 1
 name Vinyl Strobe
-version 3
+version 4
 author wansimon91-eng
 base minimal
 bundle vinyl-strobe
 home split
 caps home
 clock on
+color raw
+switch stock
+panel modern
 battery inside
-icon mono
 cover spin 53
 playing slide 0 4 375 236
 page playing_page
@@ -30,5 +32,9 @@ size label_ipod_quality 124 18
 font label_ipod_quality 11
 move img_playmode 230 142
 move img_fav 294 142
+move slider_play 33 220
+size slider_play 309 70
+move slider_vol 33 253
+size slider_vol 309 4
 hide slide_indicator1
 end

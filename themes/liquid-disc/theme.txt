@@ -1,0 +1,76 @@
+q2theme 1
+name Liquid Disc
+version 1
+author wansimon91-eng
+base compact
+bundle liquid-disc
+home split
+home mark chevron
+clock on
+blur on
+popup blur on
+coverflow blur on
+full cover off
+controls raised
+material glass
+icon color
+corners 13 6 1
+album art inset
+album header
+panel modern
+battery inside
+playing lock centred
+playing bar off
+volume beside
+volume font 13
+playing icons keep
+playing slide 0 0 375 207
+cover spin 70
+grow 2
+motion cell 16
+motion 0 loop 16 155 208
+motion 1 loop 16 171 208
+motion 2 loop 16 187 208
+motion 3 loop 16 203 208
+page home_page
+font btn_playing 23
+font btn_localmusic 23
+font btn_coverflow 23
+font btn_folder 23
+font btn_rockbox 23
+font btn_pinned 23
+font btn_stream 23
+font btn_settings 23
+page playing_page
+move img_cover 137 58
+size img_cover 100 100
+move slide_indicator1 187 297
+move scroll_lrc 26 44
+size scroll_lrc 323 148
+move view_info 26 47
+size view_info 323 150
+move scrlabel_title 34 226
+size scrlabel_title 206 26
+font scrlabel_title 21
+move scrlabel_artist 34 252
+size scrlabel_artist 206 18
+font scrlabel_artist 14
+move label_ipod_album 34 268
+size label_ipod_album 206 12
+font label_ipod_album 11
+align scrlabel_title left
+align scrlabel_artist left
+align label_ipod_album left
+move img_fav 236 217
+move img_playmode 286 214
+move slider_play 80 252
+size slider_play 215 68
+move slider_vol 84 284
+size slider_vol 207 4
+move label_playtime 38 279
+size label_playtime 38 15
+font label_playtime 12
+move label_ipod_remain 299 279
+size label_ipod_remain 38 15
+font label_ipod_remain 12
+end
