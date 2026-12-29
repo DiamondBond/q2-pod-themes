@@ -159,6 +159,8 @@ For earlier firmware, [version 4](https://github.com/DiamondBond/q2-pod-themes/r
 
 On first use, **Cupertino Compact** puts the artwork on the **Left** and shows the track number and queue length above it. **Cupertino** starts **Centred**. Updates keep your saved layout. To switch, choose **Appearance → Now Playing → Layout** and reopen Now Playing. For the centred previews, turn off **Coloured Background** and **Fade Buttons**.
 
+**Dial** spins a round album cover inside the dial in **Appearance → Now Playing → Layout → Left**. Turn on **Reduce Motion** to keep the cover upright. **Appearance → Accent** offers Ember, Amber, Teal, Lime, Rose and Ice for bars, switches and sliders. The pointer stays orange.
+
 **CD Noir** spins the album cover like a CD. Light mode has a cream player. **Vinyl Strobe** spins the cover as the label on a record, with an ivory finish in light mode. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork.
 
 **Liquid Disc** keeps the spinning cover centred. Choose from 16 colours in **Appearance → Accent**. Switching to another theme restores your saved Now Playing layout.
