@@ -161,6 +161,8 @@ On first use, **Cupertino Compact** puts the artwork on the **Left** and shows t
 
 **CD Noir** spins the album cover like a CD. Light mode has a cream player. **Vinyl Strobe** spins the cover as the label on a record, with an ivory finish in light mode. Set **Appearance → Now Playing → Layout** to **Left** to see the artwork.
 
+**Liquid Disc** keeps the spinning cover centred. Choose from 16 colours in **Appearance → Accent**. Switching to another theme restores your saved Now Playing layout.
+
 Terminus and OLED put the song details on the left and the cover on the right. For this layout, choose **Appearance → Now Playing → Layout → Left**. The quality line shows the audio details the player can read from the track.
 
 OLED 3 and Terminus 3 use the dark startup logo on Q2 Pod 2.0.5 and later, including when Light Mode is on or set to Auto. Your custom boot logo still takes priority.

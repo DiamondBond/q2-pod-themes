@@ -173,7 +173,7 @@ For movable icons with a fixed size, `size` centres the widget in the specified 
 
 On Q2 Pod 2.1.4 and later, a thin `slider_play` takes taps and drags above and below the line. For the usual 44 px touch area, leave 22 px above and below the centre of the track. The player adds equal space on both sides without moving or thickening the line. A track below the sliding pages leaves their swipe area clear.
 
-For example, Luminous uses `move slider_play 33 252` and `size slider_play 309 4`. Counting from the top of the Now Playing window, the line occupies rows 252–255 and touches work on rows 232–275. On earlier firmware only the four rows of the line respond.
+For example, Luminous 3 used `move slider_play 33 252` and `size slider_play 309 4`. Counting from the top of the Now Playing window, the line occupies rows 252–255 and touches work on rows 232–275. On earlier firmware only the four rows of the line respond.
 
 `font btn_settings N` also sizes the Settings page's two rows, Playback and System, which an older firmware leaves at 20 px.
 
@@ -311,7 +311,7 @@ These lines move a theme's pictures and its selection. A firmware without them s
 - A frame is drawn on Now Playing's art page, over `playing.png` and under its widgets, and each row always shows its current frame. Frame 0 drawn over the picture should look as the picture does, so that a Q2 without motion shows the same theme. To hide a part of the picture, a frame paints it in the page colour: the firmware never changes `playing.png`.
 - Each frame lies inside `playing.png`: X plus the cell at most its width, Y plus the cell at most its height. Each row lies inside `motion.png`: (R + 1) x the cell at most its height, N x the cell at most its width.
 - `motion.png` needs `playing.png`, a `motion cell` line and a `motion` row. `select2.png` needs `select.png`, at its size, and a `blink` line. `fade` needs `color text` and `color select-text`. `grow` needs a `font` line on each Home row it grows (under `page home_page`): a row without one keeps its size.
-- Nothing moves with the screen off, off Now Playing's art page, or in Centred Now Playing. Home's rows fade and grow on `compact` and `modern`; on `minimal` only the lists fade.
+- The cover and frames move only on Now Playing’s art page with the screen on. In Centred, the theme needs `playing lock centred` or `playing icons keep` to draw its pictures. Home's rows fade and grow on `compact` and `modern`; on `minimal` only the lists fade.
 - The lines are read from an installed theme. Q2 Theme Studio's file takes `fade` and `grow` too.
 
 ### Level 5
