@@ -1,4 +1,10 @@
 accent #FF6A2B
+accent #FF6A2B Ember
+accent #F2A93B Amber
+accent #2FB3A3 Teal
+accent #A3C94A Lime
+accent #F06B8B Rose
+accent #7DB7E8 Ice
 color bg #141312
 color text #EDE7DC
 color muted #A39C90

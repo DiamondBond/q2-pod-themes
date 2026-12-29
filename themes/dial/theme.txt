@@ -1,14 +1,18 @@
 q2theme 1
 name Dial
-version 3
+version 4
 author js-surya, inspired by NeoDial by BasilSkyWalk
 base compact
 bundle dial
 home split
 clock on
 list mark none
+album header
+album art inset
 fade 120
+grow 2
 blink 900
+cover spin 66
 playing slide 12 0 363 236
 motion cell 14
 motion 0 loop 16 100 38 100 212
@@ -16,17 +20,17 @@ motion 1 loop 16 162 63 38 187
 motion 2 loop 16 187 125 13 125
 motion 3 loop 16 162 187 38 63
 page home_page
-font btn_playing 24
-font btn_localmusic 24
-font btn_coverflow 24
-font btn_folder 24
-font btn_rockbox 24
-font btn_stream 24
-font btn_settings 24
+font btn_playing 22
+font btn_localmusic 22
+font btn_coverflow 22
+font btn_folder 22
+font btn_rockbox 22
+font btn_stream 22
+font btn_settings 22
 page playing_page
 hide slide_indicator1
-size img_cover 94 94
-move img_cover 60 45
+size img_cover 118 118
+move img_cover 48 33
 move label_ipod_pos 17 0
 font label_playtime 16
 font label_ipod_remain 16
