@@ -57,6 +57,7 @@ LINES = [
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'blur on'),
+    (1, r'blur dim [0-9]{1,3}'),
     (1, r'full cover (?:off|on)'),
     (1, r'popup blur on'),
     (1, r'coverflow blur on'),
@@ -493,7 +494,7 @@ def check_theme(tid, files, reader, before=None, overlay=0):
         else:
             key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover', 'album', 'coverflow')
                    or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing icons ', 'playing slide '))
-                   or words[0] == 'panel' and len(words) == 3 else words[0])
+                   or words[0] in ('blur', 'panel') and len(words) == 3 else words[0])
             if line == 'cover spin':
                 line += ' 33'  # firmware default
             if key in seen and not (seen[key] < overlay <= n):
@@ -573,6 +574,11 @@ def check_theme(tid, files, reader, before=None, overlay=0):
             bad.append(f"the firmware's reader takes no corners from 'corners {values['corners']}': R is 2 to 32, "
                        'X 0 to 32 and Y 0 to 8')
     warn = []  # what the Q2 draws badly but takes: it does not change the exit status
+    if 'blur dim' in values:
+        if int(values['blur dim']) > 90:
+            bad.append('blur dim needs a percentage from 0 to 90')
+        if 'blur' in seen and seen['blur'] < seen['blur dim']:
+            warn.append('put blur dim before blur on so older firmware keeps the blur default')
     if 'color select-text' in values and 'color select' in values:
         ink, row = values['color select-text'], values['color select']
         if (ratio := contrast(ink, row)) < 3:
@@ -909,6 +915,8 @@ def selftest(reader):
               ({'theme.txt': adding(b'album art inset')}, listing),
               ({'theme.txt': adding(b'album art inset\nalbum header')}, listing),
               ({'theme.txt': adding(b'blur on\npopup blur on\ncoverflow blur on\nfull cover on')}, listing),
+              ({'theme.txt': adding(b'blur dim 0')}, listing),
+              ({'theme.txt': adding(b'blur dim 90\nblur on')}, listing),
               ({'theme.txt': adding(b'controls raised')}, level(2)),
               ({'theme.txt': adding(b'material glass')}, level(2)),
               ({'theme.txt': adding(b'controls raised\nmaterial glass')}, level(2)),
@@ -931,7 +939,8 @@ def selftest(reader):
                              ({'theme.txt': paper.replace(b'compact', b'modern')}, listing, paper),  # no new version
                              ({'theme.txt': bumped.replace(b'compact', b'modern')}, two, None)):  # a new theme
         assert problems(files, text, 'paper', old) == [], problems(files, text, 'paper', old)
-    for lines, warns in ((b'color select-text #161513\ncolor select #161513', 1),  # the same colour
+    for lines, warns in ((b'material glass\nblur dim 040\nblur on', 0), (b'material glass\nblur on\nblur dim 40', 1),
+                         (b'color select-text #161513\ncolor select #161513', 1),  # the same colour
                          (b'color select-text #ffffff\ncolor select #959595', 1),  # 2.99:1
                          (b'color select-text #ffffff\ncolor select #949494', 0),  # 3.03:1
                          (b'color select-text #161513\ncolor select #f3efe6', 0),
@@ -978,6 +987,11 @@ def selftest(reader):
         ({**collection, 'variants/ink/more/file': b'x'}, level(5), 'paper', 'expected variants/'),
         ({'theme.txt': adding(b'material glass\nmaterial glass')}, level(2), 'paper', 'material again'),
         ({'theme.txt': adding(b'material glass extra')}, level(2), 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'blur dim 91')}, listing, 'paper', 'from 0 to 90'),
+        ({'theme.txt': adding(b'blur dim -1')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'blur dim 0040')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'blur dim 40 extra')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'blur dim 0\nblur dim 90')}, listing, 'paper', 'blur dim again'),
         ({'theme.txt': adding(b'panel modern\npanel minimal')}, level(2), 'paper', 'panel again'),
         ({'theme.txt': adding(b'panel tile #aaaaaa\npanel tile #ffffff')}, level(2), 'paper', 'panel tile again'),
         # theme.txt and its lines
