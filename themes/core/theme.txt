@@ -1,0 +1,70 @@
+q2theme 1
+name Core
+version 1
+author bryanmario
+base compact
+bundle core
+home split
+clock on
+blur on
+popup blur on
+coverflow blur on
+controls raised
+color raw
+list mark none
+album art inset
+album header
+icon mono
+playing left
+volume font 19
+panel modern
+transitions classic
+coverflow popup
+backdrop menus
+variant blue Blue
+variant ocean Ocean
+variant skyline Skyline
+variant lagoon Lagoon
+variant emerald Emerald
+variant lime Lime
+variant sunrise Sunrise
+variant sunset Sunset
+variant crimson Crimson
+variant flamingo Flamingo
+variant velvet Velvet
+variant graphite Graphite
+page home_page
+font btn_playing 25
+font btn_localmusic 25
+font btn_coverflow 25
+font btn_folder 25
+font btn_rockbox 25
+font btn_pinned 25
+font btn_stream 25
+font btn_settings 25
+page playing_page
+move img_cover 28 6
+size img_cover 154 154
+move scrlabel_title 196 6
+size scrlabel_title 157 29
+font scrlabel_title 23
+move scrlabel_artist 196 37
+size scrlabel_artist 157 24
+font scrlabel_artist 19
+move label_ipod_album 196 60
+size label_ipod_album 157 24
+font label_ipod_album 19
+move img_playmode 185 121
+move img_fav 309 121
+move slider_play 28 227
+size slider_play 319 9
+move label_playtime 28 239
+move label_ipod_remain 270 239
+size label_playtime 80 26
+size label_ipod_remain 80 26
+font label_playtime 19
+font label_ipod_remain 19
+move slide_indicator1 187 232
+size view_info 327 176
+move view_info 24 4
+end

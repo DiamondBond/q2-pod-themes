@@ -1,0 +1,2 @@
+accent #ff8b2b
+color select-text #111214

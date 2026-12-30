@@ -1,0 +1,9 @@
+accent #2271e0
+color bg #ffffff
+color bar #ffffff
+color bar-text #111214
+color text #111214
+color muted #5f6368
+panel bg #dfe3ea
+panel tile #ffffff
+panel text #111214

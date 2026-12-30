@@ -1,0 +1,3 @@
+accent #38a8f0
+color select-text #111214
+panel tile-on #2f8dcc
