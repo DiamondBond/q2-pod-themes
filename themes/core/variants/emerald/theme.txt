@@ -1,0 +1,2 @@
+accent #0c7638
+color select-text #ffffff
