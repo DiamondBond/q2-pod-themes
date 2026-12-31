@@ -1,6 +1,6 @@
 accent #2271e0
-color bg #17181c
-color bar #17181c
+color bg #18181c
+color bar #18181c
 color bar-text #f4f5f7
 color text #f4f5f7
 color muted #a6a9ae
