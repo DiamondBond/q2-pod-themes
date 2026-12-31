@@ -1,6 +1,6 @@
 q2theme 1
 name Core
-version 2
+version 3
 author bryanmario
 base compact
 bundle core
@@ -20,6 +20,7 @@ volume font 19
 panel modern
 transitions classic
 coverflow popup
+backdrop menus
 variant blue Blue
 variant ocean Ocean
 variant skyline Skyline
