@@ -121,7 +121,9 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.0** or l
 
 ### Cassette Studio
 
-By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or later, install **Cassette Studio** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among twelve opaque cassette editions in **Appearance → Variant**. Night Espresso is the default. Now Playing stays **Centred** with 90° recessed progress grooves and pure borderless backdrops shared across Home, Settings and Lyrics.
+By [wansimon91-eng](https://github.com/wansimon91-eng). Install **Cassette Studio** once and choose it in **System settings → Appearance → Theme**. Night Espresso is the default. To change tapes, choose **Appearance → Variant** and confirm **Restart**.
+
+On Split Home the cover fills the right side. Turn off **Appearance → Home Screen → Full Cover** with **Blur** on to see the title and artist there too. Now Playing stays **Centred**. Use **Q2 Pod 2.1.7 or later** so the labels and lower controls slide away with the cassette when you swipe to lyrics, track details or the visualizer.
 
 | Screenshot | Variant | Level | Design |
 |---|---|---|---|
@@ -135,16 +137,16 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or l
 | <img src="screenshots/tape-studio/walkman.png" width="380" alt="Walkman Sports Home and Now Playing"> | Walkman Sports | 5 | Matte sports-yellow shell with dark charcoal accents |
 | <img src="screenshots/tape-studio/dmg01.png" width="380" alt="DMG-01 Cartridge Home and Now Playing"> | DMG-01 Cartridge | 5 | Retro warm-grey shell with a dot-matrix olive LCD window |
 | <img src="screenshots/tape-studio/braun.png" width="380" alt="Industrial Minimal Home and Now Playing"> | Industrial Minimal | 5 | Matte light-grey industrial shell with safety-orange accents |
-| <img src="screenshots/tape-studio/blue.png" width="380" alt="Prussian Blueprint Home and Now Playing"> | Prussian Blueprint | 5 | Cyanotype paper with coordinate-locked CAD drafting lines on Now Playing only |
+| <img src="screenshots/tape-studio/blue.png" width="380" alt="Prussian Blueprint Home and Now Playing"> | Prussian Blueprint | 5 | Cyanotype paper with drafting lines on Now Playing |
 | <img src="screenshots/tape-studio/obi.png" width="380" alt="Showa Crimson Home and Now Playing"> | Showa Crimson | 5 | Dark lacquer shell with crimson obi accents |
 
 ### Cassette Glass
 
-By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or later, install **Cassette Glass** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among six translucent glass and acrylic cassettes in **Appearance → Variant**. Smoked Glass is the default. Switch between night and day in **Appearance → Light Mode** (**Off**, **On** or **Auto**) with seven paired accents (**Ice**, **Sky**, **Mist**, **Lavender**, **Steel**, **Teal**, **Aqua**).
+By [wansimon91-eng](https://github.com/wansimon91-eng). One **Cassette Glass** download includes six tapes in both dark and light modes. Select it in **System settings → Appearance → Theme**. Smoked Glass is the default. To change tapes, choose **Appearance → Variant** and confirm **Restart**. Use **Q2 Pod 2.1.7 or later** so the labels and lower controls slide away with the cassette on Centred Now Playing.
 
-On Split Home, **Cassette Glass** starts with a smaller cover above the song title and artist (**Full Cover** off). Switch it in **Appearance → Home Screen → Full Cover** so album art fills the right side instead. Because **Cassette Glass** uses `material glass`, the **Full Cover** switch stays visible even when **Blur** is off, and remembers your choice separately from other themes.
+Choose **Appearance → Light Mode** for dark, light or automatic switching. **Appearance → Accent** offers Ice, Sky, Mist, Lavender, Steel, Teal and Aqua. The controls use the glass style and Cover Flow opens an album’s tracks in a popup.
 
-It also uses **raised Liquid Glass controls**, **Classic Modern’s transitions** and **Cover Flow’s popup track panel**. In Cover Flow, tap the middle cover or press Centre to turn it over, then turn the wheel and press Centre to play or Return to close. Now Playing stays **Centred** so album art blur shows cleanly through each translucent shell.
+Split Home starts with a smaller cover above the title and artist. Turn on **Appearance → Home Screen → Full Cover** to fill the right side. The switch stays available with **Blur** off. Each theme remembers its own setting.
 
 | Screenshot | Variant | Level | Design |
 |---|---|---|---|

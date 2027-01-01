@@ -21,6 +21,8 @@ battery inside
 playing lock centred
 playing bar off
 playing icons keep
+playing icons slide
+playing state off
 volume beside
 volume font 12
 corners 10 6 1

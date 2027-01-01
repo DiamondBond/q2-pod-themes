@@ -9,17 +9,17 @@ blur dim 40
 blur on
 popup blur on
 coverflow blur on
-full cover off
+full cover on
 switch stock
 panel modern
 battery inside
 playing lock centred
 playing bar off
 playing icons keep
+playing icons slide
 volume beside
 volume font 12
 corners 10 6 1
-album header
 variant night Night Espresso
 variant studio Ivory Single
 variant chrome Type-II Chrome

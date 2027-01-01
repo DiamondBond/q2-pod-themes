@@ -14,7 +14,7 @@ panel tile #43473C
 panel tile-on #ECBC17
 panel text #F2F4F0
 panel accent #F5CD3D
-icon #5E6359
+icon #B8BEB2
 motion cell 42
 motion 0 loop 6 97 138 236 138
 motion 1 state 2 166 138
