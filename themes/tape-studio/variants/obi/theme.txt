@@ -17,6 +17,7 @@ panel accent #F0A865
 icon #694A48
 motion cell 44
 motion 0 loop 5 97 140 236 140
+motion 1 state 2 166 140
 playing slide 0 0 375 277
 page home_page
 font btn_playing 17

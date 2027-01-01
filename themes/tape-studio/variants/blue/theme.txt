@@ -16,8 +16,8 @@ panel text #F2F9FF
 panel accent #7BF7FF
 icon #3C6485
 motion cell 43
-motion 0 loop 5 96 141
-motion 1 loop 5 237 141
+motion 0 loop 5 96 141 237 141
+motion 1 state 2 166 141
 playing slide 0 0 375 274
 page home_page
 font btn_playing 17

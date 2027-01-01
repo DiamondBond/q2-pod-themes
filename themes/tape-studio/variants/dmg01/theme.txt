@@ -16,8 +16,8 @@ panel text #23221E
 panel accent #8D2454
 icon #65625A
 motion cell 43
-motion 0 loop 5 94 148
-motion 1 loop 5 236 148
+motion 0 loop 5 94 148 236 148
+motion 1 state 2 165 148
 playing slide 0 0 375 277
 page home_page
 font btn_playing 17

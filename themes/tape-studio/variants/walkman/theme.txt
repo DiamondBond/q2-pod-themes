@@ -16,8 +16,8 @@ panel text #F2F4F0
 panel accent #F5CD3D
 icon #5E6359
 motion cell 42
-motion 0 loop 6 97 138
-motion 1 loop 6 236 138
+motion 0 loop 6 97 138 236 138
+motion 1 state 2 166 138
 playing slide 0 0 375 280
 page home_page
 font btn_playing 17
