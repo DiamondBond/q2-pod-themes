@@ -53,7 +53,8 @@ LINES = [
     (1, r'playing (?:left|centred(?: 1\.x)?)'),
     (1, r'playing lock (?:left|centred)'),
     (1, r'playing bar (?:on|off)'),
-    (1, r'playing icons keep'),
+    (1, r'playing icons (?:keep|slide)'),
+    (1, r'playing state (?:on|off)'),
     (1, rf'icon (?:color|mono|{HEX})'),
     (1, r'clock (?:off|on)'),
     (1, r'blur on'),
@@ -493,8 +494,10 @@ def check_theme(tid, files, reader, before=None, overlay=0):
             tones[name] = 1 << 24 | int(colour[1:], 16)
         else:
             key = (' '.join(words[:2]) if words[0] in ('color', 'caps', 'motion', 'cover', 'album', 'coverflow')
-                   or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing icons ', 'playing slide '))
+                   or line.startswith(('home mark ', 'playing lock ', 'playing bar ', 'playing state ', 'playing slide '))
                    or words[0] in ('blur', 'panel') and len(words) == 3 else words[0])
+            if line.startswith('playing icons '):
+                key = line  # keep and slide are independent flags
             if line == 'cover spin':
                 line += ' 33'  # firmware default
             if key in seen and not (seen[key] < overlay <= n):
@@ -873,6 +876,7 @@ def selftest(reader):
                                     b'font scrlabel_title 20')}, listing),
               ({'theme.txt': adding(b'home full\nclock on\nboot dark')}, listing),
               ({'theme.txt': adding(b'playing centred')}, listing),
+              ({'theme.txt': adding(b'playing icons keep\nplaying icons slide\nplaying state off')}, listing),
               ({'theme.txt': adding(b'playing left')}, listing),
               ({'theme.txt': adding(b'playing centred 1.x')}, listing),
               ({'theme.txt': adding(b'page playing_page\nmove label_ipod_quality 194 108')}, listing),  # Q2 Pod's own row
@@ -1001,6 +1005,10 @@ def selftest(reader):
         ({'theme.txt': adding(b'accent #000000')}, listing, 'paper', 'accent again'),
         ({'theme.txt': adding(b'page playing_page\nhide img_nothing')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'playing lock centre')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing icons slide\nplaying icons slide')}, listing, 'paper', 'playing icons slide again'),
+        ({'theme.txt': adding(b'playing icons keep\nplaying icons keep')}, listing, 'paper', 'playing icons keep again'),
+        ({'theme.txt': adding(b'playing icons sideways')}, listing, 'paper', 'no line FORMAT.md knows'),
+        ({'theme.txt': adding(b'playing state off\nplaying state on')}, listing, 'paper', 'playing state again'),
         ({'theme.txt': adding(b'playing bar on\nplaying bar off')}, listing, 'paper', 'playing bar again'),
         ({'theme.txt': adding(b'volume font 7')}, listing, 'paper', 'takes no rule'),
         ({'theme.txt': adding(b'page playing_page\nalign scrlabel_title middle')}, listing, 'paper', 'takes no rule'),
