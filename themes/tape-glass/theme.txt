@@ -3,6 +3,7 @@ name Cassette Glass
 version 1
 author wansimon91-eng
 base compact
+bundle tape-glass
 material glass
 controls raised
 transitions classic

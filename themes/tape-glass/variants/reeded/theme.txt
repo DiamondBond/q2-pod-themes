@@ -1,17 +1,4 @@
 playing slide 0 0 375 286
-accent #C4B5FD Lavender
-color bg #14121E
-color text #F5F3FF
-color muted #C4BCD8
-color bar #14121E
-color bar-text #F5F3FF
-color line #2D2840
-panel bg #1E1B2E
-panel tile #312C4A
-panel tile-on #6D56C9
-panel text #F5F3FF
-panel accent #C4B5FD
-icon mono
 motion cell 48
 motion 0 loop 5 92 144 233 144
 page home_page
@@ -64,9 +51,3 @@ move label_ipod_remain 286 288
 size label_ipod_remain 38 16
 font label_ipod_remain 12
 align label_ipod_remain left
-color label_playtime #FFFFFF
-color label_ipod_quality #EDE9FE
-color label_ipod_remain #FFFFFF
-color scroll_lrc #F5F3FF
-color view_info #F5F3FF
-color visualizer #F5F3FF

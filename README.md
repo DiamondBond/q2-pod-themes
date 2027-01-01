@@ -13,7 +13,7 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 ### One download for both modes
 
-**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact**, **Monodeck**, **Liquid Disc** and **Core** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
+**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact**, **Monodeck**, **Liquid Disc**, **Core** and **Cassette Glass** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
 
 Upgrading from two folders? Install or update the single listing and restart once if the theme is active. If you use the half that is no longer listed, such as CD Discman, Dial Ink, Neo Light or Prism Light, choose the combined theme once. The old folder stays on the card and still works on its own. Firmware that reads up to level 5 skips the new listings.
 
@@ -140,7 +140,7 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or l
 
 ### Cassette Glass
 
-By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or later, install **Cassette Glass** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among six translucent glass and acrylic cassettes in **Appearance → Variant**. Smoked Glass is the default.
+By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.2** or later, install **Cassette Glass** once in **Library → App Store → Themes**. Select it in **System settings → Appearance → Theme**, then switch among six translucent glass and acrylic cassettes in **Appearance → Variant**. Smoked Glass is the default. Switch between night and day in **Appearance → Light Mode** (**Off**, **On** or **Auto**) with seven paired accents (**Ice**, **Sky**, **Mist**, **Lavender**, **Steel**, **Teal**, **Aqua**).
 
 On Split Home, **Cassette Glass** starts with a smaller cover above the song title and artist (**Full Cover** off). Switch it in **Appearance → Home Screen → Full Cover** so album art fills the right side instead. Because **Cassette Glass** uses `material glass`, the **Full Cover** switch stays visible even when **Blur** is off, and remembers your choice separately from other themes.
 
@@ -148,12 +148,12 @@ It also uses **raised Liquid Glass controls**, **Classic Modern’s transitions*
 
 | Screenshot | Variant | Level | Design |
 |---|---|---|---|
-| <img src="screenshots/tape-glass.png" width="380" alt="Smoked Glass Home and Now Playing"> | Smoked Glass | 5 | Smoked charcoal translucent shell with Ice, Sky and Mist accents |
-| <img src="screenshots/tape-glass/reeded.png" width="380" alt="Fluted Glass Home and Now Playing"> | Fluted Glass | 5 | Ribbed architectural glass shell with a soft lavender accent |
-| <img src="screenshots/tape-glass/y2k.png" width="380" alt="Y2K Crystal Home and Now Playing"> | Y2K Crystal | 5 | Crystal-clear acrylic Y2K shell with a sky-blue accent |
-| <img src="screenshots/tape-glass/skeleton.png" width="380" alt="Die-Cast Skeleton Home and Now Playing"> | Die-Cast Skeleton | 5 | Cutaway die-cast frame with a steel-blue accent |
-| <img src="screenshots/tape-glass/split.png" width="380" alt="Two-Tone Split Home and Now Playing"> | Two-Tone Split | 5 | Split translucent shell with a teal accent |
-| <img src="screenshots/tape-glass/ceramic.png" width="380" alt="Ceramic Guide Home and Now Playing"> | Ceramic Guide | 5 | Precision ceramic-guide shell with an aqua accent |
+| <img src="screenshots/tape-glass.png" width="380" alt="Smoked Glass Home and Now Playing"> | Smoked Glass | 6 | Smoked charcoal translucent shell |
+| <img src="screenshots/tape-glass/reeded.png" width="380" alt="Fluted Glass Home and Now Playing"> | Fluted Glass | 6 | Ribbed architectural glass shell |
+| <img src="screenshots/tape-glass/y2k.png" width="380" alt="Y2K Crystal Home and Now Playing"> | Y2K Crystal | 6 | Crystal-clear acrylic Y2K shell |
+| <img src="screenshots/tape-glass/skeleton.png" width="380" alt="Die-Cast Skeleton Home and Now Playing"> | Die-Cast Skeleton | 6 | Cutaway die-cast frame |
+| <img src="screenshots/tape-glass/split.png" width="380" alt="Two-Tone Split Home and Now Playing"> | Two-Tone Split | 6 | Split translucent shell |
+| <img src="screenshots/tape-glass/ceramic.png" width="380" alt="Ceramic Guide Home and Now Playing"> | Ceramic Guide | 6 | Precision ceramic-guide shell |
 
 ### Unix
 
