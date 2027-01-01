@@ -148,7 +148,7 @@ It also uses **raised Liquid Glass controls**, **Classic Modern’s transitions*
 
 | Screenshot | Variant | Level | Design |
 |---|---|---|---|
-| <img src="screenshots/tape-glass.png" width="380" alt="Smoked Glass Home and Now Playing"> | Smoked Glass | 6 | Smoked charcoal translucent shell |
+| <img src="screenshots/tape-glass.png" width="380" alt="Smoked Glass in dark mode, Home and Now Playing"><br><img src="screenshots/tape-glass/light.png" width="380" alt="Smoked Glass in light mode, Home and Now Playing"> | Smoked Glass | 6 | Smoked charcoal translucent shell |
 | <img src="screenshots/tape-glass/reeded.png" width="380" alt="Fluted Glass Home and Now Playing"> | Fluted Glass | 6 | Ribbed architectural glass shell |
 | <img src="screenshots/tape-glass/y2k.png" width="380" alt="Y2K Crystal Home and Now Playing"> | Y2K Crystal | 6 | Crystal-clear acrylic Y2K shell |
 | <img src="screenshots/tape-glass/skeleton.png" width="380" alt="Die-Cast Skeleton Home and Now Playing"> | Die-Cast Skeleton | 6 | Cutaway die-cast frame |
