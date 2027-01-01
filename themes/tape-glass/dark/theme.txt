@@ -1,0 +1,18 @@
+color bg #121418
+color text #F2F5F9
+color muted #B4BDC9
+color bar #121418
+color bar-text #F2F5F9
+color line #2A313C
+panel bg #1B1F27
+panel tile #282F3B
+panel text #F2F5F9
+icon #8D99AA
+accent #DCE6F2
+accent #DCE6F2 Ice
+accent #3CB4F6 Sky
+accent #A5B4FC Mist
+accent #C4B5FD Lavender
+accent #60A5FA Steel
+accent #2DD4BF Teal
+accent #38BDF8 Aqua

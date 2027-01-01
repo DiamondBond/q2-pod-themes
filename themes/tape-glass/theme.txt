@@ -1,0 +1,37 @@
+q2theme 1
+name Cassette Glass
+version 1
+author wansimon91-eng
+base compact
+bundle tape-glass
+material glass
+controls raised
+transitions classic
+coverflow popup
+home split
+clock on
+blur dim 40
+blur on
+popup blur on
+coverflow blur on
+full cover off
+switch stock
+panel modern
+battery inside
+playing lock centred
+playing bar off
+playing icons keep
+playing icons slide
+playing state off
+volume beside
+volume font 12
+corners 10 6 1
+album header
+home mark none
+variant smoked Smoked Glass
+variant reeded Fluted Glass
+variant y2k Y2K Crystal
+variant skeleton Die-Cast Skeleton
+variant split Two-Tone Split
+variant ceramic Ceramic Guide
+end

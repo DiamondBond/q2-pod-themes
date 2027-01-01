@@ -1,0 +1,54 @@
+playing slide 0 0 375 286
+motion cell 48
+motion 0 loop 5 92 144 232 144
+motion 1 state 2 162 144
+page home_page
+font btn_playing 20
+font btn_localmusic 20
+font btn_coverflow 20
+font btn_folder 20
+font btn_rockbox 20
+font btn_pinned 20
+font btn_stream 20
+font btn_settings 20
+page playing_page
+hide label_ipod_pos
+hide slide_indicator1
+move slide_indicator1 0 279
+hide label_ipod_album
+move scroll_lrc 26 44
+size scroll_lrc 323 190
+move view_info 26 44
+size view_info 323 190
+move visualizer 26 44
+size visualizer 323 186
+move img_cover 53 88
+size img_cover 44 44
+move scrlabel_title 106 92
+size scrlabel_title 215 21
+font scrlabel_title 18
+align scrlabel_title left
+color scrlabel_title #FFFFFF
+move scrlabel_artist 106 113
+size scrlabel_artist 215 16
+font scrlabel_artist 13
+align scrlabel_artist left
+color scrlabel_artist #E2E8F0
+move img_playmode 98 223
+move img_fav 194 223
+move slider_play 94 278
+size slider_play 187 36
+move slider_vol 98 294
+size slider_vol 179 4
+move label_playtime 51 288
+size label_playtime 38 16
+font label_playtime 12
+align label_playtime right
+move label_ipod_quality 82 31
+size label_ipod_quality 210 16
+font label_ipod_quality 12
+align label_ipod_quality center
+move label_ipod_remain 286 288
+size label_ipod_remain 38 16
+font label_ipod_remain 12
+align label_ipod_remain left

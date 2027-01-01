@@ -1,0 +1,35 @@
+q2theme 1
+name Cassette Studio
+version 1
+author wansimon91-eng
+base minimal
+home split
+clock on
+blur dim 40
+blur on
+popup blur on
+coverflow blur on
+full cover on
+switch stock
+panel modern
+battery inside
+playing lock centred
+playing bar off
+playing icons keep
+playing icons slide
+volume beside
+volume font 12
+corners 10 6 1
+variant night Night Espresso
+variant studio Ivory Single
+variant chrome Type-II Chrome
+variant sunset City Pop Sunset
+variant lofi Lo-Fi Mixtape
+variant cyber Cyber Datasette
+variant herb Botanical Herb
+variant walkman Walkman Sports
+variant dmg01 DMG-01 Cartridge
+variant braun Industrial Minimal
+variant blue Prussian Blueprint
+variant obi Showa Crimson
+end

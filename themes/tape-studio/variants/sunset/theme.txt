@@ -1,0 +1,75 @@
+color raw
+home mark dot #FF6B8B
+accent #FF6B8B
+color bg #120B1E
+color text #FAF2FF
+color muted #C2AED6
+color select #382256
+color select-text #FAF2FF
+color bar #120B1E
+color bar-text #FFFFFF
+color line #2D1C44
+panel bg #221536
+panel tile #342150
+panel tile-on #AD2258
+panel text #FAF2FF
+panel accent #FF7D9B
+icon #74548E
+motion cell 44
+motion 0 loop 5 100 134 234 134
+motion 1 state 2 167 134
+playing slide 0 0 375 280
+page home_page
+font btn_playing 17
+font btn_localmusic 17
+font btn_coverflow 17
+font btn_folder 17
+font btn_rockbox 17
+font btn_pinned 17
+font btn_stream 17
+font btn_settings 17
+page playing_page
+hide label_ipod_pos
+hide slide_indicator1
+hide label_ipod_album
+move scroll_lrc 26 44
+size scroll_lrc 323 190
+move view_info 26 84
+size view_info 323 186
+move visualizer 26 44
+size visualizer 323 186
+move img_cover 289 130
+size img_cover 52 52
+move scrlabel_title 75 69
+size scrlabel_title 227 25
+align scrlabel_title center
+color scrlabel_title #FFFFFF
+move scrlabel_artist 75 94
+size scrlabel_artist 227 15
+font scrlabel_artist 14
+align scrlabel_artist center
+color scrlabel_artist #FFD4EC
+move img_playmode 100 215
+move img_fav 192 215
+move slider_play 72 274
+size slider_play 232 34
+move slider_vol 72 289
+size slider_vol 232 4
+move label_playtime 25 283
+size label_playtime 38 16
+font label_playtime 12
+align label_playtime right
+move label_ipod_quality 82 26
+size label_ipod_quality 211 16
+font label_ipod_quality 12
+align label_ipod_quality center
+move label_ipod_remain 312 283
+size label_ipod_remain 38 16
+font label_ipod_remain 12
+align label_ipod_remain left
+color label_playtime #F8F0FF
+color label_ipod_remain #F8F0FF
+color label_ipod_quality #E8D4FC
+color scroll_lrc #FAF2FF
+color view_info #FAF2FF
+color visualizer #FAF2FF

@@ -1,0 +1,18 @@
+color bg #ECEEF0
+color text #151920
+color muted #4B5563
+color bar #ECEEF0
+color bar-text #151920
+color line #CFD4DC
+panel bg #F7F8FA
+panel tile #E0E4E9
+panel text #151920
+icon #4B5563
+accent #475569
+accent #475569 Ice
+accent #0369A1 Sky
+accent #4F46E5 Mist
+accent #7C3AED Lavender
+accent #2563EB Steel
+accent #0F766E Teal
+accent #0E7490 Aqua

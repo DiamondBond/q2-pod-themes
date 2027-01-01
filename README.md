@@ -13,13 +13,13 @@ The Themes tab needs Q2 Pod 2.0 or later. A theme's folder copied by hand to `Q2
 
 ### One download for both modes
 
-**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact**, **Monodeck**, **Liquid Disc** and **Core** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
+**Prism**, **Neo**, **Dial**, **CD Noir**, **Vinyl Strobe**, **Cupertino**, **Cupertino Compact**, **Monodeck**, **Liquid Disc**, **Core** and **Cassette Glass** each have one listing. Choose **Appearance → Light Mode → Off** for dark, **On** for light or **Auto** for the hours set under **Auto From** and **Auto Until**. The colours and pictures change immediately. Your accent, layout and variant stay selected. The built-in startup logo follows the mode too.
 
 Upgrading from two folders? Install or update the single listing and restart once if the theme is active. If you use the half that is no longer listed, such as CD Discman, Dial Ink, Neo Light or Prism Light, choose the combined theme once. The old folder stays on the card and still works on its own. Firmware that reads up to level 5 skips the new listings.
 
 ## Themes
 
-The catalogue has 28 themes. Where two previews share a row, the dark mode is above the light mode.
+The catalogue has 30 themes. Where two previews share a row, the dark mode is above the light mode.
 
 | Screenshot | Theme | Level | From |
 |---|---|---|---|
@@ -118,6 +118,44 @@ By [wansimon91-eng](https://github.com/wansimon91-eng). On **Q2 Pod 2.1.0** or l
 | <img src="screenshots/vinyl-shelf/mist.png" width="380" alt="Glass Mist Home and Now Playing"> | Glass Mist | 5 | Ice-blue wall, frosted shelf and white vinyl |
 | <img src="screenshots/vinyl-shelf/bamboo.png" width="380" alt="Zen Bamboo Home and Now Playing"> | Zen Bamboo | 5 | Ink-green shoji rails, bamboo shelf and jade vinyl |
 | <img src="screenshots/vinyl-shelf/noir.png" width="380" alt="Cinema Noir Home and Now Playing"> | Cinema Noir | 5 | Venetian-blind slate wall and silver vinyl |
+
+### Cassette Studio
+
+By [wansimon91-eng](https://github.com/wansimon91-eng). Install **Cassette Studio** once and choose it in **System settings → Appearance → Theme**. Night Espresso is the default. To change tapes, choose **Appearance → Variant** and confirm **Restart**.
+
+On Split Home the cover fills the right side. Turn off **Appearance → Home Screen → Full Cover** with **Blur** on to see the title and artist there too. Now Playing stays **Centred**. Use **Q2 Pod 2.1.7 or later** so the labels and lower controls slide away with the cassette when you swipe to lyrics, track details or the visualizer.
+
+| Screenshot | Variant | Level | Design |
+|---|---|---|---|
+| <img src="screenshots/tape-studio.png" width="380" alt="Night Espresso Home and Now Playing"> | Night Espresso | 5 | Espresso suede shell, gold reels and amber progress |
+| <img src="screenshots/tape-studio/studio.png" width="380" alt="Ivory Single Home and Now Playing"> | Ivory Single | 5 | Warm cream paper single with vermilion accents |
+| <img src="screenshots/tape-studio/chrome.png" width="380" alt="Type-II Chrome Home and Now Playing"> | Type-II Chrome | 5 | Brushed steel deck pocket with a recessed chrome cassette |
+| <img src="screenshots/tape-studio/sunset.png" width="380" alt="City Pop Sunset Home and Now Playing"> | City Pop Sunset | 5 | Deep dusk purple with a translucent neon acrylic cover holder |
+| <img src="screenshots/tape-studio/lofi.png" width="380" alt="Lo-Fi Mixtape Home and Now Playing"> | Lo-Fi Mixtape | 5 | Kraft paperboard mixtape with taped label and warm brown tones |
+| <img src="screenshots/tape-studio/cyber.png" width="380" alt="Cyber Datasette Home and Now Playing"> | Cyber Datasette | 5 | Dark titanium shell with cyan HUD details |
+| <img src="screenshots/tape-studio/herb.png" width="380" alt="Botanical Herb Home and Now Playing"> | Botanical Herb | 5 | Olive botanical card with a scalloped postage-stamp album frame |
+| <img src="screenshots/tape-studio/walkman.png" width="380" alt="Walkman Sports Home and Now Playing"> | Walkman Sports | 5 | Matte sports-yellow shell with dark charcoal accents |
+| <img src="screenshots/tape-studio/dmg01.png" width="380" alt="DMG-01 Cartridge Home and Now Playing"> | DMG-01 Cartridge | 5 | Retro warm-grey shell with a dot-matrix olive LCD window |
+| <img src="screenshots/tape-studio/braun.png" width="380" alt="Industrial Minimal Home and Now Playing"> | Industrial Minimal | 5 | Matte light-grey industrial shell with safety-orange accents |
+| <img src="screenshots/tape-studio/blue.png" width="380" alt="Prussian Blueprint Home and Now Playing"> | Prussian Blueprint | 5 | Cyanotype paper with drafting lines on Now Playing |
+| <img src="screenshots/tape-studio/obi.png" width="380" alt="Showa Crimson Home and Now Playing"> | Showa Crimson | 5 | Dark lacquer shell with crimson obi accents |
+
+### Cassette Glass
+
+By [wansimon91-eng](https://github.com/wansimon91-eng). One **Cassette Glass** download includes six tapes in both dark and light modes. Select it in **System settings → Appearance → Theme**. Smoked Glass is the default. To change tapes, choose **Appearance → Variant** and confirm **Restart**. Use **Q2 Pod 2.1.7 or later** so the labels and lower controls slide away with the cassette on Centred Now Playing.
+
+Choose **Appearance → Light Mode** for dark, light or automatic switching. **Appearance → Accent** offers Ice, Sky, Mist, Lavender, Steel, Teal and Aqua. The controls use the glass style and Cover Flow opens an album’s tracks in a popup.
+
+Split Home starts with a smaller cover above the title and artist. Turn on **Appearance → Home Screen → Full Cover** to fill the right side. The switch stays available with **Blur** off. Each theme remembers its own setting.
+
+| Screenshot | Variant | Level | Design |
+|---|---|---|---|
+| <img src="screenshots/tape-glass.png" width="380" alt="Smoked Glass in dark mode, Home and Now Playing"><br><img src="screenshots/tape-glass/light.png" width="380" alt="Smoked Glass in light mode, Home and Now Playing"> | Smoked Glass | 6 | Smoked charcoal translucent shell |
+| <img src="screenshots/tape-glass/reeded.png" width="380" alt="Fluted Glass Home and Now Playing"> | Fluted Glass | 6 | Ribbed architectural glass shell |
+| <img src="screenshots/tape-glass/y2k.png" width="380" alt="Y2K Crystal Home and Now Playing"> | Y2K Crystal | 6 | Crystal-clear acrylic Y2K shell |
+| <img src="screenshots/tape-glass/skeleton.png" width="380" alt="Die-Cast Skeleton Home and Now Playing"> | Die-Cast Skeleton | 6 | Cutaway die-cast frame |
+| <img src="screenshots/tape-glass/split.png" width="380" alt="Two-Tone Split Home and Now Playing"> | Two-Tone Split | 6 | Split translucent shell |
+| <img src="screenshots/tape-glass/ceramic.png" width="380" alt="Ceramic Guide Home and Now Playing"> | Ceramic Guide | 6 | Precision ceramic-guide shell |
 
 ### Unix
 
